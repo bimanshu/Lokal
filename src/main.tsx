@@ -1,14 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// Allo: the full variable font, so the roundness axis (ROND) can be set in tokens.css.
-import 'allo-font/allo.css';
-// Baloo 2 for Devanagari (and as Allo's fallback), weights 400–800.
-import '@fontsource/baloo-2/400.css';
-import '@fontsource/baloo-2/500.css';
-import '@fontsource/baloo-2/600.css';
-import '@fontsource/baloo-2/700.css';
-import '@fontsource/baloo-2/800.css';
+// Author (Latin) loads from Fontshare in index.html; its licence allows that
+// but not copying the font files into a repo.
+// Hind for Devanagari, from the same foundry, weights 300–700.
+import '@fontsource/hind/300.css';
+import '@fontsource/hind/400.css';
+import '@fontsource/hind/500.css';
+import '@fontsource/hind/600.css';
+import '@fontsource/hind/700.css';
 
 import './styles/tokens.css';
 import './styles/base.css';

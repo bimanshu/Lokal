@@ -6,7 +6,9 @@
 
 .slide {
   position: absolute;
-  inset: 0;
+  inset: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   padding-block: var(--margin-top) 140px;
@@ -14,6 +16,12 @@
   background: var(--page);
   color: var(--fg);
   animation: fade-in 280ms var(--ease) both;
+}
+
+/* Lokal's dark sections run edge to edge, with no panel */
+.slide[data-theme='dark'] {
+  inset: 0;
+  border-radius: 0;
 }
 
 /* Footer: page number, act, slide title · disclaimer, progress */
@@ -32,7 +40,7 @@
 }
 
 .foot__num {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .foot__title,
@@ -72,17 +80,15 @@
 
 .display {
   font-size: var(--text-display);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-weight: var(--weight-head);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
 }
 
-/* At display sizes Baloo 2 already looks bigger and heavier than Allo,
-   so Hindi steps down here to match optically instead of stepping up. */
 .display:lang(hi) {
-  font-size: calc(var(--text-display) * 0.8);
-  font-weight: 600;
-  line-height: 1.18;
+  font-size: calc(var(--text-display) * 0.9);
+  font-weight: 500;
+  line-height: 1.15;
   letter-spacing: 0;
 }
 
@@ -93,9 +99,9 @@
 .headline {
   max-width: 1640px;
   font-size: var(--text-h1);
-  font-weight: 700;
+  font-weight: var(--weight-head);
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -110,14 +116,23 @@
 .lead {
   max-width: 1080px;
   font-size: var(--text-lead);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
-/* Two-tone: a block with *emphasis* steps back to grey; the emphasis stays ink */
-:is(.display, .headline, .lead, .stat__caption, .need__text):has(.em) {
+/* Headlines: Lokal's gradient key words on solid ink */
+:is(.display, .headline) .em {
+  padding-bottom: 0.06em;
+  background: var(--key);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Body text: the key words stay in ink and the rest steps back to grey */
+:is(.lead, .stat__caption, .need__text):has(.em) {
   color: var(--fg-soft);
 }
 
@@ -125,7 +140,7 @@
   color: var(--fg-muted);
 }
 
-.em {
+:is(.lead, .stat__caption, .need__text, .pill, .list li) .em {
   color: var(--fg);
 }
 
@@ -137,9 +152,9 @@
 .label {
   color: var(--fg-muted);
   font-size: var(--text-label);
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -152,7 +167,7 @@
   color: var(--fg-muted);
   font-size: var(--text-label);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .source {
@@ -217,7 +232,7 @@
   padding-block: 18px 20px;
   border-top: var(--hair) solid var(--rule);
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.25;
   text-wrap: pretty;
 }
@@ -232,14 +247,21 @@
   display: inline-block;
   align-self: flex-start;
   padding-block: 14px 15px;
-  padding-inline: 26px;
+  padding-inline: 28px;
+  border: var(--hair) solid var(--fg);
   border-radius: 999px;
-  background: var(--wash);
+  background: var(--fg);
+  color: var(--page);
   font-size: var(--text-label);
-  font-weight: 650;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.pill--outline {
+  background: transparent;
+  color: var(--fg);
 }
 
 .chips {
@@ -257,7 +279,7 @@
   padding-inline: 32px;
   border-radius: 999px;
   font-size: 40px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -265,17 +287,18 @@
 
 .chip--leaf {
   padding-inline-start: 24px;
-  border: 2px solid var(--leaf);
-  background: var(--leaf-soft);
+  border: var(--hair) solid var(--fg);
+  background: var(--fg);
+  color: var(--page);
 }
 
 .chip--leaf svg {
   flex: none;
-  color: var(--leaf);
+  color: var(--yellow);
 }
 
 .chip--outline {
-  border: 2px solid var(--accent);
+  border: var(--hair) solid var(--fg);
 }
 
 .label--leaf::before,
@@ -290,11 +313,65 @@
 }
 
 .label--leaf::before {
-  background: var(--leaf);
+  background: var(--fg);
 }
 
 .label--accent::before {
-  border: 3px solid var(--accent);
+  border: 2px solid var(--fg);
+}
+
+/* ── Brand graphics: spectrum bar, stepped blocks, grid arcs, colour tiles ── */
+
+.spectrum {
+  display: flex;
+  height: 14px;
+}
+
+.spectrum span {
+  flex: 1;
+}
+
+.steps {
+  display: flex;
+  align-items: flex-end;
+}
+
+.steps span {
+  flex: 1;
+  height: calc(12% + var(--step) * 29.3%);
+}
+
+.grid-arcs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid-arcs path {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tile--arch {
+  border-radius: 999px 999px 0 0;
+}
+
+.tile .placeholder {
+  border: 0;
+  background: transparent;
+}
+
+.tile .placeholder__name {
+  color: #ffffff;
 }
 
 /* ── Assets and placeholders ────────────────────────────────────────────── */
@@ -505,38 +582,72 @@
 /* ── 1 · Cover ──────────────────────────────────────────────────────────── */
 
 .slide--cover {
-  padding-bottom: 56px;
+  padding-bottom: 48px;
 }
 
 .cover {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+}
+
+.cover__disclaimer {
+  position: relative;
+}
+
+.cover__main {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 56px;
+  margin-top: auto;
+}
+
+.cover__hindi {
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .cover__gloss {
-  margin-top: 4px;
+  margin-bottom: 20px;
   color: var(--fg-muted);
-  font-size: var(--text-small);
-  font-weight: 500;
+  font-size: 26px;
 }
 
-.cover__mark {
-  position: absolute;
-  top: var(--margin-top);
-  inset-inline-end: var(--margin-x);
+.cover__text {
+  max-width: 580px;
+  padding-bottom: 18px;
 }
 
-.cover__foot {
+.cover__text .lead {
+  font-size: 36px;
+}
+
+.cover__byline {
+  margin-top: 18px;
+  color: var(--fg-muted);
+  font-size: var(--text-label);
+}
+
+.cover__tile {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: var(--gutter);
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  width: 340px;
+  height: 210px;
+  background: var(--yellow);
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
-.cover__foot .lead {
-  max-width: 760px;
+.cover__bar {
+  position: relative;
+  margin-top: 44px;
 }
 
 /* ── 2 · Statement ──────────────────────────────────────────────────────── */
@@ -549,7 +660,8 @@
 }
 
 .statement__support {
-  max-width: 980px;
+  align-self: flex-end;
+  width: 860px;
 }
 
 /* ── 3 · Personas ───────────────────────────────────────────────────────── */
@@ -575,14 +687,19 @@
   padding-inline-end: 48px;
 }
 
-.persona__art {
+.persona__tile {
   height: 560px;
+}
+
+.persona__art {
+  width: 100%;
+  height: 92%;
 }
 
 .persona__name {
   margin-bottom: 24px;
   font-size: 64px;
-  font-weight: 700;
+  font-weight: var(--weight-head);
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -611,16 +728,16 @@
 
 .stat__figure {
   font-size: var(--text-stat);
-  font-weight: 700;
+  font-weight: var(--weight-stat);
   line-height: 0.95;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .stat__caption {
   max-width: 720px;
   font-size: 34px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -654,7 +771,7 @@
   padding-block: 34px 36px;
   border-top: var(--hair) solid var(--rule);
   font-size: 44px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
@@ -668,7 +785,11 @@
 }
 
 .solving__arrow {
-  color: var(--accent);
+  color: var(--yellow);
+}
+
+.solving__answer {
+  font-weight: 500;
 }
 
 .solving__answer {
@@ -739,7 +860,7 @@
 .need__text {
   max-width: 800px;
   font-size: 42px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.015em;
   text-wrap: pretty;
@@ -772,8 +893,13 @@
   gap: 22px;
 }
 
-.guide__art {
+.guide__tile {
   height: 600px;
+}
+
+.guide__art {
+  width: 100%;
+  height: 94%;
 }
 
 .guide__caption {
@@ -791,17 +917,9 @@
 
 .guide__name {
   font-size: 52px;
-  font-weight: 700;
+  font-weight: var(--weight-head);
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-.guide--lakshmi .guide__name {
-  color: color-mix(in oklab, var(--lakshmi) 70%, var(--ink));
-}
-
-.guide--gopal .guide__name {
-  color: color-mix(in oklab, var(--gopal) 70%, var(--ink));
 }
 
 /* ── 9 · Climax: Lakshmi meets Sunita ───────────────────────────────────── */
@@ -820,7 +938,7 @@
   left: 40px;
   top: 64px;
   width: 820px;
-  height: 880px;
+  height: 840px;
 }
 
 /* chat column between Sunita and the phone */
@@ -908,7 +1026,7 @@
 .climax__source {
   position: absolute;
   left: var(--margin-x);
-  bottom: 100px;
+  bottom: 96px;
   transition: opacity 300ms var(--ease) 400ms;
 }
 
@@ -948,7 +1066,7 @@
 .talk__name {
   margin-top: 12px;
   font-size: 40px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
@@ -1084,13 +1202,13 @@
   color: var(--muted);
   font-size: 22px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .reel__title {
   margin-top: 6px;
   font-size: 42px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
@@ -1125,9 +1243,9 @@
 
 .reel__pay {
   font-size: 42px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .reel__facts {
@@ -1311,7 +1429,7 @@
 
 .node__title {
   font-size: 27px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.15;
 }
 
@@ -1361,7 +1479,7 @@
 .link__line,
 .link__head {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--orange);
   stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1396,7 +1514,7 @@
 
 .screens--grid .screens__frames {
   grid-template-columns: repeat(5, 196px);
-  gap: 24px 28px;
+  gap: 12px 28px;
 }
 
 .screens--row .screens__frames {
@@ -1502,7 +1620,7 @@
 }
 
 .metric--guard .label {
-  color: color-mix(in oklab, var(--lakshmi) 60%, var(--ink));
+  color: var(--yellow);
 }
 
 .metrics .pill {
@@ -1511,32 +1629,51 @@
 
 /* ── 14 · Close ─────────────────────────────────────────────────────────── */
 
+.slide--close {
+  padding-bottom: var(--margin-top);
+}
+
 .close {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr auto;
-  gap: var(--gutter);
+  display: flex;
+  flex-direction: column;
 }
 
-.close__title {
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-
-.close__guides {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  display: grid;
-  grid-template-columns: repeat(2, 260px);
-  gap: var(--gutter);
-  height: 360px;
+.close__disclaimer {
+  position: absolute;
+  top: var(--margin-top);
+  right: var(--margin-x);
 }
 
 .close__rows {
-  grid-column: 2;
-  grid-row: 2;
+  width: 820px;
+  margin-top: auto;
+}
+
+/* steps fill the bottom-right of the panel; block i is 12% + i × 29.3% tall */
+.close__steps {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 986px;
+  height: 500px;
+}
+
+.close__guide {
+  position: absolute;
+  width: 246px;
+  height: 300px;
+}
+
+/* Lakshmi on the magenta step, Gopal on the purple one */
+.close__guide--0 {
+  left: 1402px;
+  bottom: 353px;
+}
+
+.close__guide--1 {
+  left: 1648px;
+  bottom: 500px;
 }
 
 .close__guide img {

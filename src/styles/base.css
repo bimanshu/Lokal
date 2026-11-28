@@ -18,8 +18,9 @@ body {
   background: var(--frame);
   color: var(--ink);
   font-family: var(--font);
-  font-variation-settings: var(--rond);
-  font-weight: 500;
+  font-weight: 400;
+  /* Author defaults to old-style figures; Lokal sets numbers at full height */
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -66,7 +67,7 @@ button {
   width: 1920px;
   height: 1080px;
   transform: translate(-50%, -50%) scale(var(--scale, 1));
-  background: var(--bg);
+  background: var(--night);
   overflow: hidden;
 }
 
@@ -130,7 +131,8 @@ button {
   inset: 0;
   overflow: auto;
   padding: 40px 48px 32px;
-  background: var(--bg);
+  background: var(--night);
+  color: #ffffff;
   z-index: 20;
   animation: fade-in 200ms var(--ease) both;
 }
@@ -141,7 +143,7 @@ button {
 
 .grid-view__act > h2 {
   margin-bottom: 14px;
-  color: var(--muted);
+  color: color-mix(in oklab, #ffffff 62%, var(--night));
   font-size: 18px;
   font-weight: 700;
 }
@@ -181,7 +183,7 @@ button {
 
 .thumb[data-pick='true'] .thumb__frame,
 .thumb:focus-visible .thumb__frame {
-  outline-color: var(--ink);
+  outline-color: #ffffff;
 }
 
 .thumb__stage {
@@ -192,7 +194,7 @@ button {
   height: 1080px;
   transform: scale(calc(320 / 1920));
   transform-origin: 0 0;
-  background: var(--bg);
+  background: var(--night);
   pointer-events: none;
 }
 
@@ -203,7 +205,7 @@ button {
 
 .grid-view__hint {
   margin-top: 32px;
-  color: var(--muted);
+  color: color-mix(in oklab, #ffffff 62%, var(--night));
   font-size: 15px;
 }
 
@@ -231,7 +233,7 @@ button {
     width: 1920px;
     height: auto;
     overflow: visible;
-    background: var(--bg);
+    background: var(--night);
   }
 
   * {
@@ -252,7 +254,7 @@ button {
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: var(--bg);
+    background: var(--night);
     break-after: page;
     break-inside: avoid;
   }

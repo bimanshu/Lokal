@@ -121,16 +121,21 @@ export function ChevronUp({ className, size = 48 }: IconProps) {
 }
 
 /** The Saathi mark: a speech bubble with three dots, someone talking. */
-export function Mark({ className, size = 64 }: IconProps) {
+export function Mark({
+  className,
+  size = 64,
+  fill = 'var(--accent)',
+  dot = 'var(--ink)',
+}: IconProps & { fill?: string; dot?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden>
       <path
-        fill="var(--accent)"
+        fill={fill}
         d="M14 6h36a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H26l-12 10v-10a10 10 0 0 1-10-10V16A10 10 0 0 1 14 6z"
       />
-      <circle cx="22" cy="27" r="4" fill="var(--ink)" />
-      <circle cx="32" cy="27" r="4" fill="var(--ink)" />
-      <circle cx="42" cy="27" r="4" fill="var(--ink)" />
+      <circle cx="22" cy="27" r="4" fill={dot} />
+      <circle cx="32" cy="27" r="4" fill={dot} />
+      <circle cx="42" cy="27" r="4" fill={dot} />
     </svg>
   );
 }

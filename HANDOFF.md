@@ -8,22 +8,25 @@ Last updated: Sat 28 Nov 2026. The interview is **Tue 1 Dec**.
 
 ## 1. Where things stand
 
-**Status:** the deck is built, restyled once, verified and pushed. Nothing is broken or half-done. Before the interview it still needs the real art, screens and voice clips, plus the owner's review of the copy and choices marked ⚠️ below.
+**Status:**
+- The deck is built, styled in Lokal's brand language, verified and pushed. Nothing is broken or half-done.
+- Before the interview it still needs the real art, screens and voice clips, plus the owner's review of the choices marked ⚠️ below.
 
 | | |
 |---|---|
 | Repo | `github.com/bimanshu/Lokal` |
 | Branch | `claude/laughing-brahmagupta-a5m2jy` (the only branch; no pull request) |
-| Commits | `b835500` Build the Saathi presentation deck → `f6f8c36` Restyle the deck: two-tone type, hairline rows, dark cover and close |
 | Stack | Vite 8, React 19, TypeScript 7, Node 22 |
-| Run | `npm install`, then `npm run dev` |
+| Run | `npm install`, then `npm run dev` (needs internet for the Author font) |
 | Check words | `npm run check` |
 | Typecheck and build | `npm run build` |
 
-Two rounds of work so far:
+Four rounds of work so far (see `git log`):
 
-1. **v1 (commit `b835500`):** built all 14 slides from the brief in Appendix A, in the brief's style (cream cards, rounded chips, soft shadows).
-2. **v2 (commit `f6f8c36`):** the owner shared four reference images and asked to "use all the better skills by Jakub" (the `better-typography`, `better-layout` and `better-writing` skills) and rebuild the look. Section 4 describes the result. This is the current state.
+1. **v1, "Build the Saathi presentation deck":** all 14 slides from the brief in Appendix A, in the brief's style: cream cards, rounded chips, the Allo and Baloo 2 fonts.
+2. **v2, "Restyle the deck: two-tone type…":** the owner shared four reference images (Widelab brand guidelines, cnvrt labs) and asked to use the `better-typography`, `better-layout` and `better-writing` skills ("the better skills by Jakub"). The result was two-tone headlines, hairline rows and a footer with tick progress.
+3. **"Tap to navigate…" and "Use Allo's sharp cut…":** tap navigation, safe behaviour inside embedded previews, and Allo switched from rounded to sharp.
+4. **v3, the current state, "Match the deck to Lokal's brand language":** the owner asked for the deck "to match lokalapps.com's brand language completely". Section 4 describes it. Allo and Baloo 2 are gone; the type is now Author plus Hind.
 
 ---
 
@@ -37,18 +40,21 @@ Two rounds of work so far:
   - Every "Haan" becomes a ready-to-call lead in the recruiter app.
   - Employers record their own job reel or have AI make one fronted by an avatar they pick.
   - Interview reminders go by WhatsApp, voice call or SMS.
-- **Story:** three acts. Act 1, the world (cover, why, who, proof). Act 2, the problem I picked (what I'm solving, what I'm still guessing, what they need). Act 3, the answer (approach, the climax where Lakshmi meets Sunita, flow, app screens, metrics, close).
+- **Story:** three acts.
+  - Act 1, the world: cover, why, who, proof.
+  - Act 2, the problem I picked: what I'm solving, what I'm still guessing, what they need.
+  - Act 3, the answer: approach, the climax where Lakshmi meets Sunita, flow, app screens, metrics, close.
 - **Hard rules that still apply:**
   - Never say "illiterate"; say "low literacy" or "prefers voice".
   - Never invent numbers or real quotes.
-  - Never use Lokal's logo or suggest Lokal endorses the concept.
-  - Mark it as a concept: "Unofficial concept · not affiliated with Lokal".
+  - **Never use Lokal's logo or logomark** (the "lokal" wordmark, the four-petal "K", the diamond), and never suggest Lokal endorses the concept.
+  - Mark it as a concept: "Unofficial concept · not affiliated with Lokal" appears on every slide.
   - Hindi in Devanagari with an English line under it.
   - Every number gets a source line.
   - Placeholders, not fake art: never draw or generate the characters or app screens.
   - No browser text-to-speech.
-  - No gradients, and no shadows heavier than a soft 8 px blur.
   - Calm motion that respects reduced-motion settings.
+  - The brief's "no gradients" rule now has one exception: Lokal's gradient key words (see section 6).
 
 ---
 
@@ -67,96 +73,132 @@ Two rounds of work so far:
 - **URLs:** `#/4` is slide 4, and `#/9/3` is slide 9 at build step 3. The deck updates the address with `replaceState`, so build steps don't fill the browser history.
 - **Cursor:** hides after 2.5 s without mouse movement.
 - **PDF:** in Chrome, Print → Save as PDF. The page size is set to 1920×1080 in CSS. You get one page per slide with every build step shown, and slide 9 shows the whole conversation next to the job card.
+- ⚠️ **Internet:** Author loads from Fontshare. Offline, English text falls back to Hind and then Arial. Present with a connection, or open the deck once beforehand so the browser caches the font.
 - ⚠️ **Screen sharing:** the notes panel (`N`) is drawn over the slide in the same window, so if you share that window, the audience sees your notes. There is no separate presenter window yet (see section 9).
 
 ---
 
-## 4. Current design system (v2)
+## 4. Current design system (v3: Lokal's brand language)
 
-### The references it follows
+### Where it comes from
 
-The owner shared four images. Described here because the next session won't have them:
+Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered in a browser with computed styles extracted.
 
-1. **cnvrt labs website hero:**
-   - soft pink, misty landscape photo behind everything
-   - a large light sans headline with one italic serif word ("unfair")
-   - small uppercase monospace pill tags ("MARKETING WEBSITES", "LANDING PAGES")
-   - a brand mark top-left, wordmark top-centre, and "INTRO" with a row of tick marks top-right as a progress indicator
-   - a translucent card at the bottom-right with hairline dividers
-2. **Widelab "Brand guidelines" cover:**
-   - near-black background, huge grotesk type: "Brand" in white with "guidelines" in grey under it
-   - the logo top-right
-   - at the bottom-right, hairline rows of label and value (Founded 2017, Type Design-Driven, Services UI/UX, Branding, Marketing)
-3. **Widelab intro page:**
-   - light grey background, one huge paragraph mostly in light grey, with a few key phrases in black ("brandook", "values we represent")
-   - a footer hairline with "03  Brand guidelines  Brandbook introduction" on the left and a tiny logo on the right
-4. **Widelab animation page:**
-   - a two-tone headline ("When it comes to **animation**, we use appropriate **easing**…")
-   - small "ease-in" and "ease-out" labels with their cubic-bezier values
-   - wireframe grids on the right
+- **Typeface:** **Author** by Indian Type Foundry (Fontshare) everywhere.
+  - Headlines in medium (500) with slight negative tracking, about -0.02em.
+  - Body in regular (400).
+  - Big numbers in light (300), as in their "60 M+ users across all platforms".
+- **Surfaces:**
+  - Light-grey `#F4F4F4` panels with 40 px rounded corners, stacked over a near-black `#242424` page, so the dark shows as a frame around each panel.
+  - Some sections are fully dark `#242424` with white text.
+- **Text colour:** pure black on light, white on dark. Secondary text is `#646464`; hairlines are `#C9C9C9`.
+- **Brand spectrum:** yellow `#FDB100`, orange `#FD5C05`, magenta `#CB005B`, purple `#6500AA`.
+  - Used as a four-segment bar under their hero.
+  - As stepped colour blocks in the "Build with us" section.
+  - As flat product tiles (the Lokal app tile is yellow).
+- **Gradient key words:** one or two words of a headline in a gradient.
+  - On light: `linear-gradient(90deg, #FD5C05, #CB005B 50%, #6500AA)`.
+  - On dark: `linear-gradient(90deg, #FDB100, #FD5C05 20%, #DD03F5)`.
+- **Small parts:**
+  - uppercase labels ("BRANDS", "HONOURS AND ACHIEVEMENTS") with normal tracking
+  - black pill buttons and 1 px outline pills with uppercase text
+  - hairline list rows
+  - hairline grid lines with quarter-circle arcs crossing into a four-point star
+  - a long paragraph that fades from black to grey
+- **Photography:** real Indian users with phones, cropped into petal and arch shapes. Not used here: the deck has illustrations, not photos.
 
-### What was taken from them
+### How the deck uses it
 
-- **Two-tone text.** In `src/slides.ts`, wrap the words that carry the point in `*asterisks*`, as in `'In Bharat, your next job depends on *who you know.*'`. `src/components/Rich.tsx` renders them as `.em` in full ink, and CSS `:has(.em)` turns the rest of that block grey. `Rich` also wraps any Devanagari run in `lang="hi"` automatically.
-- **Dark cover and close** (`theme: 'dark'` in `slides.ts`):
-  - huge display title with a grey second line ("Saathi" / "काम का साथी", "धन्यवाद" / "Thank you")
-  - hairline label-and-value rows at the bottom-right
-  - a small marigold speech-bubble mark top-right on the cover
-- **Layout:** headline pinned to the top of each slide and content pinned to the bottom, with air between. Lists and tables sit on 1.5 px hairlines.
-- **Footer** (every slide except the cover):
+- **Frame:** light slides are rounded `#F4F4F4` panels inset 12 px inside the `#242424` frame. Dark slides run edge to edge.
+  - Dark: 2 (Why), 5 (What I'm solving), 13 (How we'll know).
+  - Light: everything else, including the cover and close.
+- **Two-tone text**, controlled with `*asterisks*` in `src/slides.ts`:
+  - In **headlines and display titles**, the marked words take Lokal's gradient and the rest stays solid ink.
+  - In **supporting lines and quotes**, the marked words stay ink and the rest turns grey, like their fading paragraph.
+  - In **pills and lists**, the marked words stay ink and the rest is muted.
+  - `src/components/Rich.tsx` renders the marks and wraps any Devanagari run in `lang="hi"`.
+- **Cover**, a lokalapps.com-style hero:
+  - outline pill "UNOFFICIAL CONCEPT · NOT AFFILIATED WITH LOKAL" top-left
+  - hairline grid lines with the four-point arc star
+  - "काम का साथी" with "A companion for finding work" over a big "Saathi" low-left
+  - the two-tone line and byline in the middle
+  - a yellow product tile on the right with the white Saathi speech-bubble mark and "Saathi"
+  - the four-colour spectrum bar along the bottom
+- **Close:**
+  - "धन्यवाद" over a gradient "Thank you"
+  - contact rows bottom-left
+  - Lokal's stepped colour blocks bottom-right, with Lakshmi and Gopal standing on the magenta and purple steps
+  - the disclaimer as an outline pill top-right
+  - no footer
+- **Colour tiles:** guides and personas stand on brand-colour tiles, like Lokal's product tiles.
+  - Lakshmi on orange, Gopal on purple: flat tiles on slide 8.
+  - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 3.
+- **Big numbers** on slide 4 are Author Light, at 180 px.
+- **Pills:** solid black with white text by default, or 1.5 px outline (`.pill--outline`). Uppercase with normal tracking.
+- **Chips (slide 6):** Supported chips are solid black with a yellow check; To test chips are black outlines.
+- **Accents:**
+  - Yellow `#FDB100` is the action colour: the Haan button and node, the mic, the selected avatar ring and the lead highlight.
+  - Orange draws the Haan → lead arrow, since yellow is too faint as a thin line.
+  - Green stays only for the "Verified" badge inside the app mock-up.
+- **Footer** (every slide except the cover and close):
   - a hairline
   - `04  The world  Proof` (page, act, slide title)
-  - "Unofficial concept · not affiliated with Lokal" on the right
-  - 14 tick marks, one per slide, with the current one tall and dark (from cnvrt labs)
-- **Labels and pills:** small uppercase labels, plus soft uppercase pills such as "SPEAKS FIRST" and "NOT NOW: …" (from cnvrt labs). Copy stays in natural case and CSS adds the caps.
-
-### What was not taken, and why
-
-- **The photo or gradient background:** brief Rule 9 rules out gradients.
-- **The italic serif accent word:** it would be a third font, and the brief fixes the fonts as Allo and Baloo 2. Two-tone does that job instead.
-- **A different typeface:** Allo stays, as the brief asks. After the restyle, the owner asked for Allo to look "more Inter-like", so its roundness is now `"ROND" 0`, its sharp cut, instead of the brief's 80. Baloo 2 (the Hindi font) is rounded by design and was left as is.
+  - the disclaimer on the right
+  - 14 tick marks, with the current one tall
+- **Numbers:** Author defaults to old-style figures, so `body` sets `font-variant-numeric: lining-nums`; changing numbers also get `tabular-nums`.
 
 ### Tokens (`src/styles/tokens.css`)
 
-- **Colour (placeholders; the owner plans to swap them after studying Lokal's style):**
-  - `--bg #FFF7EC` cream, `--ink #2A211B`, `--muted #7B6B5D`
-  - `--accent #F0A030` marigold, `--leaf #3E8E5A` for verified and supported
-  - `--lakshmi #E8735A`, `--gopal #4A7FC1`
-  - Every other colour is mixed from these with `color-mix`.
+- **Neutrals:** `--bg #F4F4F4`, `--ink #000`, `--night #242424`, `--muted #646464`, `--line #C9C9C9`, `--card #FFF`
+- **Spectrum:** `--yellow`, `--orange`, `--magenta`, `--purple`, `--violet #DD03F5` (end of the dark gradient)
+- **Gradients:** `--gradient` (light) and `--gradient-dark`. Each slide sets `--key` to the right one.
+- **Roles:** `--accent` (yellow), `--leaf #13914A` (verified), `--lakshmi` (orange), `--gopal` (purple)
 - **Per-slide theme variables:**
-  - set on `.slide`: `--page`, `--fg`, `--fg-soft` (the grey half of two-tone), `--fg-muted`, `--rule`, `--surface`, `--wash`
+  - set on `.slide`: `--page`, `--fg`, `--fg-soft`, `--fg-muted`, `--rule`, `--surface`, `--wash`, `--key`
   - `.slide[data-theme='dark']` swaps them
+- **Shape:** `--radius-panel 40px`, `--panel-inset 12px`, `--radius-card 24px`, `--radius-phone 44px`, hairline `--hair 1.5px`
+- **Weights:** `--weight-head 500`, `--weight-stat 300`
 - **Type scale:**
 
   | Token | Size | Used for |
   |---|---|---|
   | `--text-display` | 248 px | cover and close only (⚠️ see section 6) |
-  | `--text-stat` | 168 px | big numbers |
+  | `--text-stat` | 180 px | big numbers |
   | `--text-h1` | 112 px | headlines |
   | `--text-h2` | 88 px | the slide 4 kicker |
-  | `--text-lead` | 48 px | supporting lines |
+  | `--text-lead` | 44 px | supporting lines |
   | `--text-body` | 38 px | quotes and rows |
   | `--text-small` | 32 px | chips, lists, captions |
-  | `--text-label` | 24 px | labels, footer, captions |
+  | `--text-label` | 24 px | labels, footer, pills, captions |
   | `--text-source` | 18 px | source lines only |
 
-- **Page grid:** `--margin-x 72px`, `--margin-top 64px`, `--gutter 32px`. Most layouts split into two halves, so the right half always starts at the same x.
-- **Shape:** cards 28 px radius, phone frames 44 px (scaled down for small frames), hairline `--hair 1.5px` (1 px once scaled to a 1280 px screen).
-- **Fonts:**
-  - **Allo:** imported as `allo-font/allo.css`, the full variable font. TypeScript 7 rejects the bare `allo-font` import. Axes are `opsz`, `wght` and `ROND`, confirmed in the font file. Set with `font-variation-settings: var(--rond)` on `body`, where `--rond` is `'ROND' 0` (sharp, Inter-like; the owner's choice over the brief's 80).
-  - **Baloo 2:** `@fontsource/baloo-2`, weights 400–800. `:lang(hi)` switches the family order to Baloo 2 first so whole Hindi runs shape in Baloo 2.
-- **Motion:**
-  - `--ease cubic-bezier(0.22, 1, 0.36, 1)`, `--dur 360ms`
-  - Elements rise 16 px and fade in, staggered 70 ms (`.rise`); build steps fade and rise (`.build`).
-  - Under `prefers-reduced-motion`, everything is opacity only.
-  - The only big motion is slide 9's reveal.
-- **Text fixes:** `src/lib/typo.ts` curls quotes and apostrophes and adds non-breaking spaces ("2 km", "3 in 4"), so `slides.ts` can be typed with straight quotes.
-- **Skill-driven details:**
-  - `text-wrap: balance` on headlines and `pretty` on body text
-  - `font-variant-numeric: tabular-nums` on numbers
-  - logical properties (`inset-inline`, `padding-inline`) in the new CSS
-  - font smoothing on the root
-  - sentence case throughout
+- **Page grid:** `--margin-x 72px`, `--margin-top 64px`, `--gutter 32px`. Most layouts split into two halves.
+
+### Fonts and their licences
+
+- **Author** (Latin) loads from the Fontshare API through a `<link>` in `index.html`, weights 300–700.
+  - Its ITF Free Font License allows commercial use, self-hosting for your own sites, and embedding in PDFs.
+  - It does **not** allow putting the font files in a repository or other public place, or embedding them so they can be extracted.
+  - So: don't commit Author's files, and don't inline them into a shareable HTML file. Keep the Fontshare link.
+- **Hind** (Devanagari, also by ITF, OFL licence) is installed from `@fontsource/hind`, weights 300–700. It's paired with Author because Author has no Devanagari.
+- **Font order:**
+  - `--font: 'Author', 'Hind', Arial, sans-serif`
+  - `--font-hi: 'Hind', 'Author', …`, which `:lang(hi)` puts first so whole Hindi runs shape in Hind
+- **Removed:** Allo and Baloo 2, the brief's choices. Both packages are uninstalled.
+
+### Kept from v2
+
+- Hairline rows, headline at the top with content at the bottom, the footer with tick progress.
+- `text-wrap: balance` on headlines and `pretty` on body text.
+- Logical properties in the CSS, sentence case throughout, curly quotes and non-breaking spaces from `src/lib/typo.ts`.
+
+### Motion
+
+- `--ease cubic-bezier(0.22, 1, 0.36, 1)`, `--dur 360ms`.
+- Elements rise 16 px and fade in, staggered 70 ms.
+- Build steps fade and rise.
+- Reduced motion means opacity only.
+- The only big motion is slide 9's reveal.
 
 ---
 
@@ -166,20 +208,20 @@ Headlines are shown with their `*emphasis*` markers.
 
 | # | Slide | Layout and content | Build steps |
 |---|---|---|---|
-| 1 | Cover (dark) | "Saathi" / "काम का साथी" (grey) / "A companion for finding work"; lead "Finding work should feel like *talking to a friend.*"; rows Concept: Voice-first jobs for Bharat, By: Bimanshu Vatsa, Status: Unofficial concept · not affiliated with Lokal. No footer. | none |
-| 2 | Why | "In Bharat, your next job depends on *who you know.*" at the top; "If you can't read the job post and don't know the right person, *work is luck.*" at the bottom | none |
-| 3 | Who | "Meet *Sunita* and *Ramesh.*"; two personas with a tall illustration plus a name and three hairline rows of tags | none |
-| 4 | Proof | 2×2 stats (3 in 4, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–3: next stats; 4: kicker |
-| 5 | What I'm solving | Hairline table rows: number, icon, problem (grey), marigold arrow, answer; pill "*Not now:* payments, skilling, bulk hiring." | none |
-| 6 | What I'm still guessing | Two columns: Supported (leaf chips with checks) and To test (marigold outline chips) | none |
+| 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
+| 2 | Why (dark) | "In Bharat, your next job depends on *who you know.*" at the top; "If you can't read the job post and don't know the right person, *work is luck.*" bottom-right | none |
+| 3 | Who | "Meet *Sunita* and *Ramesh.*"; each persona on an arch-topped colour tile with a name and three hairline rows of tags | none |
+| 4 | Proof | 2×2 light-weight stats (3 in 4, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–3: next stats; 4: kicker |
+| 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |
+| 6 | What I'm still guessing | Supported (solid black chips, yellow checks) and To test (outline chips) | none |
 | 7 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
-| 8 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi and Gopal illustrations, each with a play button that appears only if the clip exists | none |
-| 9 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
-| 10 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane (Make a reel → Ready-to-call lead → Book a slot) over the seeker lane (seven steps, with the Haan node in marigold showing हाँ / Yes) | 0: lanes; 1: marigold arrow from Haan up to the lead, which highlights |
-| 11 | App: seeker side | "Built to be *heard,* not read." on the left; grid of 10 phone frames `s01`–`s10` with numbered captions | 0: all; 1: frames 5 and 7 scale up and the others dim |
+| 8 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
+| 9 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
+| 10 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane over the seeker lane; the Haan node in yellow showing हाँ / Yes | 0: lanes; 1: orange arrow from Haan up to the lead, which highlights |
+| 11 | App: seeker side | "Built to be *heard,* not read."; grid of 10 phone frames `s01`–`s10` with numbered captions | 0: all; 1: frames 5 and 7 scale up and the others dim |
 | 12 | App: employer side | "The recruiter app gets *people who've already said yes.*"; three frames: `s11`, an avatar picker grid, `s13` | none |
-| 13 | How we'll know | Three columns (Seekers, Employers, Guardrails) of hairline metric rows; pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
-| 14 | Thank you (dark) | "धन्यवाद" / "Thank you" (grey); Lakshmi and Gopal top-right with a one-time gentle wave; rows Name, Site, Email | none |
+| 13 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
+| 14 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
 
 ---
 
@@ -189,46 +231,52 @@ Headlines are shown with their `*emphasis*` markers.
 
 | What | Brief said | Now | How to revert |
 |---|---|---|---|
-| Cover and close title size | Headlines 72–120 px (Rule 3) | 248 px, to match the references | `--text-display: 120px` in `tokens.css` |
-| Hindi display titles (cover, close) | Hindi about 1.1× the English | 0.8× on those two titles only, because Baloo 2 looks bigger and heavier than Allo at that size. Everywhere else Hindi is 1.1×. | `.display:lang(hi)` in `slides.css` |
-| Slide 9 English lines | 22 px | 24 px, to meet Rule 3's 24 px minimum | `.bubble__en` |
+| Fonts | Allo (English), Baloo 2 (Hindi) | Author (Lokal's typeface) and Hind, to match Lokal's brand | `index.html` link, `main.tsx` imports, `--font` / `--font-hi` |
+| Gradients | Rule 9: no gradients | Lokal's gradient on headline key words only; no gradient fills anywhere else | `:is(.display, .headline) .em` in `slides.css` |
+| Headline weight | 700–800 | 500, Lokal's medium | `--weight-head` |
+| Colour tokens | cream, brown ink, marigold placeholders | Lokal's own colours (see section 4) | `tokens.css` |
+| Cover and close title size | Headlines 72–120 px (Rule 3) | 248 px | `--text-display: 120px` |
+| Hindi display title on the close | Hindi about 1.1× the English | 0.9× on that title only, to match "Thank you" by eye; elsewhere Hindi is 1.1× | `.display:lang(hi)` |
+| Slide 9 English lines | 22 px | 24 px, to meet Rule 3's minimum | `.bubble__en` |
 | Avatar names inside the slide 12 phone | 24 px minimum | 22 px, so "Electrician" fits; treated as screenshot text | `.avatars__name` |
-| Footer | not specified | 24 px, the Rule 3 minimum | `.foot` |
-| Headline weight | 700–800 | 700, the lower end, which suits two-tone | `.headline` |
-| Allo roundness | `"ROND" 80` (rounded) | `"ROND" 0` (sharp, Inter-like), at the owner's request | `--rond` in `tokens.css` |
+| Close footer | the footer carries the disclaimer | no footer on the close (the stepped blocks fill the bottom); the disclaimer is a pill top-right instead | `SlideView.tsx`, `Close` in `Act3.tsx` |
 
-### ⚠️ Copy that came from Claude, not the brief
+### ⚠️ Copy and visuals that came from Claude, not the brief
 
-- Slide 3 headline "Meet Sunita and Ramesh." (the brief gave no headline).
-- Slide 4 uses the brief's kicker as the headline, shown last.
-- Slide 7 "User stories" label, so the quotes don't read as real.
-- Cover rows: "Concept: Voice-first jobs for Bharat", "By", "Status". The brief's small line "A voice-first jobs concept for Bharat · Bimanshu Vatsa · Unofficial concept for Lokal" became these rows, and "Unofficial concept for Lokal" became the exact Rule 6 line in the Status row.
-- Close rows: labels Name, Site, Email.
-- Speaker notes for slides 5, 10, 11, 12, 13 and 14, plus "The job card at the end is sample data, not a real listing." on slide 9. They use only facts from the brief. Notes for 1, 2, 3, 4, 6, 7 and 8 are the brief's own.
-- Captions under `s01`–`s10` (guesses at the screens): Meet your guide · Who's using the phone? · What work you know · How far you can go · Job reels · Is it safe? · Say "Haan" · Voice intro · Interview booked · Interview reminder.
-- Slide 9 job reel extras:
-  - a picture area at the top with Lakshmi presenting the job
+- **Slide 3:** headline "Meet Sunita and Ramesh." (the brief gave no headline).
+- **Slide 4:** uses the brief's kicker as the headline, shown last.
+- **Slide 7:** "User stories" label, so the quotes don't read as real.
+- **Cover:**
+  - The byline is the brief's small line, minus "Unofficial concept for Lokal", because the disclaimer pill says it exactly.
+  - The Saathi product tile and the speech-bubble mark are Claude's.
+- **Close:** row labels Name, Site, Email.
+- **Speaker notes** for slides 5, 10, 11, 12, 13 and 14, plus "The job card at the end is sample data, not a real listing." on slide 9. They use only facts from the brief. Notes for 1, 2, 3, 4, 6, 7 and 8 are the brief's own.
+- **Captions under `s01`–`s10`** (guesses at the screens): Meet your guide · Who's using the phone? · What work you know · How far you can go · Job reels · Is it safe? · Say "Haan" · Voice intro · Interview booked · Interview reminder.
+- **Slide 9 job reel extras:**
+  - a picture area with Lakshmi presenting the job
   - a "1 of 3" counter
   - a swipe-up chevron
-  - the source line "Sample data · not a real listing"
   - pin and clock icons
-- Slide 9 mic label "बोलिए / Speak".
-- Slide 10 Haan node shows हाँ with "Yes" under it.
-- The tagline gloss is "A companion for finding work" (capitalised).
+  - the source line "Sample data · not a real listing"
+  - the mic label "बोलिए / Speak"
+- **Slide 10:** the Haan node shows हाँ with "Yes" under it.
+- **Tagline gloss:** "A companion for finding work" (capitalised).
+- **Tile colours** for each guide and persona.
+- **Which slides are dark:** 2, 5 and 13.
 
 ### Other choices
 
 - **Word limits (Rule 1):**
   - `npm run check` counts headlines (≤ 12 words) and the supporting line (≤ 20 words). All slides pass.
   - Cards, chips, stat captions, diagram labels and dialogue are reported separately but not held to 20, because the brief's own copy for those runs past 20 on most slides.
-  - Heaviest: slide 7 at 52 words across four cards, and slide 9 at 53 words of dialogue.
   - **No brief copy was cut.**
-- **Slide 12:** the middle frame shows an avatar grid built from `lakshmi.png`, `gopal.png`, `barber.png`, `electrician.png` and `plumber.png` instead of `s12.png`. To use the screenshot, delete `avatarGrid` from that screen in `slides.ts`.
+- **Slide 12:** the middle frame shows an avatar grid instead of `s12.png`. To use the screenshot, delete `avatarGrid` from that screen in `slides.ts`.
 - **`s14.png`:** listed in the brief's assets but used nowhere.
-- **Audio naming:** Lakshmi's five lines on slide 9 use `lakshmi-01.mp3` to `lakshmi-05.mp3` in speaking order, not numbered by the table's row numbers (1, 2, 4, 6, 8). Change the `audio` paths in `slides.ts` if needed.
-- **Proof slide:** step 0 shows the first stat (not a blank grid), so arriving on the slide shows something.
+- **Audio naming:** Lakshmi's five slide 9 lines use `lakshmi-01.mp3` to `lakshmi-05.mp3` in speaking order.
+- **Proof slide:** step 0 shows the first stat.
 - **Back navigation:** going back onto a slide lands on its last build step.
-- **Sources:** each stat's source sits under that stat (bottom-left of its cell) instead of one combined line at the slide's bottom-left.
+- **Sources:** each stat's source sits under that stat.
+- **Not borrowed from Lokal:** their logo, wordmark, four-petal "K" mark, diamond motif, photography and product logos.
 
 ---
 
@@ -263,11 +311,13 @@ src/layouts/Climax.tsx   Slide 9: live chat (scrolls to keep the newest bubbles,
                          voice playback hook, job reel, and the static two-column transcript
                          version for print and the grid
 src/components/          Asset (image or placeholder), Rich (two-tone and auto lang="hi"),
-                         Bits (Bi, Build, Eyebrow, Rows, Source, pad, rise), PhoneFrame,
-                         PlayButton, Waveform, Icons (hand-drawn line icons and the Saathi mark)
+                         Bits (Bi, Build, Eyebrow, Rows, Source, pad, rise), Brand (spectrum
+                         bar, stepped blocks, grid arcs, tile colours), PhoneFrame, PlayButton,
+                         Waveform, Icons (hand-drawn line icons and the Saathi mark)
 src/lib/assets.ts        assetUrl(), image status cache, audio existence check
 src/lib/typo.ts          smart quotes, non-breaking spaces, keepHyphens(), plain()
-src/styles/tokens.css    colours, type scale, grid, motion, light and dark theme variables
+src/styles/tokens.css    Lokal's colours and gradients, type scale, grid, motion, light/dark themes
+index.html               loads Author from Fontshare (licence: link it, don't commit the files)
 src/styles/base.css      stage, notes, grid view, print stylesheet
 src/styles/slides.css    all slide layouts, climax, reduced motion
 scripts/check-words.ts   npm run check (runs on Node's built-in TypeScript support)
@@ -284,9 +334,9 @@ How the pieces work:
 ## 9. Open items and ideas (none started)
 
 1. **Add the real illustrations, screens and audio,** then re-check every slide, especially 3, 8, 9 and 14, where the art is large.
-2. **Swap the colour tokens** for Lokal's palette once the owner has studied it (only the seven at the top of `tokens.css`).
+2. **Colour tokens are now Lokal's.** Adjust them in `tokens.css` if the owner finds closer values (for example, the Lokal Jobs app's own colours).
 3. **Review the ⚠️ items in section 6,** above all the 248 px display titles, the copy Claude wrote, and the screen captions.
-4. **Hindi font:** Allo is now sharp, but Baloo 2 is still rounded. If the Hindi should match, try a non-rounded Devanagari font with Latin support (for example Mukta, Hind or Noto Sans Devanagari). The brief named Baloo 2, so this is the owner's call.
+4. **Check against Lokal's own decks if possible.** This brand study came from lokalapps.com only. Their app UI and pitch decks may differ: for example, how they set Indian-language type or use photography.
 5. **Presenter view:** a separate window (for example, `P` opens `?presenter`, synced with `BroadcastChannel`) with notes, the next slide and a timer, so notes never show while screen sharing.
 6. **Rehearse against the 6–8 minute runtime.** The notes panel's clock starts when it opens.
 7. **Use or drop `s14.png`.**
@@ -300,6 +350,7 @@ How the pieces work:
 ## 10. How it was verified (repeat after any change)
 
 - `npm run build` (typecheck plus Vite build) and `npm run check` pass.
+- In a cloud container, headless Chromium needs `chromium.launch({ proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } })` to reach Fontshare. Without it, Author doesn't load and you are checking the fallback font.
 - **Fit check (Playwright, headless Chromium):**
   - Visit every slide at every build step, at 1920×1080 and 1280×720, after `document.fonts.ready`.
   - Flag any visible element outside the stage, any element whose content overflows its box, and anything overlapping the footer.
@@ -317,7 +368,7 @@ How the pieces work:
   - After clicking it, arrow keys still navigated. A real bug was fixed here: the button had swallowed key presses.
   - On slide 9 the waveform ran while the clip played and stopped when it ended.
 - **Reduced motion:** with `reducedMotion: 'reduce'`, slide 9's phone doesn't move.
-- **Hindi:** checked visually in screenshots. Conjuncts render correctly in Baloo 2 (नमस्ते, क्या, नौकरियाँ, धन्यवाद).
+- **Hindi:** checked visually in screenshots. Conjuncts render correctly in Hind (नमस्ते, क्या, बढ़िया, धन्यवाद).
 
 In a Claude Code cloud container, Playwright and Chromium come pre-installed (`require('playwright')`). Don't reinstall them.
 
@@ -327,6 +378,7 @@ In a Claude Code cloud container, Playwright and Chromium come pre-installed (`r
 
 - Follows rules strictly and wants to hear about **every** cut, rewrite or departure, listed so they can check it.
 - Cares about visual craft. Liked Widelab and cnvrt labs: editorial grotesk type, two-tone text, hairlines, lots of air.
+- Then asked for the deck to match **Lokal's brand language completely** (lokalapps.com). That is now the governing style; keep new work consistent with section 4.
 - Asked for the `better-typography`, `better-layout` and `better-writing` skills (by Jakub). Load them if the new account has them.
 - Copy voice: warm, respectful, rooted in Bharat, plain and short, sentence case. Honest that the research shows access, not adoption.
 - Commit to the working branch and push. Don't open a pull request unless asked.

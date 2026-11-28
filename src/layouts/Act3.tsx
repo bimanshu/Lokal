@@ -1,4 +1,5 @@
 import { Asset } from '../components/Asset';
+import { Steps } from '../components/Brand';
 import { Bi, Build, Eyebrow, pad, Rows, rise } from '../components/Bits';
 import { PhoneFrame } from '../components/PhoneFrame';
 import { PlayButton } from '../components/PlayButton';
@@ -31,7 +32,7 @@ export function Approach({ slide, mode }: LayoutProps<ApproachSlide>) {
         </h1>
         <ul className="pills rise" style={rise(1)}>
           {slide.chips.map((c) => (
-            <li className="pill" key={c}>
+            <li className="pill pill--outline" key={c}>
               {c}
             </li>
           ))}
@@ -40,7 +41,9 @@ export function Approach({ slide, mode }: LayoutProps<ApproachSlide>) {
       <div className="approach__guides">
         {slide.guides.map((g, i) => (
           <figure className={`guide guide--${g.color} rise`} style={rise(2 + i)} key={g.name}>
-            <Asset src={g.image} alt={`${g.name}, illustrated guide`} className="guide__art" />
+            <div className="tile guide__tile" style={{ background: `var(--${g.color})` }}>
+              <Asset src={g.image} alt={`${g.name}, illustrated guide`} className="guide__art" />
+            </div>
             <figcaption className="guide__caption">
               <PlayButton
                 src={g.audio}
@@ -159,7 +162,7 @@ export function Screens({ slide, step }: LayoutProps<ScreensSlide>) {
             key={s.file}
           >
             <div className="frame__lift">
-              <PhoneFrame width={many ? 164 : 300}>
+              <PhoneFrame width={many ? 158 : 300}>
                 {s.avatarGrid ? (
                   <AvatarGrid avatars={s.avatarGrid} />
                 ) : (
@@ -203,7 +206,7 @@ export function Metrics({ slide }: LayoutProps<MetricsSlide>) {
           </section>
         ))}
       </div>
-      <p className="pill rise" style={rise(4)}>
+      <p className="pill pill--outline rise" style={rise(4)}>
         <Rich text={slide.support} />
       </p>
     </div>
@@ -213,26 +216,28 @@ export function Metrics({ slide }: LayoutProps<MetricsSlide>) {
 export function Close({ slide }: LayoutProps<CloseSlide>) {
   return (
     <div className="close">
+      <p className="pill pill--outline close__disclaimer rise" style={rise(0)}>
+        {slide.disclaimer}
+      </p>
       <div className="close__title">
         <h1 className="display rise" style={rise(0)} lang="hi">
           {slide.thanks.hi}
         </h1>
-        <p className="display display--soft rise" style={rise(1)}>
-          {slide.thanks.en}
+        <p className="display rise" style={rise(1)}>
+          <Rich text={`*${slide.thanks.en}*`} />
         </p>
       </div>
-      <div className="close__guides">
-        {slide.guides.map((g, i) => (
-          <Asset
-            key={g.name}
-            src={g.image}
-            alt={`${g.name} waving`}
-            className={`close__guide close__guide--${i} rise`}
-            style={rise(2 + i)}
-          />
-        ))}
-      </div>
-      <Rows rows={slide.contact} className="close__rows rise" style={rise(4)} />
+      <Rows rows={slide.contact} className="close__rows rise" style={rise(2)} />
+      <Steps className="close__steps rise" />
+      {slide.guides.map((g, i) => (
+        <Asset
+          key={g.name}
+          src={g.image}
+          alt={`${g.name} waving`}
+          className={`close__guide close__guide--${i} rise`}
+          style={rise(3 + i)}
+        />
+      ))}
     </div>
   );
 }

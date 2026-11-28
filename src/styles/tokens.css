@@ -1,50 +1,70 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Design tokens. The seven colours are placeholders: swap them here and the
-   rest of the deck follows, because every other colour is mixed from them.
+   Design tokens, matched to Lokal's brand as seen on lokalapps.com: Author
+   type, black on #F4F4F4 rounded panels over #242424, the yellow → orange →
+   magenta → purple spectrum, and gradient key words. Every other colour in the
+   deck is mixed from these.
    ───────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --bg: #fff7ec; /* warm cream */
-  --ink: #2a211b;
-  --muted: #7b6b5d;
-  --accent: #f0a030; /* marigold */
-  --leaf: #3e8e5a; /* "verified" and "supported" */
-  --lakshmi: #e8735a;
-  --gopal: #4a7fc1;
+  /* Neutrals */
+  --bg: #f4f4f4; /* light panels */
+  --ink: #000000; /* text on light */
+  --night: #242424; /* dark sections, and the frame behind light panels */
+  --muted: #646464; /* secondary text */
+  --line: #c9c9c9; /* hairline rules */
+  --card: #ffffff; /* cards and screens on a light panel */
+
+  /* Brand spectrum */
+  --yellow: #fdb100;
+  --orange: #fd5c05;
+  --magenta: #cb005b;
+  --purple: #6500aa;
+  --violet: #dd03f5; /* end of the gradient on dark */
+
+  /* Gradient key words: one for light panels, one for dark sections */
+  --gradient: linear-gradient(90deg, var(--orange), var(--magenta) 50%, var(--purple));
+  --gradient-dark: linear-gradient(90deg, var(--yellow), var(--orange) 20%, var(--violet));
+
+  /* Roles */
+  --accent: var(--yellow); /* the Haan action, the mic, highlights */
+  --leaf: #13914a; /* "verified" inside the app mock-ups */
+  --lakshmi: var(--orange);
+  --gopal: var(--purple);
 
   /* Mixed from the tokens above */
-  --card: color-mix(in oklab, var(--bg) 40%, white);
-  --frame: color-mix(in oklab, var(--bg) 90%, var(--ink));
+  --frame: var(--night);
   --accent-soft: color-mix(in oklab, var(--accent) 22%, var(--bg));
   --leaf-soft: color-mix(in oklab, var(--leaf) 14%, var(--bg));
-  --lakshmi-soft: color-mix(in oklab, var(--lakshmi) 16%, var(--bg));
-  --gopal-soft: color-mix(in oklab, var(--gopal) 14%, var(--bg));
+  --lakshmi-soft: color-mix(in oklab, var(--lakshmi) 14%, var(--bg));
+  --gopal-soft: color-mix(in oklab, var(--gopal) 12%, var(--bg));
 
   /* Shape */
-  --radius-card: 28px;
+  --radius-panel: 40px; /* Lokal's section panels */
+  --panel-inset: 12px; /* the dark frame showing around a light panel */
+  --radius-card: 24px;
   --radius-phone: 44px;
   --hair: 1.5px; /* hairline rules: 1px once scaled to a 1280px screen */
-  --shadow: 0 2px 8px color-mix(in oklab, var(--ink) 9%, transparent);
+  --shadow: 0 2px 8px color-mix(in oklab, var(--ink) 8%, transparent);
 
   /* Motion: calm fades and rises, easing out */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 360ms;
 
-  /* Type. Allo covers Latin; Devanagari falls back to Baloo 2. */
-  --font: 'Allo', 'Baloo 2', sans-serif;
-  --font-hi: 'Baloo 2', 'Allo', sans-serif;
-  /* Roundness 0 is Allo's sharp cut: a neutral grotesk, closer to Inter.
-     The brief asked for 80 (rounded); the owner switched it to sharp. */
-  --rond: 'ROND' 0;
+  /* Type. Author (Indian Type Foundry, loaded from Fontshare in index.html)
+     covers Latin; Hind, from the same foundry, covers Devanagari. */
+  --font: 'Author', 'Hind', Arial, sans-serif;
+  --font-hi: 'Hind', 'Author', Arial, sans-serif;
+  --weight-head: 500; /* Lokal sets headlines at medium */
+  --weight-stat: 300; /* and big numbers light */
   /* Devanagari looks smaller at the same size, so Hindi runs a little larger */
   --hi-scale: 1.1;
 
   /* Type scale, named by use. Stage pixels on the 1920×1080 canvas. */
   --text-display: 248px; /* cover and close only */
-  --text-stat: 168px; /* big numbers */
+  --text-stat: 180px; /* big numbers */
   --text-h1: 112px; /* slide headlines */
   --text-h2: 88px; /* the proof kicker */
-  --text-lead: 48px; /* supporting lines */
+  --text-lead: 44px; /* supporting lines */
   --text-body: 38px; /* quotes, table rows */
   --text-small: 32px; /* chips, lists, captions in large frames */
   --text-label: 24px; /* uppercase labels, footer, small captions */
@@ -60,19 +80,21 @@
 .slide {
   --page: var(--bg);
   --fg: var(--ink);
-  --fg-soft: color-mix(in oklab, var(--ink) 42%, var(--bg)); /* the grey half of two-tone text */
+  --fg-soft: color-mix(in oklab, var(--ink) 40%, var(--bg)); /* the grey half of two-tone text */
   --fg-muted: var(--muted); /* small grey text that still needs to read */
-  --rule: color-mix(in oklab, var(--ink) 16%, var(--bg));
+  --rule: var(--line);
   --surface: var(--card);
-  --wash: color-mix(in oklab, var(--ink) 6%, var(--bg));
+  --wash: color-mix(in oklab, var(--ink) 5%, var(--bg));
+  --key: var(--gradient);
 }
 
 .slide[data-theme='dark'] {
-  --page: var(--ink);
-  --fg: var(--bg);
-  --fg-soft: color-mix(in oklab, var(--bg) 46%, var(--ink));
-  --fg-muted: color-mix(in oklab, var(--bg) 64%, var(--ink));
-  --rule: color-mix(in oklab, var(--bg) 20%, var(--ink));
-  --surface: color-mix(in oklab, var(--bg) 8%, var(--ink));
-  --wash: color-mix(in oklab, var(--bg) 9%, var(--ink));
+  --page: var(--night);
+  --fg: #ffffff;
+  --fg-soft: color-mix(in oklab, #ffffff 45%, var(--night));
+  --fg-muted: color-mix(in oklab, #ffffff 62%, var(--night));
+  --rule: color-mix(in oklab, #ffffff 18%, var(--night));
+  --surface: color-mix(in oklab, #ffffff 7%, var(--night));
+  --wash: color-mix(in oklab, #ffffff 8%, var(--night));
+  --key: var(--gradient-dark);
 }

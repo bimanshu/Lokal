@@ -1,9 +1,9 @@
 import { Fragment, type ReactNode } from 'react';
 
 // A run of Devanagari, including the spaces and punctuation between its words.
-const DEVANAGARI = /([ऀ-ॿ‌‍]+(?:[\s!?,]+[ऀ-ॿ‌‍]+)*)/;
+const DEVANAGARI = /([\u0900-\u097F\u200C\u200D]+(?:[\s!?,]+[\u0900-\u097F\u200C\u200D]+)*)/;
 
-/** Wraps Devanagari runs in lang="hi" so Baloo 2 shapes them as Hindi. */
+/** Wraps Devanagari runs in lang="hi" so the Hindi font (Hind) shapes them. */
 function withHindi(text: string): ReactNode[] {
   return text.split(DEVANAGARI).map((part, i) =>
     i % 2 === 1 ? (

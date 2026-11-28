@@ -4,9 +4,9 @@
 // Rule 1: a headline of at most 12 words, plus at most 20 words of supporting
 // text. Run `npm run check` after editing to count them.
 //
-// Two-tone text: wrap the words that carry the point in *asterisks*. They show
-// in full ink and the rest of the line steps back to grey. Hindi in Devanagari
-// is tagged lang="hi" automatically.
+// Key words: wrap the words that carry the point in *asterisks*. In headlines
+// they take Lokal's gradient; in supporting lines and quotes they stay black
+// while the rest turns grey. Hindi in Devanagari is tagged lang="hi" automatically.
 //
 // Asset paths are relative to /public. Missing files show a placeholder with
 // the filename, and missing audio hides its play button.
@@ -28,16 +28,12 @@ const deck: Deck = {
     {
       kind: 'cover',
       act: 1,
-      theme: 'dark',
       title: 'Cover',
       headline: 'Saathi',
       tagline: { hi: 'काम का साथी', en: 'A companion for finding work' },
       line: 'Finding work should feel like *talking to a friend.*',
-      details: [
-        { label: 'Concept', value: 'Voice-first jobs for Bharat' },
-        { label: 'By', value: 'Bimanshu Vatsa' },
-        { label: 'Status', value: 'Unofficial concept · not affiliated with Lokal' },
-      ],
+      byline: 'A voice-first jobs concept for Bharat · Bimanshu Vatsa',
+      disclaimer: 'Unofficial concept · not affiliated with Lokal',
       notes:
         'I spent the weekend on one question: what if finding work was as easy as talking to a friend?',
     },
@@ -45,6 +41,7 @@ const deck: Deck = {
     {
       kind: 'statement',
       act: 1,
+      theme: 'dark',
       title: 'Why',
       headline: 'In Bharat, your next job depends on *who you know.*',
       support: "If you can't read the job post and don't know the right person, *work is luck.*",
@@ -108,6 +105,7 @@ const deck: Deck = {
     {
       kind: 'solving',
       act: 2,
+      theme: 'dark',
       title: "What I'm solving",
       headline: "What I'm *solving*",
       rows: [
@@ -348,6 +346,7 @@ const deck: Deck = {
     {
       kind: 'metrics',
       act: 3,
+      theme: 'dark',
       title: "How we'll know",
       headline: "How we'll *know*",
       columns: [
@@ -373,7 +372,6 @@ const deck: Deck = {
     {
       kind: 'close',
       act: 3,
-      theme: 'dark',
       title: 'Thank you',
       thanks: { hi: 'धन्यवाद', en: 'Thank you' },
       contact: [
@@ -381,6 +379,7 @@ const deck: Deck = {
         { label: 'Site', value: 'bimanshu.com' },
         { label: 'Email', value: 'bimanshuvatsa@gmail.com' },
       ],
+      disclaimer: 'Unofficial concept · not affiliated with Lokal',
       guides: [
         { name: 'Lakshmi', image: 'illustrations/lakshmi.png' },
         { name: 'Gopal', image: 'illustrations/gopal.png' },

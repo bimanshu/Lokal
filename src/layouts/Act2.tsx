@@ -28,7 +28,7 @@ export function Solving({ slide }: LayoutProps<SolvingSlide>) {
           );
         })}
       </ol>
-      <p className="pill rise" style={rise(4)}>
+      <p className="pill pill--outline rise" style={rise(4)}>
         <Rich text={slide.support} />
       </p>
     </div>

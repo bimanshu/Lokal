@@ -26,8 +26,9 @@ export type CoverSlide = Base & {
   headline: string;
   tagline: Bilingual;
   line: string;
-  /** Spec rows at the bottom. One of them carries the "unofficial concept" line. */
-  details: Row[];
+  byline: string;
+  /** Shown as an outline pill, top right. */
+  disclaimer: string;
 };
 
 export type StatementSlide = Base & {
@@ -151,6 +152,8 @@ export type CloseSlide = Base & {
   kind: 'close';
   thanks: Bilingual;
   contact: Row[];
+  /** Shown as an outline pill; the close has no footer, so it carries the line itself. */
+  disclaimer: string;
   guides: { name: string; image: AssetPath }[];
 };
 

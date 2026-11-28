@@ -11,8 +11,7 @@
     "check": "node scripts/check-words.ts"
   },
   "dependencies": {
-    "@fontsource/baloo-2": "^5.2.8",
-    "allo-font": "^1.1.1",
+    "@fontsource/hind": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

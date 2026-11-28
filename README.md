@@ -2,7 +2,9 @@
 
 A 14-slide story deck for **Saathi**, a voice-first jobs concept for Bharat. It's an unofficial concept and isn't affiliated with Lokal.
 
-Built with Vite, React and TypeScript on a 1920×1080 stage that scales to fit any window.
+Built with Vite, React and TypeScript on a 1920×1080 stage that scales to fit any window. The look follows Lokal's brand language from lokalapps.com: Author type, black on light-grey rounded panels over near-black, and the yellow, orange, magenta and purple spectrum. It uses no Lokal logo.
+
+**Fonts:** Author (by Indian Type Foundry) loads from Fontshare, so the deck needs an internet connection to show it. Its licence doesn't allow committing the font files. Hindi uses Hind, installed with npm.
 
 Picking this up in a new session? Read [`HANDOFF.md`](HANDOFF.md) first. It has the full context, every decision so far, the open items and the original brief.
 
@@ -34,9 +36,9 @@ Every slide has its own URL: `#/4` is slide 4, and `#/9/3` is slide 9 at build s
 
 All copy and speaker notes live in **`src/slides.ts`**. Type straight quotes; they're curled on screen.
 
-Headlines are two-tone. Wrap the words that carry the point in asterisks, as in `'In Bharat, your next job depends on *who you know.*'`. Those words show in full ink and the rest of the line steps back to grey. Hindi in Devanagari is tagged as Hindi automatically, wherever it appears.
+To highlight the words that carry the point, wrap them in asterisks, as in `'In Bharat, your next job depends on *who you know.*'`. Hindi in Devanagari is tagged as Hindi automatically, wherever it appears.
 
-To make a slide dark, give it `theme: 'dark'` (the cover and close have it).
+To make a slide dark, give it `theme: 'dark'` (slides 2, 5 and 13 have it).
 
 To check Rule 1 (headline ≤ 12 words, supporting text ≤ 20) after editing, run:
 
@@ -46,7 +48,9 @@ npm run check
 
 ## Swap the colours and sizes
 
-The seven colour tokens are at the top of **`src/styles/tokens.css`**. Every other colour is mixed from them, and dark slides swap the page and ink colours.
+Lokal's colours, the brand spectrum and the two gradients are at the top of **`src/styles/tokens.css`**. Every other colour is mixed from them, and dark slides (`theme: 'dark'` in `slides.ts`) swap the page and ink colours.
+
+In headlines, the `*asterisk*` words take Lokal's gradient. In supporting lines and quotes they stay black while the rest turns grey.
 
 The type scale and page grid are in the same file. `--text-display` sets the size of the cover and closing titles.
 

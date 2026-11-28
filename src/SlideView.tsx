@@ -47,7 +47,7 @@ function Ticks({ index, total }: { index: number; total: number }) {
   );
 }
 
-/** One 1920×1080 slide. Every slide but the cover carries the footer. */
+/** One 1920×1080 slide. The cover and close carry the disclaimer themselves; every other slide has the footer. */
 export function SlideView({
   slide,
   step,
@@ -71,7 +71,7 @@ export function SlideView({
       aria-label={`Slide ${index + 1} of ${total}: ${slide.title}`}
     >
       <Layout slide={slide} step={step} mode={mode} />
-      {slide.kind !== 'cover' && (
+      {slide.kind !== 'cover' && slide.kind !== 'close' && (
         <footer className="foot">
           <span className="foot__num">{String(index + 1).padStart(2, '0')}</span>
           <span className="foot__act">{deck.acts[slide.act]}</span>
