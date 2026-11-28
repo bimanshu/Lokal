@@ -4,6 +4,10 @@
 // Rule 1: a headline of at most 12 words, plus at most 20 words of supporting
 // text. Run `npm run check` after editing to count them.
 //
+// Two-tone text: wrap the words that carry the point in *asterisks*. They show
+// in full ink and the rest of the line steps back to grey. Hindi in Devanagari
+// is tagged lang="hi" automatically.
+//
 // Asset paths are relative to /public. Missing files show a placeholder with
 // the filename, and missing audio hides its play button.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -24,12 +28,16 @@ const deck: Deck = {
     {
       kind: 'cover',
       act: 1,
+      theme: 'dark',
       title: 'Cover',
       headline: 'Saathi',
-      tagline: { hi: 'काम का साथी', en: 'a companion for finding work' },
-      line: 'Finding work should feel like talking to a friend.',
-      byline: 'A voice-first jobs concept for Bharat · Bimanshu Vatsa',
-      disclaimer: 'Unofficial concept · not affiliated with Lokal',
+      tagline: { hi: 'काम का साथी', en: 'A companion for finding work' },
+      line: 'Finding work should feel like *talking to a friend.*',
+      details: [
+        { label: 'Concept', value: 'Voice-first jobs for Bharat' },
+        { label: 'By', value: 'Bimanshu Vatsa' },
+        { label: 'Status', value: 'Unofficial concept · not affiliated with Lokal' },
+      ],
       notes:
         'I spent the weekend on one question: what if finding work was as easy as talking to a friend?',
     },
@@ -38,9 +46,8 @@ const deck: Deck = {
       kind: 'statement',
       act: 1,
       title: 'Why',
-      eyebrow: 'Why',
-      headline: 'In Bharat, your next job depends on who you know.',
-      support: "If you can't read the job post and don't know the right person, work is luck.",
+      headline: 'In Bharat, your next job depends on *who you know.*',
+      support: "If you can't read the job post and don't know the right person, *work is luck.*",
       notes:
         "My barber in Vadodara left his home state with one phone number. A friend of a friend found him his job.\n\nI grew up in Bihar, and that's how almost everyone I know found work.",
     },
@@ -49,8 +56,7 @@ const deck: Deck = {
       kind: 'personas',
       act: 1,
       title: 'Who',
-      eyebrow: 'Who',
-      headline: 'Meet Sunita and Ramesh.',
+      headline: 'Meet *Sunita* and *Ramesh.*',
       people: [
         {
           name: 'Sunita',
@@ -71,7 +77,6 @@ const deck: Deck = {
       kind: 'proof',
       act: 1,
       title: 'Proof',
-      eyebrow: 'Proof',
       stats: [
         {
           figure: '3 in 4',
@@ -94,7 +99,7 @@ const deck: Deck = {
           source: 'Source: NSO telecom survey, 2025',
         },
       ],
-      headline: "The phone is there. The friend isn't.",
+      headline: "The phone is there. *The friend isn't.*",
       notes:
         'This shows access, not adoption. Whether people will use it is what I still need to test.',
     },
@@ -104,7 +109,7 @@ const deck: Deck = {
       kind: 'solving',
       act: 2,
       title: "What I'm solving",
-      headline: "What I'm solving",
+      headline: "What I'm *solving*",
       rows: [
         { icon: 'read', problem: "Can't read the job", answer: 'Lakshmi says it out loud.' },
         {
@@ -118,7 +123,7 @@ const deck: Deck = {
           answer: 'Lakshmi and Gopal are that friend.',
         },
       ],
-      support: 'Not now: payments, skilling, bulk hiring.',
+      support: '*Not now:* payments, skilling, bulk hiring.',
       notes:
         "Three problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nPayments, skilling and bulk hiring matter, but they come after the first match.",
     },
@@ -127,7 +132,7 @@ const deck: Deck = {
       kind: 'assumptions',
       act: 2,
       title: "What I'm still guessing",
-      headline: "What I'm still guessing",
+      headline: "What I'm still *guessing*",
       supported: {
         label: 'Supported',
         items: ['Jobs travel through friends', 'Phones are shared'],
@@ -150,27 +155,27 @@ const deck: Deck = {
       act: 2,
       title: 'What they need',
       eyebrow: 'User stories',
-      headline: 'What they need',
+      headline: 'What they *need*',
       cards: [
         {
           who: 'Sunita',
           image: 'illustrations/sunita.png',
-          text: "I want to hear jobs in my language, so I don't have to read.",
+          text: "I want to *hear jobs in my language,* so I don't have to read.",
         },
         {
           who: 'Sunita',
           image: 'illustrations/sunita.png',
-          text: "I want to know it's safe, so my family says yes.",
+          text: "I want to *know it's safe,* so my family says yes.",
         },
         {
           who: 'Ramesh',
           image: 'illustrations/ramesh.png',
-          text: "I want a city job through someone I trust, so I don't pay a middleman.",
+          text: "I want *a city job through someone I trust,* so I don't pay a middleman.",
         },
         {
           who: 'Shop owner',
           image: 'illustrations/owner.png',
-          text: "I want people who've already said yes, so I stop chasing no-shows.",
+          text: "I want *people who've already said yes,* so I stop chasing no-shows.",
         },
       ],
       notes: 'These are user stories, not real quotes.',
@@ -181,8 +186,7 @@ const deck: Deck = {
       kind: 'approach',
       act: 3,
       title: 'The approach',
-      eyebrow: 'The approach',
-      headline: 'Voice first. Text second. A friend, always.',
+      headline: 'Voice first. Text second. *A friend, always.*',
       guides: [
         {
           name: 'Lakshmi',
@@ -269,8 +273,7 @@ const deck: Deck = {
       kind: 'flow',
       act: 3,
       title: 'The flow',
-      eyebrow: 'The flow',
-      headline: 'Every “Haan” becomes a warm lead.',
+      headline: 'Every “Haan” becomes a *warm lead.*',
       employer: {
         label: 'Employer (recruiter app)',
         steps: [
@@ -300,8 +303,7 @@ const deck: Deck = {
       kind: 'screens',
       act: 3,
       title: 'The app: seeker side',
-      eyebrow: 'The app · seeker side',
-      headline: 'Built to be heard, not read.',
+      headline: 'Built to be *heard,* not read.',
       screens: [
         { file: 'screens/s01.png', caption: 'Meet your guide' },
         { file: 'screens/s02.png', caption: "Who's using the phone?" },
@@ -323,8 +325,7 @@ const deck: Deck = {
       kind: 'screens',
       act: 3,
       title: 'The app: employer side',
-      eyebrow: 'The app · employer side',
-      headline: "The recruiter app gets people who've already said yes.",
+      headline: "The recruiter app gets *people who've already said yes.*",
       screens: [
         { file: 'screens/s11.png', caption: 'Make your job reel' },
         {
@@ -348,7 +349,7 @@ const deck: Deck = {
       kind: 'metrics',
       act: 3,
       title: "How we'll know",
-      headline: "How we'll know",
+      headline: "How we'll *know*",
       columns: [
         {
           label: 'Seekers',
@@ -364,7 +365,7 @@ const deck: Deck = {
           tone: 'guard',
         },
       ],
-      support: 'First test: 5 people, 3 screens, 5 minutes.',
+      support: '*First test:* 5 people, 3 screens, 5 minutes.',
       notes:
         "Seekers: do they finish meeting their guide, how often do they say Haan, and do they send a voice intro?\n\nEmployers: are leads called within 24 hours, do people show up, and how many joinings does each posting get?\n\nGuardrails: reports of fake or unsafe jobs, and drop-off on the very first screen.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
     },
@@ -372,9 +373,14 @@ const deck: Deck = {
     {
       kind: 'close',
       act: 3,
+      theme: 'dark',
       title: 'Thank you',
       thanks: { hi: 'धन्यवाद', en: 'Thank you' },
-      contact: ['Bimanshu Vatsa', 'bimanshu.com', 'bimanshuvatsa@gmail.com'],
+      contact: [
+        { label: 'Name', value: 'Bimanshu Vatsa' },
+        { label: 'Site', value: 'bimanshu.com' },
+        { label: 'Email', value: 'bimanshuvatsa@gmail.com' },
+      ],
       guides: [
         { name: 'Lakshmi', image: 'illustrations/lakshmi.png' },
         { name: 'Gopal', image: 'illustrations/gopal.png' },

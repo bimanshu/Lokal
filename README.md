@@ -31,15 +31,21 @@ Every slide has its own URL: `#/4` is slide 4, and `#/9/3` is slide 9 at build s
 
 All copy and speaker notes live in **`src/slides.ts`**. Type straight quotes; they're curled on screen.
 
+Headlines are two-tone. Wrap the words that carry the point in asterisks, as in `'In Bharat, your next job depends on *who you know.*'`. Those words show in full ink and the rest of the line steps back to grey. Hindi in Devanagari is tagged as Hindi automatically, wherever it appears.
+
+To make a slide dark, give it `theme: 'dark'` (the cover and close have it).
+
 To check Rule 1 (headline ≤ 12 words, supporting text ≤ 20) after editing, run:
 
 ```bash
 npm run check
 ```
 
-## Swap the colours
+## Swap the colours and sizes
 
-The seven colour tokens are at the top of **`src/styles/tokens.css`**. Every other colour is mixed from them.
+The seven colour tokens are at the top of **`src/styles/tokens.css`**. Every other colour is mixed from them, and dark slides swap the page and ink colours.
+
+The type scale and page grid are in the same file. `--text-display` sets the size of the cover and closing titles.
 
 ## Add the art and audio
 

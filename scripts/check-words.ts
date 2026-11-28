@@ -4,8 +4,9 @@
 // "Supporting text" is the prose under the headline: sublines, kickers and small
 // lines. Cards, chips, stats, captions, diagram labels and the climax dialogue
 // are listed separately so you can see how busy each slide is.
-// Not counted: source lines, the footer, bylines, speaker notes, filenames, and
-// Hindi when an English line sits under it (the English is counted instead).
+// Not counted: source lines, the footer, spec rows on the cover and close,
+// speaker notes, filenames, *emphasis* markers, and Hindi when an English line
+// sits under it (the English is counted instead).
 
 import deck from '../src/slides.ts';
 import type { Slide } from '../src/types.ts';
@@ -13,7 +14,7 @@ import type { Slide } from '../src/types.ts';
 const HEADLINE_MAX = 12;
 const SUPPORT_MAX = 20;
 
-const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const words = (s: string) => s.replace(/\*/g, '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sum = (list: string[]) => list.reduce((n, s) => n + words(s), 0);
 
 type Parts = { headline: string; support: string[]; items: string[]; itemsLabel: string };

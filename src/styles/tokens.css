@@ -14,8 +14,6 @@
 
   /* Mixed from the tokens above */
   --card: color-mix(in oklab, var(--bg) 40%, white);
-  --soft: color-mix(in oklab, var(--bg) 94%, var(--ink));
-  --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --frame: color-mix(in oklab, var(--bg) 90%, var(--ink));
   --accent-soft: color-mix(in oklab, var(--accent) 22%, var(--bg));
   --leaf-soft: color-mix(in oklab, var(--leaf) 14%, var(--bg));
@@ -25,6 +23,7 @@
   /* Shape */
   --radius-card: 28px;
   --radius-phone: 44px;
+  --hair: 1.5px; /* hairline rules: 1px once scaled to a 1280px screen */
   --shadow: 0 2px 8px color-mix(in oklab, var(--ink) 9%, transparent);
 
   /* Motion: calm fades and rises, easing out */
@@ -37,4 +36,41 @@
   --rond: 'ROND' 80;
   /* Devanagari looks smaller at the same size, so Hindi runs a little larger */
   --hi-scale: 1.1;
+
+  /* Type scale, named by use. Stage pixels on the 1920×1080 canvas. */
+  --text-display: 248px; /* cover and close only */
+  --text-stat: 168px; /* big numbers */
+  --text-h1: 112px; /* slide headlines */
+  --text-h2: 88px; /* the proof kicker */
+  --text-lead: 48px; /* supporting lines */
+  --text-body: 38px; /* quotes, table rows */
+  --text-small: 32px; /* chips, lists, captions in large frames */
+  --text-label: 24px; /* uppercase labels, footer, small captions */
+  --text-source: 18px; /* source lines only */
+
+  /* Page grid */
+  --margin-x: 72px;
+  --margin-top: 64px;
+  --gutter: 32px;
+}
+
+/* Each slide sets its own page and ink, so dark slides just swap them. */
+.slide {
+  --page: var(--bg);
+  --fg: var(--ink);
+  --fg-soft: color-mix(in oklab, var(--ink) 42%, var(--bg)); /* the grey half of two-tone text */
+  --fg-muted: var(--muted); /* small grey text that still needs to read */
+  --rule: color-mix(in oklab, var(--ink) 16%, var(--bg));
+  --surface: var(--card);
+  --wash: color-mix(in oklab, var(--ink) 6%, var(--bg));
+}
+
+.slide[data-theme='dark'] {
+  --page: var(--ink);
+  --fg: var(--bg);
+  --fg-soft: color-mix(in oklab, var(--bg) 46%, var(--ink));
+  --fg-muted: color-mix(in oklab, var(--bg) 64%, var(--ink));
+  --rule: color-mix(in oklab, var(--bg) 20%, var(--ink));
+  --surface: color-mix(in oklab, var(--bg) 8%, var(--ink));
+  --wash: color-mix(in oklab, var(--bg) 9%, var(--ink));
 }

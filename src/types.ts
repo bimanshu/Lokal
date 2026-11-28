@@ -6,14 +6,19 @@ export type Bilingual = { hi: string; en: string };
 /** A path inside /public, e.g. "illustrations/lakshmi.png". */
 export type AssetPath = string;
 
+/** A label and value on one hairline row, like a spec sheet. */
+export type Row = { label: string; value: string };
+
 type Base = {
-  /** Short name for the grid view and the notes panel. */
+  /** Short name for the footer, the grid view and the notes panel. */
   title: string;
   act: 1 | 2 | 3;
   /** Speaker notes, shown with N. Use blank lines between paragraphs. */
   notes: string;
-  /** Small label above the headline. */
+  /** Small uppercase label above the headline. */
   eyebrow?: string;
+  /** Dark slides swap the page and ink colours. */
+  theme?: 'light' | 'dark';
 };
 
 export type CoverSlide = Base & {
@@ -21,8 +26,8 @@ export type CoverSlide = Base & {
   headline: string;
   tagline: Bilingual;
   line: string;
-  byline: string;
-  disclaimer: string;
+  /** Spec rows at the bottom. One of them carries the "unofficial concept" line. */
+  details: Row[];
 };
 
 export type StatementSlide = Base & {
@@ -145,7 +150,7 @@ export type MetricsSlide = Base & {
 export type CloseSlide = Base & {
   kind: 'close';
   thanks: Bilingual;
-  contact: string[];
+  contact: Row[];
   guides: { name: string; image: AssetPath }[];
 };
 

@@ -172,7 +172,7 @@ export default function App() {
               mode="live"
               index={pos.index}
               total={total}
-              footer={deck.footer}
+              deck={deck}
             />
           </div>
         </div>
@@ -293,7 +293,7 @@ function GridView({
                         mode="static"
                         index={i}
                         total={total}
-                        footer={deck.footer}
+                        deck={deck}
                       />
                     </span>
                   </span>
@@ -323,7 +323,7 @@ function PrintDeck() {
             mode="static"
             index={i}
             total={total}
-            footer={deck.footer}
+            deck={deck}
           />
         </div>
       ))}

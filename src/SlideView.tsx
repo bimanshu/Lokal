@@ -3,7 +3,7 @@ import { Assumptions, Needs, Solving } from './layouts/Act2';
 import { Approach, Close, Flow, Metrics, Screens } from './layouts/Act3';
 import { Climax } from './layouts/Climax';
 import type { Mode } from './layouts/shared';
-import type { Slide } from './types';
+import type { Deck, Slide } from './types';
 
 function Layout({ slide, step, mode }: { slide: Slide; step: number; mode: Mode }) {
   switch (slide.kind) {
@@ -36,35 +36,48 @@ function Layout({ slide, step, mode }: { slide: Slide; step: number; mode: Mode 
   }
 }
 
-/** One 1920×1080 slide, with the concept footer on every slide except the cover. */
+/** Tick marks for where you are in the deck: past, now, still to come. */
+function Ticks({ index, total }: { index: number; total: number }) {
+  return (
+    <span className="ticks" aria-hidden>
+      {Array.from({ length: total }, (_, i) => (
+        <i key={i} data-state={i < index ? 'past' : i === index ? 'now' : 'next'} />
+      ))}
+    </span>
+  );
+}
+
+/** One 1920×1080 slide. Every slide but the cover carries the footer. */
 export function SlideView({
   slide,
   step,
   mode,
   index,
   total,
-  footer,
+  deck,
 }: {
   slide: Slide;
   step: number;
   mode: Mode;
   index: number;
   total: number;
-  footer: string;
+  deck: Pick<Deck, 'footer' | 'acts'>;
 }) {
   return (
     <section
       className={`slide slide--${slide.kind}`}
       data-mode={mode}
+      data-theme={slide.theme ?? 'light'}
       aria-label={`Slide ${index + 1} of ${total}: ${slide.title}`}
     >
       <Layout slide={slide} step={step} mode={mode} />
       {slide.kind !== 'cover' && (
-        <footer className="slide__footer">
-          <span>{footer}</span>
-          <span className="slide__num">
-            {index + 1} / {total}
-          </span>
+        <footer className="foot">
+          <span className="foot__num">{String(index + 1).padStart(2, '0')}</span>
+          <span className="foot__act">{deck.acts[slide.act]}</span>
+          <span className="foot__title">{slide.title}</span>
+          <span className="foot__note">{deck.footer}</span>
+          <Ticks index={index} total={total} />
         </footer>
       )}
     </section>

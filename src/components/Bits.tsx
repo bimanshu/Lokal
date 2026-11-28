@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { Bilingual } from '../types';
+import type { Bilingual, Row } from '../types';
 
 /** Hindi in Devanagari with its small English line underneath. */
 export function Bi({
@@ -50,9 +50,10 @@ export function rise(i: number): CSSProperties {
   return { ['--i' as string]: i };
 }
 
+/** Small uppercase label. Copy stays in natural case; CSS sets the caps. */
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="eyebrow rise" style={rise(0)}>
+    <p className="label eyebrow rise" style={rise(0)}>
       {children}
     </p>
   );
@@ -60,4 +61,23 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 export function Source({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <p className={`source ${className}`}>{children}</p>;
+}
+
+/** Spec-sheet rows: label on the leading edge, value on the trailing edge, hairlines between. */
+export function Rows({ rows, className = '', style }: { rows: Row[]; className?: string; style?: CSSProperties }) {
+  return (
+    <dl className={`rows ${className}`} style={style}>
+      {rows.map((r) => (
+        <div className="rows__row" key={r.label}>
+          <dt>{r.label}</dt>
+          <dd>{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Two-digit index, as in "05". */
+export function pad(n: number): string {
+  return String(n).padStart(2, '0');
 }
