@@ -12,6 +12,9 @@ export type LayoutProps<S extends Slide> = {
 /** The last build step on a slide. Step 0 is what you see when you arrive. */
 export function maxStep(slide: Slide): number {
   switch (slide.kind) {
+    case 'proof':
+      // step 0 shows the first number, then one per step, then the kicker
+      return slide.stats.length;
     case 'climax':
       // step 0 is the empty scene, then one bubble per step, then the job card
       return slide.lines.length + 1;

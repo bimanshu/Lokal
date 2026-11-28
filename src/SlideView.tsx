@@ -1,5 +1,4 @@
-import { Cover, Personas, Statement } from './layouts/Act1';
-import { ChartView } from './layouts/Charts';
+import { Cover, Personas, Proof, Statement } from './layouts/Act1';
 import { Assumptions, Needs, Solving } from './layouts/Act2';
 import { Approach, Close, Flow, Metrics, Screens } from './layouts/Act3';
 import { Climax } from './layouts/Climax';
@@ -14,8 +13,8 @@ function Layout({ slide, step, mode }: { slide: Slide; step: number; mode: Mode 
       return <Statement slide={slide} step={step} mode={mode} />;
     case 'personas':
       return <Personas slide={slide} step={step} mode={mode} />;
-    case 'chart':
-      return <ChartView slide={slide} step={step} mode={mode} />;
+    case 'proof':
+      return <Proof slide={slide} step={step} mode={mode} />;
     case 'solving':
       return <Solving slide={slide} step={step} mode={mode} />;
     case 'assumptions':

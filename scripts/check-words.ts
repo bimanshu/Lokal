@@ -33,16 +33,8 @@ function parts(s: Slide): Parts {
       };
     case 'personas':
       return { ...none, headline: s.headline, items: s.people.flatMap((p) => p.tags), itemsLabel: 'tags' };
-    case 'chart':
-      return {
-        headline: s.headline,
-        support: s.support ? [s.support] : [],
-        items: [
-          ...(s.stat ? [s.stat.caption] : []),
-          ...s.charts.flatMap((c) => [c.title, ...c.bars.map((b) => [b.label, b.note ?? ''].join(' '))]),
-        ],
-        itemsLabel: 'chart labels',
-      };
+    case 'proof':
+      return { ...none, headline: s.headline, items: s.stats.map((x) => x.caption), itemsLabel: 'stat captions' };
     case 'solving':
       return {
         headline: s.headline,

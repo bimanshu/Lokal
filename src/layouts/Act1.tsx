@@ -1,9 +1,9 @@
 import { Asset } from '../components/Asset';
-import { pad, rise } from '../components/Bits';
+import { Build, pad, rise, Source } from '../components/Bits';
 import { GridArcs, Spectrum, TILE_COLOURS } from '../components/Brand';
 import { Mark } from '../components/Icons';
 import { Rich } from '../components/Rich';
-import type { CoverSlide, PersonasSlide, StatementSlide } from '../types';
+import type { CoverSlide, PersonasSlide, ProofSlide, StatementSlide } from '../types';
 import type { LayoutProps } from './shared';
 
 /** A hero in the style of lokalapps.com: big title low-left, a product tile, the spectrum bar. */
@@ -91,6 +91,29 @@ export function Personas({ slide }: LayoutProps<PersonasSlide>) {
           </article>
         ))}
       </div>
+    </div>
+  );
+}
+
+export function Proof({ slide, step }: LayoutProps<ProofSlide>) {
+  return (
+    <div className="proof">
+      <div className="proof__grid">
+        {slide.stats.map((s, i) => (
+          <Build step={step} at={i} className="stat" key={s.figure}>
+            <p className="stat__figure">{s.figure}</p>
+            <p className="stat__caption">
+              <Rich text={s.caption} />
+            </p>
+            <Source>{s.source}</Source>
+          </Build>
+        ))}
+      </div>
+      <Build step={step} at={slide.stats.length} className="proof__kicker">
+        <h2 className="headline headline--h2">
+          <Rich text={slide.headline} />
+        </h2>
+      </Build>
     </div>
   );
 }

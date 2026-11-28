@@ -21,23 +21,26 @@ Last updated: Sat 28 Nov 2026. The interview is **Tue 1 Dec**.
 | Check words | `npm run check` |
 | Typecheck and build | `npm run build` |
 
-Four rounds of work so far (see `git log`):
+Rounds of work so far (see `git log`):
 
 1. **v1, "Build the Saathi presentation deck":** all 14 slides from the brief in Appendix A, in the brief's style: cream cards, rounded chips, the Allo and Baloo 2 fonts.
 2. **v2, "Restyle the deck: two-tone type…":** the owner shared four reference images (Widelab brand guidelines, cnvrt labs) and asked to use the `better-typography`, `better-layout` and `better-writing` skills ("the better skills by Jakub"). The result was two-tone headlines, hairline rows and a footer with tick progress.
 3. **"Tap to navigate…" and "Use Allo's sharp cut…":** tap navigation, safe behaviour inside embedded previews, and Allo switched from rounded to sharp.
 4. **v3, "Match the deck to Lokal's brand language":** the owner asked for the deck "to match lokalapps.com's brand language completely". Section 4 describes it. Allo and Baloo 2 are gone; the type is now Author plus Hind.
-5. **v4, the current state, "Tell the why as a story with charts":** the owner shared their concept doc (a 13-page PDF) and asked for three things: a clearer "why" story for the interviewers, saying outright that Saathi targets blue- and grey-collar jobs, and the doc's charts.
-   - Slides 2–5 now tell that story: a three-beat "why", then three chart slides.
-   - The old four-number proof slide is gone; its numbers live in the charts.
+5. **v4, "Tell the why as a story with charts":** the owner shared their concept doc (a 13-page PDF) and asked for three things: a clearer "why" story for the interviewers, saying outright that Saathi targets blue- and grey-collar jobs, and the doc's charts.
+   - Slide 2 became a three-beat "why", followed by three chart slides that replaced the proof slide.
    - "Not everyone has WhatsApp" was removed from the assumptions slide.
-   - The deck is now 16 slides.
+   - Blue- and grey-collar targeting was written into the cover byline, the why, the personas and the notes.
+6. **v5, the current state, "Bring back the four-number proof slide":** the owner preferred the old research-numbers slide to the three chart slides ("not one by one").
+   - The proof slide is back, now straight after the why (slide 3), so the story runs claim → numbers → people.
+   - The chart slides and their code are gone. Everything else from v4 stays.
+   - The deck is 14 slides again.
 
 ---
 
 ## 2. The project in one page
 
-- **What:** a 16-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
+- **What:** a 14-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
 - **Who presents:** Bimanshu Vatsa, product and interaction designer, about 1.5 years in, mostly B2B tools at a cybersecurity company. Grew up in Bihar, lives in Vadodara. Interviewing for a 6-month contract Product Designer role that owns Lokal's new Jobs Recruiter app from 0 to 1.
 - **The concept:**
   - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. People pick their own guide; it's never assigned by gender.
@@ -46,7 +49,7 @@ Four rounds of work so far (see `git log`):
   - Employers record their own job reel or have AI make one fronted by an avatar they pick.
   - Interview reminders go by WhatsApp, voice call or SMS.
 - **Story:** three acts.
-  - Act 1, the world: cover, why, who, proof.
+  - Act 1, the world: cover, why, proof, who.
   - Act 2, the problem I picked: what I'm solving, what I'm still guessing, what they need.
   - Act 3, the answer: approach, the climax where Lakshmi meets Sunita, flow, app screens, metrics, close.
 - **Hard rules that still apply:**
@@ -75,9 +78,9 @@ Four rounds of work so far (see `git log`):
 | `Home` / `End` | First / last slide |
 | Click or tap | Left third of the slide goes back; anywhere else goes forward |
 
-- **URLs:** `#/4` is slide 4, and `#/11/3` is slide 11 at build step 3. The deck updates the address with `replaceState`, so build steps don't fill the browser history.
+- **URLs:** `#/4` is slide 4, and `#/9/3` is slide 9 at build step 3. The deck updates the address with `replaceState`, so build steps don't fill the browser history.
 - **Cursor:** hides after 2.5 s without mouse movement.
-- **PDF:** in Chrome, Print → Save as PDF. The page size is set to 1920×1080 in CSS. You get one page per slide with every build step shown, and slide 11 shows the whole conversation next to the job card.
+- **PDF:** in Chrome, Print → Save as PDF. The page size is set to 1920×1080 in CSS. You get one page per slide with every build step shown, and slide 9 shows the whole conversation next to the job card.
 - ⚠️ **Internet:** Author loads from Fontshare. Offline, English text falls back to Hind and then Arial. Present with a connection, or open the deck once beforehand so the browser caches the font.
 - ⚠️ **Screen sharing:** the notes panel (`N`) is drawn over the slide in the same window, so if you share that window, the audience sees your notes. There is no separate presenter window yet (see section 9).
 
@@ -115,7 +118,7 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
 ### How the deck uses it
 
 - **Frame:** light slides are rounded `#F4F4F4` panels inset 12 px inside the `#242424` frame. Dark slides run edge to edge.
-  - Dark: 2 (Why), 7 (What I'm solving), 15 (How we'll know).
+  - Dark: 2 (Why), 5 (What I'm solving), 13 (How we'll know).
   - Light: everything else, including the cover and close.
 - **Two-tone text**, controlled with `*asterisks*` in `src/slides.ts`:
   - In **headlines and display titles**, the marked words take Lokal's gradient and the rest stays solid ink.
@@ -136,18 +139,18 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
   - the disclaimer as an outline pill top-right
   - no footer
 - **Colour tiles:** guides and personas stand on brand-colour tiles, like Lokal's product tiles.
-  - Lakshmi on orange, Gopal on purple: flat tiles on slide 10.
-  - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 6.
-- **Big numbers** (the 63% on slide 4) are Author Light, at 180 px.
+  - Lakshmi on orange, Gopal on purple: flat tiles on slide 8.
+  - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 4.
+- **Big numbers** on slide 3 are Author Light, at 180 px.
 - **Pills:** solid black with white text by default, or 1.5 px outline (`.pill--outline`). Uppercase with normal tracking.
-- **Chips (slide 8):** Supported chips are solid black with a yellow check; To test chips are black outlines.
+- **Chips (slide 6):** Supported chips are solid black with a yellow check; To test chips are black outlines.
 - **Accents:**
   - Yellow `#FDB100` is the action colour: the Haan button and node, the mic, the selected avatar ring and the lead highlight.
   - Orange draws the Haan → lead arrow, since yellow is too faint as a thin line.
   - Green stays only for the "Verified" badge inside the app mock-up.
 - **Footer** (every slide except the cover and close):
   - a hairline
-  - `04  The world  Proof` (page, act, slide title)
+  - `03  The world  Proof` (page, act, slide title)
   - the disclaimer on the right
   - one tick mark per slide, with the current one tall
 - **Numbers:** Author defaults to old-style figures, so `body` sets `font-variant-numeric: lining-nums`; changing numbers also get `tabular-nums`.
@@ -170,7 +173,7 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
   | `--text-display` | 248 px | cover and close only (⚠️ see section 6) |
   | `--text-stat` | 180 px | big numbers |
   | `--text-h1` | 112 px | headlines |
-  | `--text-h2` | 88 px | secondary headlines (unused since v4) |
+  | `--text-h2` | 88 px | the slide 3 kicker |
   | `--text-lead` | 44 px | supporting lines |
   | `--text-body` | 38 px | quotes and rows |
   | `--text-small` | 32 px | chips, lists, captions |
@@ -214,44 +217,29 @@ Headlines are shown with their `*emphasis*` markers.
 | # | Slide | Layout and content | Build steps |
 |---|---|---|---|
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
-| 2 | Why (dark) | "In Bharat, your next job depends on *who you know.*"; the story in three numbered beats (01 The work · 02 How it's found · 03 The gap), each proved on slides 3–5; "If you can't read the job post and don't know the right person, *work is luck.*" | none |
-| 3 | 01 · The work (chart) | "Outside farming, 3 in 4 workers are *blue- or grey-collar.*"; "Security guards, electricians, house helps, drivers, tailors. *Saathi is built for them.*"; two bar charts: kind of work (Redseer 2022) and industry share (PLFS 2022–23) | none |
-| 4 | 02 · How it's found (chart) | "These jobs travel through *friends, not job boards.*"; "*Lakshmi and Gopal are that friend* for people who don't have one."; big 63% (South India migrant survey) beside a bar chart of referral share, blue- vs white-collar (Mumbai) | none |
-| 5 | 03 · The gap (chart) | "The phone is there. *The friend isn't.*"; "So Saathi is voice-first, made for reels and for the shared family phone."; columns of rural smartphone households 2018 → 2024 (ASER) beside women vs men phone ownership (NSO) | none |
-| 6 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work) | none |
-| 7 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |
-| 8 | What I'm still guessing | Supported (solid black chips, yellow checks) and To test (outline chips). "Not everyone has WhatsApp" was removed at the owner's request. | none |
-| 9 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
-| 10 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
-| 11 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
-| 12 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane over the seeker lane; the Haan node in yellow showing हाँ / Yes | 0: lanes; 1: orange arrow from Haan up to the lead, which highlights |
-| 13 | App: seeker side | "Built to be *heard,* not read."; grid of 10 phone frames `s01`–`s10` with numbered captions | 0: all; 1: frames 5 and 7 scale up and the others dim |
-| 14 | App: employer side | "The recruiter app gets *people who've already said yes.*"; three frames: `s11`, an avatar picker grid, `s13` | none |
-| 15 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
-| 16 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
+| 2 | Why (dark) | "In Bharat, your next job depends on *who you know.*"; the story in three numbered beats (01 The work · 02 How it's found · 03 The gap), each backed by a number on slide 3; "If you can't read the job post and don't know the right person, *work is luck.*" | none |
+| 3 | Proof | 2×2 light-weight stats (3 in 4, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–3: next stats; 4: kicker |
+| 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work) | none |
+| 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |
+| 6 | What I'm still guessing | Supported (solid black chips, yellow checks) and To test (outline chips). "Not everyone has WhatsApp" was removed at the owner's request. | none |
+| 7 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
+| 8 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
+| 9 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
+| 10 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane over the seeker lane; the Haan node in yellow showing हाँ / Yes | 0: lanes; 1: orange arrow from Haan up to the lead, which highlights |
+| 11 | App: seeker side | "Built to be *heard,* not read."; grid of 10 phone frames `s01`–`s10` with numbered captions | 0: all; 1: frames 5 and 7 scale up and the others dim |
+| 12 | App: employer side | "The recruiter app gets *people who've already said yes.*"; three frames: `s11`, an avatar picker grid, `s13` | none |
+| 13 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
+| 14 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
 
-### The charts (slides 3–5)
+### How the why story and the proof slide fit (slides 2–3)
 
-All numbers come from the owner's concept doc ("Concept project: Saathi, voice-first jobs for rural India"), which lists its sources:
+The three beats on slide 2 are each backed by the proof slide's numbers, which are the brief's own (sources in Appendix A):
 
-- **Slide 3:**
-  - Kind of work, share of employed workers, 2022 (Redseer estimate from CMIE and PLFS data, Omidyar Network India): blue- and grey-collar ~154M, 39.0%; white-collar ~51M, 12.9%; agriculture ~190M, 48.1%. Blue/grey vs white-collar outside farming is about 3 to 1, which gives the "3 in 4".
-  - Industry, share of all workers, 2022–23 (PLFS, Ministry of Labour press note): agriculture 45.8, construction 13.0, trade/hotels/restaurants 12.1, manufacturing 11.4, other services 11.4, transport/storage 5.4, electricity/water 0.5, mining 0.3.
-- **Slide 4:**
-  - 62.7% (shown as 63%) of 1,824 interstate migrant workers in South India found work through friends or relatives (South India Interstate Migration Survey, Dec 2025–Mar 2026).
-  - Mumbai: 70% of blue-collar jobs vs about 44% of white-collar jobs came through referrals (Munshi & Rosenzweig 2006, cited in Torsvik 2011).
-- **Slide 5:**
-  - Rural households with a smartphone, 36% (2018) → 74% (2022) → 84% (2024) (ASER 2024); NSO puts it at 82.1% (Jan–Mar 2025).
-  - Rural adults (15+) who own a mobile phone: women ~48% (51.6% don't), men 80.7% (NSO, Jan–Mar 2025).
+- **01 The work:** "3 in 4 non-farm workers do blue- or grey-collar work" (Redseer estimate, 2022).
+- **02 How it's found:** "63% of migrant workers found their job through friends or relatives" (South India Interstate Migration Survey, 2026).
+- **03 The gap:** "8 in 10 rural households have a smartphone" and "1 in 2 rural women don't own a phone" (NSO telecom survey, 2025).
 
-**Design:**
-- Emphasis bar charts built in HTML/CSS (`src/layouts/Charts.tsx`), following the dataviz skill.
-- The bars that make the point are magenta (`--chart-accent`); context bars are grey (`--chart-muted`).
-- Every value is printed at the bar tip, so there is no axis or legend.
-- Bars are 24 px thick, 4 px rounded at the data end and square at the baseline.
-- Every chart has its own 18 px source line.
-- Bars grow in once on arrival; under reduced motion, they don't.
-- Chart data lives in `slides.ts` (`kind: 'chart'`).
+**History:** v4 split this into three chart slides with figures from the owner's concept doc. The owner preferred the single four-number slide ("not one by one"), so v5 restored it and removed the chart code (`git show c66975f` has it, if wanted again).
 
 ---
 
@@ -267,36 +255,38 @@ All numbers come from the owner's concept doc ("Concept project: Saathi, voice-f
 | Colour tokens | cream, brown ink, marigold placeholders | Lokal's own colours (see section 4) | `tokens.css` |
 | Cover and close title size | Headlines 72–120 px (Rule 3) | 248 px | `--text-display: 120px` |
 | Hindi display title on the close | Hindi about 1.1× the English | 0.9× on that title only, to match "Thank you" by eye; elsewhere Hindi is 1.1× | `.display:lang(hi)` |
-| Slide 11 English lines | 22 px | 24 px, to meet Rule 3's minimum | `.bubble__en` |
-| Avatar names inside the slide 14 phone | 24 px minimum | 22 px, so "Electrician" fits; treated as screenshot text | `.avatars__name` |
+| Slide 9 English lines | 22 px | 24 px, to meet Rule 3's minimum | `.bubble__en` |
+| Avatar names inside the slide 12 phone | 24 px minimum | 22 px, so "Electrician" fits; treated as screenshot text | `.avatars__name` |
 | Close footer | the footer carries the disclaimer | no footer on the close (the stepped blocks fill the bottom); the disclaimer is a pill top-right instead | `SlideView.tsx`, `Close` in `Act3.tsx` |
 
 ### ⚠️ Copy and visuals that came from Claude, not the brief
 
-- **Slides 2–5 (the why story):** the beats, chart headlines, chart titles and the support lines are Claude's, built from the owner's concept doc. "The phone is there. The friend isn't." is the brief's kicker; "Lakshmi and Gopal are that friend for people who don't have one." and "voice-first, for reels, and for the shared family phone" come from the doc's slide lines.
-- **Slide 6:** headline "Meet two of them: Sunita and Ramesh." The brief gave no headline. The tags "Wants tailoring work near home" and "Wants driver, helper or warehouse work" come from the doc's persona table.
-- **Slide 9:** "User stories" label, so the quotes don't read as real.
+- **Slide 2 (the why story):** the three beat labels and lines are Claude's, built from the owner's concept doc.
+- **Slide 3:** uses the brief's kicker as the headline, shown last. The four numbers and captions are the brief's.
+- **Slide 4:** headline "Meet two of them: Sunita and Ramesh." The brief gave no headline. The tags "Wants tailoring work near home" and "Wants driver, helper or warehouse work" come from the doc's persona table.
+- **Slide 7:** "User stories" label, so the quotes don't read as real.
 - **Cover:**
   - The byline is the brief's small line, minus "Unofficial concept for Lokal", because the disclaimer pill says it exactly.
   - The Saathi product tile and the speech-bubble mark are Claude's.
 - **Close:** row labels Name, Site, Email.
 - **Speaker notes:**
-  - Claude wrote the notes for slides 3–5 (from the doc's facts and slide lines), 7, 12, 13, 14, 15 and 16.
-  - Slide 11 adds "The job card at the end is sample data, not a real listing."
-  - The notes for 1, 2 and 6 add a line on blue- and grey-collar targeting.
+  - Claude wrote the notes for slides 5, 10, 11, 12, 13 and 14.
+  - Slide 9 adds "The job card at the end is sample data, not a real listing."
+  - The notes for 1, 2 and 4 add a line on blue- and grey-collar targeting.
+  - Slide 3 keeps the brief's note and adds the four numbers' fuller figures from the concept doc (62.7% of 1,824 workers, and so on).
   - Everything else is the brief's own.
 - **Captions under `s01`–`s10`** (guesses at the screens): Meet your guide · Who's using the phone? · What work you know · How far you can go · Job reels · Is it safe? · Say "Haan" · Voice intro · Interview booked · Interview reminder.
-- **Slide 11 job reel extras:**
+- **Slide 9 job reel extras:**
   - a picture area with Lakshmi presenting the job
   - a "1 of 3" counter
   - a swipe-up chevron
   - pin and clock icons
   - the source line "Sample data · not a real listing"
   - the mic label "बोलिए / Speak"
-- **Slide 12:** the Haan node shows हाँ with "Yes" under it.
+- **Slide 10:** the Haan node shows हाँ with "Yes" under it.
 - **Tagline gloss:** "A companion for finding work" (capitalised).
 - **Tile colours** for each guide and persona.
-- **Which slides are dark:** 2, 7 and 15.
+- **Which slides are dark:** 2, 5 and 13.
 
 ### Other choices
 
@@ -306,7 +296,7 @@ All numbers come from the owner's concept doc ("Concept project: Saathi, voice-f
   - **No brief copy was cut.**
 - **Slide 12:** the middle frame shows an avatar grid instead of `s12.png`. To use the screenshot, delete `avatarGrid` from that screen in `slides.ts`.
 - **`s14.png`:** listed in the brief's assets but used nowhere.
-- **Audio naming:** Lakshmi's five slide 11 lines use `lakshmi-01.mp3` to `lakshmi-05.mp3` in speaking order.
+- **Audio naming:** Lakshmi's five slide 9 lines use `lakshmi-01.mp3` to `lakshmi-05.mp3` in speaking order.
 - **Proof slide:** step 0 shows the first stat.
 - **Back navigation:** going back onto a slide lands on its last build step.
 - **Sources:** each stat's source sits under that stat.
@@ -325,7 +315,7 @@ Drop the files into `public/`. Anything missing shows a soft placeholder with it
 How detection works:
 - **Images:** `<img onError>` swaps in the placeholder, with results cached per path.
 - **Audio:** a `HEAD` request that also checks for an `audio/*` content type, because the Vite dev server answers missing files with `index.html` and a 200.
-- **Without clips:** on slide 11 the waveform still animates for roughly the time the line takes to say. Browser text-to-speech is never used.
+- **Without clips:** on slide 9 the waveform still animates for roughly the time the line takes to say. Browser text-to-speech is never used.
 
 ---
 
@@ -338,11 +328,10 @@ src/types.ts             Shape of each slide kind (cover, statement, personas, p
 src/App.tsx              Stage scaling, keys, hash, notes panel, grid view, print deck, idle cursor
 src/SlideView.tsx        Picks the layout per kind; footer with ticks; data-theme and data-mode
 src/layouts/shared.ts    Mode type ('live' | 'static') and maxStep() per slide kind
-src/layouts/Act1.tsx     Cover, Statement (with story beats), Personas
-src/layouts/Charts.tsx   Slides 3–5: emphasis bar and column charts, hero stat
+src/layouts/Act1.tsx     Cover, Statement (with story beats), Personas, Proof
 src/layouts/Act2.tsx     Solving, Assumptions, Needs
 src/layouts/Act3.tsx     Approach, Flow, Screens (11 and 12), Metrics, Close
-src/layouts/Climax.tsx   Slide 11: live chat (scrolls to keep the newest bubbles, fades old ones),
+src/layouts/Climax.tsx   Slide 9: live chat (scrolls to keep the newest bubbles, fades old ones),
                          voice playback hook, job reel, and the static two-column transcript
                          version for print and the grid
 src/components/          Asset (image or placeholder), Rich (two-tone and auto lang="hi"),
@@ -362,13 +351,13 @@ How the pieces work:
 - **Stage:** a 1920×1080 `.stage`, scaled with `transform` to fit the window. Layouts use fixed stage pixels, so text wraps the same at every window size.
 - **Build steps:** `maxStep(slide)` gives each slide's last step. Elements wrapped in `<Build step at>` show from that step onward.
 - **Static mode:** used by print and the grid. It renders every slide at its last step and turns off all animation (`.slide[data-mode='static']`).
-- **Print:** a hidden `.print-deck` always renders all 16 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
+- **Print:** a hidden `.print-deck` always renders all 14 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
 
 ---
 
 ## 9. Open items and ideas (none started)
 
-1. **Add the real illustrations, screens and audio,** then re-check every slide, especially 6, 10, 11 and 16, where the art is large.
+1. **Add the real illustrations, screens and audio,** then re-check every slide, especially 4, 8, 9 and 14, where the art is large.
 2. **Colour tokens are now Lokal's.** Adjust them in `tokens.css` if the owner finds closer values (for example, the Lokal Jobs app's own colours).
 3. **Review the ⚠️ items in section 6,** above all the 248 px display titles, the copy Claude wrote, and the screen captions.
 4. **Check against Lokal's own decks if possible.** This brand study came from lokalapps.com only. Their app UI and pitch decks may differ: for example, how they set Indian-language type or use photography.
@@ -377,7 +366,7 @@ How the pieces work:
 7. **Use or drop `s14.png`.**
 8. **Small things:**
    - In the grid view, up and down arrows move by 4, ignoring the act rows.
-   - Slides 6 and 13 leave a lot of air in the middle (deliberate, Widelab-style).
+   - Slides 4 and 11 leave a lot of air in the middle (deliberate, Widelab-style).
    - The visual-check scripts below aren't in the repo.
 
 ---
@@ -391,10 +380,10 @@ How the pieces work:
   - Flag any visible element outside the stage, any element whose content overflows its box, and anything overlapping the footer.
   - Bubbles inside slide 9's chat are checked against the chat window instead.
   - Result: no issues.
-- **Print check:** `page.pdf({ preferCSSPageSize: true, printBackground: true })` gives **16 pages of 1440×810 pt** (1920×1080 px). Every element stays inside its `.print-page`.
+- **Print check:** `page.pdf({ preferCSSPageSize: true, printBackground: true })` gives **14 pages of 1440×810 pt** (1920×1080 px). Every element stays inside its `.print-page`.
 - **Interaction check:**
   - The arrows, Space, `N`, `G` and `Enter` move through slides and steps and update the hash correctly.
-  - `End` and further `→` presses stop at slide 16.
+  - `End` and further `→` presses stop at slide 14.
   - No console errors.
 - **Audio and asset check:**
   - Done with a temporary test PNG and generated tones, then deleted.

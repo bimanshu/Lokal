@@ -30,9 +30,6 @@
   --leaf: #13914a; /* "verified" inside the app mock-ups */
   --lakshmi: var(--orange);
   --gopal: var(--purple);
-  /* Charts: the bars that make the point, and the ones that give context */
-  --chart-accent: var(--magenta);
-  --chart-muted: color-mix(in oklab, var(--ink) 32%, var(--bg));
 
   /* Mixed from the tokens above */
   --frame: var(--night);

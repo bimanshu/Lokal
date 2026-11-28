@@ -51,126 +51,38 @@ const deck: Deck = {
       ],
       support: "If you can't read the job post and don't know the right person, *work is luck.*",
       notes:
-        "Here's the story in three beats, and the next three slides prove each one.\n\nOne: outside farming, most of India's work is blue- and grey-collar. Two: those jobs travel through friends and relatives, not job boards. Three: the phone has reached the village, but the friend who knows about the job hasn't.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
+        "Here's the story in three beats, and the next slide puts a number on each one.\n\nOne: outside farming, most of India's work is blue- and grey-collar. Two: those jobs travel through friends and relatives, not job boards. Three: the phone has reached the village, but the friend who knows about the job hasn't.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
     },
 
     {
-      kind: 'chart',
+      kind: 'proof',
       act: 1,
-      title: 'The work',
-      eyebrow: '01 · The work',
-      headline: 'Outside farming, 3 in 4 workers are *blue- or grey-collar.*',
-      support: 'Security guards, electricians, house helps, drivers, tailors. *Saathi is built for them.*',
-      charts: [
+      title: 'Proof',
+      stats: [
         {
-          title: 'Kind of work, share of employed workers, 2022',
-          orientation: 'bars',
-          max: 50,
-          bars: [
-            {
-              label: 'Blue- and grey-collar',
-              value: 39.0,
-              display: '~154M · 39.0%',
-              note: 'e.g. security guards, electricians, house helps',
-            },
-            {
-              label: 'White-collar',
-              value: 12.9,
-              display: '~51M · 12.9%',
-              note: 'e.g. office, tech, finance',
-              muted: true,
-            },
-            {
-              label: 'Agriculture',
-              value: 48.1,
-              display: '~190M · 48.1%',
-              note: 'e.g. farm work',
-              muted: true,
-            },
-          ],
-          source: 'Source: Redseer estimate from CMIE and PLFS data, Omidyar Network India, 2022',
+          figure: '3 in 4',
+          caption: 'non-farm workers do blue- or grey-collar work',
+          source: 'Source: Redseer estimate, 2022',
         },
         {
-          title: 'Industry, share of all workers, 2022–23',
-          orientation: 'bars',
-          max: 50,
-          bars: [
-            { label: 'Agriculture', value: 45.8, display: '45.8%', muted: true },
-            { label: 'Construction', value: 13.0, display: '13.0%' },
-            { label: 'Trade, hotels, restaurants', value: 12.1, display: '12.1%' },
-            { label: 'Manufacturing', value: 11.4, display: '11.4%' },
-            { label: 'Other services', value: 11.4, display: '11.4%' },
-            { label: 'Transport, storage', value: 5.4, display: '5.4%' },
-            { label: 'Electricity, water', value: 0.5, display: '0.5%' },
-            { label: 'Mining', value: 0.3, display: '0.3%' },
-          ],
-          source: 'Source: PLFS 2022–23, Ministry of Labour press note',
+          figure: '63%',
+          caption: 'of migrant workers found their job through friends or relatives',
+          source: 'Source: South India Interstate Migration Survey, 2026',
+        },
+        {
+          figure: '8 in 10',
+          caption: 'rural households have a smartphone',
+          source: 'Source: NSO telecom survey, 2025',
+        },
+        {
+          figure: '1 in 2',
+          caption: "rural women don't own a phone",
+          source: 'Source: NSO telecom survey, 2025',
         },
       ],
-      notes:
-        "Outside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1: roughly 154 million people against 51 million (Redseer estimate, 2022). Headcounts vary by source, but every estimate puts blue- and grey-collar work as the clear majority outside farming.\n\nThe second chart shows where people work: construction, shops and hotels, factories, services and transport. More than half of India's workers are outside farming (PLFS 2022–23).\n\nThese are the people Saathi is for.",
-    },
-
-    {
-      kind: 'chart',
-      act: 1,
-      title: 'How it’s found',
-      eyebrow: '02 · How it’s found',
-      headline: 'These jobs travel through *friends, not job boards.*',
-      support: "*Lakshmi and Gopal are that friend* for people who don't have one.",
-      stat: {
-        figure: '63%',
-        caption: 'of 1,824 interstate migrant workers in South India found work through friends or relatives',
-        source: 'Source: South India Interstate Migration Survey, Dec 2025–Mar 2026',
-      },
-      charts: [
-        {
-          title: 'Jobs found through a referral, Mumbai',
-          orientation: 'bars',
-          max: 100,
-          bars: [
-            { label: 'Blue-collar jobs', value: 70, display: '70%' },
-            { label: 'White-collar jobs', value: 44, display: '~44%', muted: true },
-          ],
-          source: 'Source: Munshi & Rosenzweig (2006), cited in Torsvik (2011)',
-        },
-      ],
-      notes:
-        "In a survey of 1,824 interstate migrant workers in South India, 62.7% found work through friends or relatives. An older Mumbai study found 70% of blue-collar jobs came through referrals, against about 44% of white-collar jobs.\n\nOutside farming, most Indians do blue- and grey-collar work, and most of them get it through a friend of a friend. Lakshmi and Gopal are that friend for people who don't have one.",
-    },
-
-    {
-      kind: 'chart',
-      act: 1,
-      title: 'The gap',
-      eyebrow: '03 · The gap',
       headline: "The phone is there. *The friend isn't.*",
-      support: 'So Saathi is voice-first, made for reels and for the shared family phone.',
-      charts: [
-        {
-          title: 'Rural households with a smartphone',
-          orientation: 'columns',
-          max: 100,
-          bars: [
-            { label: '2018', value: 36, display: '36%' },
-            { label: '2022', value: 74, display: '74%' },
-            { label: '2024', value: 84, display: '84%' },
-          ],
-          source: 'Source: ASER 2024, Pratham. NSO puts it at 82.1% in Jan–Mar 2025.',
-        },
-        {
-          title: 'Rural adults (15+) who own a mobile phone',
-          orientation: 'bars',
-          max: 100,
-          bars: [
-            { label: 'Women', value: 48.4, display: '~48%' },
-            { label: 'Men', value: 80.7, display: '80.7%', muted: true },
-          ],
-          source: 'Source: NSO telecom survey, Jan–Mar 2025',
-        },
-      ],
       notes:
-        "Rural households with a smartphone went from 36% in 2018 to 84% in 2024 (ASER); NSO puts it at 82.1% in early 2025. Short video is now a daily habit in villages too.\n\nBut only about half of rural women own a phone of their own, against about 81% of men. So I designed voice-first, for reels, and for the shared family phone.\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
+        "Four numbers behind the story.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone, but only about half of rural women own a phone of their own (NSO, 2025).\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
     },
 
     {
@@ -196,7 +108,7 @@ const deck: Deck = {
         },
       ],
       notes:
-        "These are proto-personas: built from one conversation, my own experience and research. I'm still testing them.\n\nSunita wants tailoring work close to home. Ramesh wants driver, helper or warehouse work: the blue- and grey-collar jobs from the charts.",
+        "These are proto-personas: built from one conversation, my own experience and research. I'm still testing them.\n\nSunita wants tailoring work close to home. Ramesh wants driver, helper or warehouse work: the blue- and grey-collar jobs from the numbers.",
     },
 
     // ── Act 2: The problem I picked ────────────────────────────────────────
