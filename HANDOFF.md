@@ -114,7 +114,7 @@ The owner shared four images. Described here because the next session won't have
 
 - **The photo or gradient background:** brief Rule 9 rules out gradients.
 - **The italic serif accent word:** it would be a third font, and the brief fixes the fonts as Allo and Baloo 2. Two-tone does that job instead.
-- **Sharper, non-rounded type:** the brief asks for Allo with roundness `"ROND" 80`. Lowering it (try 30–50) would look closer to Widelab. ⚠️ Owner's call.
+- **A different typeface:** Allo stays, as the brief asks. After the restyle, the owner asked for Allo to look "more Inter-like", so its roundness is now `"ROND" 0`, its sharp cut, instead of the brief's 80. Baloo 2 (the Hindi font) is rounded by design and was left as is.
 
 ### Tokens (`src/styles/tokens.css`)
 
@@ -143,7 +143,7 @@ The owner shared four images. Described here because the next session won't have
 - **Page grid:** `--margin-x 72px`, `--margin-top 64px`, `--gutter 32px`. Most layouts split into two halves, so the right half always starts at the same x.
 - **Shape:** cards 28 px radius, phone frames 44 px (scaled down for small frames), hairline `--hair 1.5px` (1 px once scaled to a 1280 px screen).
 - **Fonts:**
-  - **Allo:** imported as `allo-font/allo.css`, the full variable font. TypeScript 7 rejects the bare `allo-font` import. Axes are `opsz`, `wght` and `ROND`, confirmed in the font file. Set with `font-variation-settings: "ROND" 80` on `body`.
+  - **Allo:** imported as `allo-font/allo.css`, the full variable font. TypeScript 7 rejects the bare `allo-font` import. Axes are `opsz`, `wght` and `ROND`, confirmed in the font file. Set with `font-variation-settings: var(--rond)` on `body`, where `--rond` is `'ROND' 0` (sharp, Inter-like; the owner's choice over the brief's 80).
   - **Baloo 2:** `@fontsource/baloo-2`, weights 400–800. `:lang(hi)` switches the family order to Baloo 2 first so whole Hindi runs shape in Baloo 2.
 - **Motion:**
   - `--ease cubic-bezier(0.22, 1, 0.36, 1)`, `--dur 360ms`
@@ -195,6 +195,7 @@ Headlines are shown with their `*emphasis*` markers.
 | Avatar names inside the slide 12 phone | 24 px minimum | 22 px, so "Electrician" fits; treated as screenshot text | `.avatars__name` |
 | Footer | not specified | 24 px, the Rule 3 minimum | `.foot` |
 | Headline weight | 700–800 | 700, the lower end, which suits two-tone | `.headline` |
+| Allo roundness | `"ROND" 80` (rounded) | `"ROND" 0` (sharp, Inter-like), at the owner's request | `--rond` in `tokens.css` |
 
 ### ⚠️ Copy that came from Claude, not the brief
 
@@ -285,7 +286,7 @@ How the pieces work:
 1. **Add the real illustrations, screens and audio,** then re-check every slide, especially 3, 8, 9 and 14, where the art is large.
 2. **Swap the colour tokens** for Lokal's palette once the owner has studied it (only the seven at the top of `tokens.css`).
 3. **Review the ⚠️ items in section 6,** above all the 248 px display titles, the copy Claude wrote, and the screen captions.
-4. **Decide on roundness:** `"ROND" 80` (brief) or lower, for a crisper look closer to the references.
+4. **Hindi font:** Allo is now sharp, but Baloo 2 is still rounded. If the Hindi should match, try a non-rounded Devanagari font with Latin support (for example Mukta, Hind or Noto Sans Devanagari). The brief named Baloo 2, so this is the owner's call.
 5. **Presenter view:** a separate window (for example, `P` opens `?presenter`, synced with `BroadcastChannel`) with notes, the next slide and a timer, so notes never show while screen sharing.
 6. **Rehearse against the 6–8 minute runtime.** The notes panel's clock starts when it opens.
 7. **Use or drop `s14.png`.**

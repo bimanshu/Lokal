@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// Allo: the full variable font, so the roundness axis (ROND) works.
+// Allo: the full variable font, so the roundness axis (ROND) can be set in tokens.css.
 import 'allo-font/allo.css';
 // Baloo 2 for Devanagari (and as Allo's fallback), weights 400–800.
 import '@fontsource/baloo-2/400.css';

@@ -33,7 +33,9 @@
   /* Type. Allo covers Latin; Devanagari falls back to Baloo 2. */
   --font: 'Allo', 'Baloo 2', sans-serif;
   --font-hi: 'Baloo 2', 'Allo', sans-serif;
-  --rond: 'ROND' 80;
+  /* Roundness 0 is Allo's sharp cut: a neutral grotesk, closer to Inter.
+     The brief asked for 80 (rounded); the owner switched it to sharp. */
+  --rond: 'ROND' 0;
   /* Devanagari looks smaller at the same size, so Hindi runs a little larger */
   --hi-scale: 1.1;
 
