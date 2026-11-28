@@ -4,6 +4,8 @@ A 14-slide story deck for **Saathi**, a voice-first jobs concept for Bharat. It'
 
 Built with Vite, React and TypeScript on a 1920×1080 stage that scales to fit any window.
 
+Picking this up in a new session? Read [`HANDOFF.md`](HANDOFF.md) first. It has the full context, every decision so far, the open items and the original brief.
+
 ## Run it
 
 ```bash
