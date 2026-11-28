@@ -59,8 +59,20 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-export function Source({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <p className={`source ${className}`}>{children}</p>;
+export function Source({
+  children,
+  className = '',
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <p className={`source ${className}`} style={style}>
+      {children}
+    </p>
+  );
 }
 
 /** Spec-sheet rows: label on the leading edge, value on the trailing edge, hairlines between. */

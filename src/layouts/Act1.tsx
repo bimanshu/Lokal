@@ -49,21 +49,32 @@ export function Statement({ slide }: LayoutProps<StatementSlide>) {
         <Rich text={slide.headline} />
       </h1>
       {slide.beats && (
-        <ol className="beats">
-          {slide.beats.map((b, i) => (
-            <li className="beat rise" style={rise(1 + i)} key={b.label}>
-              <span className="label beat__label">
-                <span className="beat__num">{pad(i + 1)}</span>
-                {b.label}
-              </span>
-              <span className="beat__text">{b.text}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="story">
+          <ol className="beats">
+            {slide.beats.map((b, i) => (
+              <li className="beat rise" style={rise(1 + i)} key={b.label}>
+                <span className="label beat__label">
+                  <span className="beat__num">{pad(i + 1)}</span>
+                  {b.label}
+                </span>
+                <span className="beat__text">
+                  <Rich text={b.text} />
+                </span>
+              </li>
+            ))}
+          </ol>
+          {slide.source && (
+            <Source className="rise" style={rise(1 + slide.beats.length)}>
+              {slide.source}
+            </Source>
+          )}
+        </div>
       )}
-      <p className="lead statement__support rise" style={rise(4)}>
-        <Rich text={slide.support} />
-      </p>
+      {slide.support && (
+        <p className="lead statement__support rise" style={rise(4)}>
+          <Rich text={slide.support} />
+        </p>
+      )}
     </div>
   );
 }
@@ -98,7 +109,7 @@ export function Personas({ slide }: LayoutProps<PersonasSlide>) {
 export function Proof({ slide, step }: LayoutProps<ProofSlide>) {
   return (
     <div className="proof">
-      <div className="proof__grid">
+      <div className="proof__grid" data-count={slide.stats.length}>
         {slide.stats.map((s, i) => (
           <Build step={step} at={i} className="stat" key={s.figure}>
             <p className="stat__figure">{s.figure}</p>

@@ -31,10 +31,14 @@ Rounds of work so far (see `git log`):
    - Slide 2 became a three-beat "why", followed by three chart slides that replaced the proof slide.
    - "Not everyone has WhatsApp" was removed from the assumptions slide.
    - Blue- and grey-collar targeting was written into the cover byline, the why, the personas and the notes.
-6. **v5, the current state, "Bring back the four-number proof slide":** the owner preferred the old research-numbers slide to the three chart slides ("not one by one").
+6. **v5, "Bring back the four-number proof slide":** the owner preferred the old research-numbers slide to the three chart slides ("not one by one").
    - The proof slide is back, now straight after the why (slide 3), so the story runs claim → numbers → people.
    - The chart slides and their code are gone. Everything else from v4 stays.
    - The deck is 14 slides again.
+7. **v6, the current state, "Use the owner's why and add two numbers":** the owner gave their own "why" paragraph and three more research points.
+   - Slide 2 now tells that story in five numbered rows (the work, the barrier, the workaround, the cost, the opening). The brief's "work is luck" line was dropped, because row 4 says it more concretely.
+   - Slide 3 has six numbers instead of four, three across: the ASER reading figure and the NSO email figure were added and checked against the original reports.
+   - The Kantar voice-search point couldn't be checked, so it's in speaker notes only. Section 5 has the details.
 
 ---
 
@@ -141,7 +145,7 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
 - **Colour tiles:** guides and personas stand on brand-colour tiles, like Lokal's product tiles.
   - Lakshmi on orange, Gopal on purple: flat tiles on slide 8.
   - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 4.
-- **Big numbers** on slide 3 are Author Light, at 180 px.
+- **Big numbers** on slide 3 are Author Light: 180 px for up to four, 150 px when there are six.
 - **Pills:** solid black with white text by default, or 1.5 px outline (`.pill--outline`). Uppercase with normal tracking.
 - **Chips (slide 6):** Supported chips are solid black with a yellow check; To test chips are black outlines.
 - **Accents:**
@@ -217,8 +221,8 @@ Headlines are shown with their `*emphasis*` markers.
 | # | Slide | Layout and content | Build steps |
 |---|---|---|---|
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
-| 2 | Why (dark) | "In Bharat, your next job depends on *who you know.*"; the story in three numbered beats (01 The work · 02 How it's found · 03 The gap), each backed by a number on slide 3; "If you can't read the job post and don't know the right person, *work is luck.*" | none |
-| 3 | Proof | 2×2 light-weight stats (3 in 4, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–3: next stats; 4: kicker |
+| 2 | Why (dark) | "In Bharat, your next job depends on *who you know.*"; the owner's story in five hairline rows (01 The work · 02 The barrier · 03 The workaround · 04 The cost · 05 The opening), key words white and the rest grey; one source line | none |
+| 3 | Proof | Six light-weight stats, three across (3 in 4, 1 in 4, 43.5%, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–5: next stats; 6: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work) | none |
 | 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |
 | 6 | What I'm still guessing | Supported (solid black chips, yellow checks) and To test (outline chips). "Not everyone has WhatsApp" was removed at the owner's request. | none |
@@ -231,15 +235,26 @@ Headlines are shown with their `*emphasis*` markers.
 | 13 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
 | 14 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
 
-### How the why story and the proof slide fit (slides 2–3)
+### The why story and the proof slide (slides 2–3)
 
-The three beats on slide 2 are each backed by the proof slide's numbers, which are the brief's own (sources in Appendix A):
+Slide 2 is the owner's own "why", given in their words and cut into five rows for the slide:
 
-- **01 The work:** "3 in 4 non-farm workers do blue- or grey-collar work" (Redseer estimate, 2022).
-- **02 How it's found:** "63% of migrant workers found their job through friends or relatives" (South India Interstate Migration Survey, 2026).
-- **03 The gap:** "8 in 10 rural households have a smartphone" and "1 in 2 rural women don't own a phone" (NSO telecom survey, 2025).
+> Outside farming, India has about 154 million blue- and grey-collar workers, such as tailors, drivers, guards and electricians, against about 51 million white-collar workers. Yet most job apps expect people to read, type and fill in forms, and a quarter of rural teenagers can't fluently read a Class 2 passage. So work still travels by word of mouth: most people find jobs through a friend or relative. Anyone without that friend in the right city waits, or pays a middleman. Meanwhile, 8 in 10 rural homes now have a smartphone, and short video is a daily habit.
 
-**History:** v4 split this into three chart slides with figures from the owner's concept doc. The owner preferred the single four-number slide ("not one by one"), so v5 restored it and removed the chart code (`git show c66975f` has it, if wanted again).
+The full paragraph is the slide's speaker note. Slide 3 then shows the numbers in the same order:
+
+| # | Figure | Caption | Source | Checked |
+|---|---|---|---|---|
+| 1 | 3 in 4 | non-farm workers do blue- or grey-collar work | Redseer estimate, 2022 | brief's own |
+| 2 | 1 in 4 | rural 14–18-year-olds can't fluently read a Class 2 text | ASER 2023, Beyond Basics | yes: "About 25% of this age group still cannot read a Std II level text fluently in their regional language." The survey covered 28 rural districts. |
+| 3 | 43.5% | of people aged 15+ can send or receive an email | NSO telecom survey, 2025 | yes: NSS Report No. 593, CMS: Telecom 2025, Statement 11, all-India persons 15+ = 43.5 (male 50.9, female 35.9). Rural 15+ is 36.9 (Fig. 9.1). |
+| 4 | 63% | of migrant workers found their job through friends or relatives | South India Interstate Migration Survey, 2026 | brief's own |
+| 5 | 8 in 10 | rural households have a smartphone | NSO telecom survey, 2025 | brief's own |
+| 6 | 1 in 2 | rural women don't own a phone | NSO telecom survey, 2025 | brief's own |
+
+- **Kantar point (not on a slide):** the owner also shared that a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video. The article blocks automated access, so the wording couldn't be checked, and the IAMAI–Kantar "Internet in India 2024" report doesn't contain it. It's in slide 8's speaker notes only, credited to the article.
+- **Verified alternatives from that report** (IAMAI–Kantar, ICUBE 2024), if a slide line is wanted: 98% of internet users accessed the internet in Indic languages in 2024; watching videos is the top activity done in Indic languages (81%); 1 in 5 internet users use voice commands (140M), and 55% of those voice users are rural.
+- **History:** v4 split the why into three chart slides from the owner's concept doc. The owner preferred the single numbers slide ("not one by one"), so v5 brought it back and removed the chart code (`git show c66975f` has it). v6 replaced the three-beat why with the owner's own five-step story and added numbers 2 and 3.
 
 ---
 
@@ -261,8 +276,8 @@ The three beats on slide 2 are each backed by the proof slide's numbers, which a
 
 ### ⚠️ Copy and visuals that came from Claude, not the brief
 
-- **Slide 2 (the why story):** the three beat labels and lines are Claude's, built from the owner's concept doc.
-- **Slide 3:** uses the brief's kicker as the headline, shown last. The four numbers and captions are the brief's.
+- **Slide 2 (the why story):** the row text is the owner's paragraph, shortened by Claude to fit (for example "tailors, drivers, guards and electricians" became "tailors, drivers and guards"). The row labels and the emphasis are Claude's.
+- **Slide 3:** uses the brief's kicker as the headline, shown last. Four numbers are the brief's; "1 in 4" and "43.5%" are the owner's, with captions by Claude.
 - **Slide 4:** headline "Meet two of them: Sunita and Ramesh." The brief gave no headline. The tags "Wants tailoring work near home" and "Wants driver, helper or warehouse work" come from the doc's persona table.
 - **Slide 7:** "User stories" label, so the quotes don't read as real.
 - **Cover:**
@@ -273,7 +288,9 @@ The three beats on slide 2 are each backed by the proof slide's numbers, which a
   - Claude wrote the notes for slides 5, 10, 11, 12, 13 and 14.
   - Slide 9 adds "The job card at the end is sample data, not a real listing."
   - The notes for 1, 2 and 4 add a line on blue- and grey-collar targeting.
-  - Slide 3 keeps the brief's note and adds the four numbers' fuller figures from the concept doc (62.7% of 1,824 workers, and so on).
+  - Slide 2's note is the owner's full "why" paragraph, then the brief's barber story.
+  - Slide 3 keeps the brief's note and adds each number's fuller figure (62.7% of 1,824 workers, 36.9% email in rural India, and so on).
+  - Slide 8 adds the Kantar voice-search point, credited to Business Standard (not checked).
   - Everything else is the brief's own.
 - **Captions under `s01`–`s10`** (guesses at the screens): Meet your guide · Who's using the phone? · What work you know · How far you can go · Job reels · Is it safe? · Say "Haan" · Voice intro · Interview booked · Interview reminder.
 - **Slide 9 job reel extras:**

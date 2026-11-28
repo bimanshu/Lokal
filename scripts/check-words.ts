@@ -27,7 +27,7 @@ function parts(s: Slide): Parts {
     case 'statement':
       return {
         headline: s.headline,
-        support: [s.support],
+        support: s.support ? [s.support] : [],
         items: (s.beats ?? []).map((b) => b.text),
         itemsLabel: 'story beats',
       };

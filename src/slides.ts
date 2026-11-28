@@ -45,13 +45,24 @@ const deck: Deck = {
       title: 'Why',
       headline: 'In Bharat, your next job depends on *who you know.*',
       beats: [
-        { label: 'The work', text: 'Outside farming, most work is blue- or grey-collar.' },
-        { label: 'How it’s found', text: 'Through friends and relatives, not job boards.' },
-        { label: 'The gap', text: 'Phones have reached villages. The right friend hasn’t.' },
+        {
+          label: 'The work',
+          text: 'Outside farming, India has *about 154M blue- and grey-collar workers,* like tailors, drivers and guards, against about 51M white-collar.',
+        },
+        {
+          label: 'The barrier',
+          text: "Yet job apps expect people to *read, type and fill in forms,* and 1 in 4 rural teens can't fluently read a Class 2 passage.",
+        },
+        { label: 'The workaround', text: 'So work still travels *by word of mouth,* through a friend or relative.' },
+        { label: 'The cost', text: 'Anyone without that friend in the right city *waits, or pays a middleman.*' },
+        {
+          label: 'The opening',
+          text: 'Meanwhile, *8 in 10 rural homes have a smartphone,* and short video is a daily habit.',
+        },
       ],
-      support: "If you can't read the job post and don't know the right person, *work is luck.*",
+      source: 'Sources: Redseer estimate, 2022 · ASER 2023 · NSO telecom survey, 2025',
       notes:
-        "Here's the story in three beats, and the next slide puts a number on each one.\n\nOne: outside farming, most of India's work is blue- and grey-collar. Two: those jobs travel through friends and relatives, not job boards. Three: the phone has reached the village, but the friend who knows about the job hasn't.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
+        "Here's the why in five steps.\n\nOutside farming, India has about 154 million blue- and grey-collar workers, such as tailors, drivers, guards and electricians, against about 51 million white-collar workers. Yet most job apps expect people to read, type and fill in forms, and a quarter of rural teenagers can't fluently read a Class 2 passage. So work still travels by word of mouth: most people find jobs through a friend or relative. Anyone without that friend in the right city waits, or pays a middleman. Meanwhile, 8 in 10 rural homes now have a smartphone, and short video is a daily habit.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
     },
 
     {
@@ -63,6 +74,16 @@ const deck: Deck = {
           figure: '3 in 4',
           caption: 'non-farm workers do blue- or grey-collar work',
           source: 'Source: Redseer estimate, 2022',
+        },
+        {
+          figure: '1 in 4',
+          caption: "rural 14–18-year-olds can't fluently read a Class 2 text",
+          source: 'Source: ASER 2023, Beyond Basics',
+        },
+        {
+          figure: '43.5%',
+          caption: 'of people aged 15+ can send or receive an email',
+          source: 'Source: NSO telecom survey, 2025',
         },
         {
           figure: '63%',
@@ -82,7 +103,7 @@ const deck: Deck = {
       ],
       headline: "The phone is there. *The friend isn't.*",
       notes:
-        "Four numbers behind the story.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone, but only about half of rural women own a phone of their own (NSO, 2025).\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
+        "The numbers behind the story, in the same order.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). About a quarter of rural 14–18-year-olds still can't fluently read a Class 2 text in their own language, and those are the young people who've had the most schooling (ASER 2023). Only 43.5% of people aged 15 and above can send or receive an email; in rural India it's 36.9% (NSO, 2025). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone, but only about half of rural women own a phone of their own (NSO, 2025).\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
     },
 
     {
@@ -212,7 +233,7 @@ const deck: Deck = {
       ],
       chips: ['Speaks first', 'Pictures, not forms', '₹ in digits'],
       notes:
-        "People choose their guide; it's never assigned by gender. Both are clearly illustrated, so nobody mistakes them for a real person.",
+        "People choose their guide; it's never assigned by gender. Both are clearly illustrated, so nobody mistakes them for a real person.\n\nWhy voice and video: a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video rather than a website or a text result in an Indian language.",
     },
 
     {

@@ -34,9 +34,11 @@ export type CoverSlide = Base & {
 export type StatementSlide = Base & {
   kind: 'statement';
   headline: string;
-  support: string;
-  /** The story in a few numbered beats; the proof slide backs each one with a number. */
+  support?: string;
+  /** The story in numbered beats, read top to bottom; *emphasis* marks the key words. */
   beats?: { label: string; text: string }[];
+  /** Source line for any numbers in the beats. */
+  source?: string;
 };
 
 export type PersonasSlide = Base & {
