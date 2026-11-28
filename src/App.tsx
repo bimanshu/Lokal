@@ -49,7 +49,12 @@ export default function App() {
   // keep the hash in step with the slide, without filling history with every build
   useEffect(() => {
     const h = hashFor(pos);
-    if (window.location.hash !== h) window.history.replaceState(null, '', h);
+    if (window.location.hash === h) return;
+    try {
+      window.history.replaceState(null, '', h);
+    } catch {
+      // some embedded previews block history changes; the deck still works without the hash
+    }
   }, [pos]);
 
   useEffect(() => {
@@ -160,10 +165,17 @@ export default function App() {
 
   const slide = slides[pos.index];
 
+  // Tap or click to move: the left third goes back, the rest goes forward.
+  const onTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isInteractive(e.target) || window.getSelection()?.toString()) return;
+    if (e.clientX < e.currentTarget.clientWidth / 3) prev();
+    else next();
+  };
+
   return (
     <>
       <div className="app" data-idle={idle}>
-        <div className="viewport">
+        <div className="viewport" onClick={onTap}>
           <div className="stage" style={{ ['--scale' as string]: scale }}>
             <SlideView
               key={pos.index}
@@ -187,8 +199,9 @@ export default function App() {
 }
 
 function toggleFullscreen() {
-  if (document.fullscreenElement) void document.exitFullscreen();
-  else void document.documentElement.requestFullscreen?.();
+  // previews and embeds may refuse fullscreen; ignore that quietly
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen?.().catch(() => {});
 }
 
 /** Hides the cursor after a moment of stillness, so it doesn't sit on the slide. */

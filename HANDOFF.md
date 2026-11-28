@@ -62,6 +62,7 @@ Two rounds of work so far:
 | `G` | Grid of all slides grouped by act (arrows and `Enter` to jump, `G` or `Esc` to close) |
 | `F` | Fullscreen |
 | `Home` / `End` | First / last slide |
+| Click or tap | Left third of the slide goes back; anywhere else goes forward |
 
 - **URLs:** `#/4` is slide 4, and `#/9/3` is slide 9 at build step 3. The deck updates the address with `replaceState`, so build steps don't fill the browser history.
 - **Cursor:** hides after 2.5 s without mouse movement.

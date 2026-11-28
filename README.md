@@ -26,6 +26,7 @@ npm run dev
 | `G` | Grid of all slides (arrows and `Enter` to jump) |
 | `F` | Fullscreen |
 | `Home` / `End` | First / last slide |
+| Click or tap | Left third of the slide goes back; anywhere else goes forward |
 
 Every slide has its own URL: `#/4` is slide 4, and `#/9/3` is slide 9 at build step 3.
 
