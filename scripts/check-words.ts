@@ -25,11 +25,24 @@ function parts(s: Slide): Parts {
     case 'cover':
       return { ...none, headline: s.headline, support: [s.tagline.en, s.line] };
     case 'statement':
-      return { ...none, headline: s.headline, support: [s.support] };
+      return {
+        headline: s.headline,
+        support: [s.support],
+        items: (s.beats ?? []).map((b) => b.text),
+        itemsLabel: 'story beats',
+      };
     case 'personas':
       return { ...none, headline: s.headline, items: s.people.flatMap((p) => p.tags), itemsLabel: 'tags' };
-    case 'proof':
-      return { ...none, headline: s.headline, items: s.stats.map((x) => x.caption), itemsLabel: 'stat captions' };
+    case 'chart':
+      return {
+        headline: s.headline,
+        support: s.support ? [s.support] : [],
+        items: [
+          ...(s.stat ? [s.stat.caption] : []),
+          ...s.charts.flatMap((c) => [c.title, ...c.bars.map((b) => [b.label, b.note ?? ''].join(' '))]),
+        ],
+        itemsLabel: 'chart labels',
+      };
     case 'solving':
       return {
         headline: s.headline,

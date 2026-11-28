@@ -35,6 +35,8 @@ export type StatementSlide = Base & {
   kind: 'statement';
   headline: string;
   support: string;
+  /** The story in a few numbered beats; each one is proved on a later slide. */
+  beats?: { label: string; text: string }[];
 };
 
 export type PersonasSlide = Base & {
@@ -43,11 +45,32 @@ export type PersonasSlide = Base & {
   people: { name: string; image: AssetPath; tags: string[] }[];
 };
 
-export type ProofSlide = Base & {
-  kind: 'proof';
-  stats: { figure: string; caption: string; source: string }[];
-  /** Appears after the last number. Treated as the slide's headline. */
+/** One bar. `value` sets the length against the chart's `max`; `display` is the printed label. */
+export type Bar = {
+  label: string;
+  value: number;
+  display: string;
+  note?: string;
+  /** Context, drawn in grey. Bars without it carry the point, in the accent colour. */
+  muted?: boolean;
+};
+
+export type Chart = {
+  title: string;
+  /** "bars" run left to right from one baseline; "columns" rise from the floor. */
+  orientation: 'bars' | 'columns';
+  max: number;
+  bars: Bar[];
+  source: string;
+};
+
+export type ChartSlide = Base & {
+  kind: 'chart';
   headline: string;
+  support?: string;
+  /** A single big number shown beside the chart. */
+  stat?: { figure: string; caption: string; source: string };
+  charts: Chart[];
 };
 
 export type SolvingSlide = Base & {
@@ -161,7 +184,7 @@ export type Slide =
   | CoverSlide
   | StatementSlide
   | PersonasSlide
-  | ProofSlide
+  | ChartSlide
   | SolvingSlide
   | AssumptionsSlide
   | NeedsSlide

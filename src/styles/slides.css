@@ -704,50 +704,221 @@
   letter-spacing: -0.03em;
 }
 
-/* ── 4 · Proof ──────────────────────────────────────────────────────────── */
+/* ── 2 · Why: the story in three beats ─────────────────────────────────── */
 
-.proof {
+.beats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.beat {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding-top: 22px;
+  border-top: var(--hair) solid var(--rule);
+}
+
+.beat__label {
+  display: flex;
+  gap: 14px;
+}
+
+.beat__num {
+  color: var(--fg);
+}
+
+.beat__text {
+  max-width: 540px;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* ── 3–5 · Charts ──────────────────────────────────────────────────────── */
+/* Emphasis bars: the point in the accent, context in grey, every value printed
+   at its bar's tip. Thin marks (24px), 4px rounded at the data end, square at
+   the baseline. Text stays in text colours, never the bar colour. */
+
+.chart-slide {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-.proof__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 44px var(--gutter);
+.chart-slide .headline {
+  font-size: 96px;
 }
 
-.stat {
+.chart-slide__support {
+  margin-top: 20px;
+  max-width: 1500px;
+  font-size: 36px;
+}
+
+.chart-slide__body {
   display: grid;
-  align-content: start;
-  gap: 10px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: stretch;
+  gap: 72px;
+  margin-top: auto;
+}
+
+/* every block starts on the same rule and ends on the same source baseline */
+.chart,
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
   padding-top: 22px;
   border-top: var(--hair) solid var(--rule);
 }
 
-.stat__figure {
+.chart > .source,
+.hero-stat > .source {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.chart__title {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.chart__plot {
+  display: grid;
+  gap: 20px;
+}
+
+.chart--bars .chart__item {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 24px;
+}
+
+.chart__label {
+  display: grid;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.chart__note {
+  color: var(--fg-muted);
+  font-size: var(--text-label);
+}
+
+.chart__track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.chart__bar {
+  flex: none;
+  height: 24px;
+  /* the longest bar leaves 220px for its printed value */
+  width: calc(var(--v) * (100cqw - 220px));
+  border-radius: 0 4px 4px 0;
+  background: var(--chart-accent);
+  transform-origin: left center;
+  animation: grow-x 600ms var(--ease) both;
+  animation-delay: calc(240ms + var(--n) * 70ms);
+}
+
+.chart__item[data-muted='true'] .chart__bar {
+  background: var(--chart-muted);
+}
+
+.chart__value {
+  font-size: 28px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chart__item[data-muted='true'] .chart__value {
+  color: var(--fg-muted);
+}
+
+/* columns rise from one baseline: value on the cap, label under the baseline */
+.chart--columns .chart__plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 360px;
+}
+
+.chart--columns .chart__plot::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 46px;
+  border-top: var(--hair) solid var(--rule);
+}
+
+.chart--columns .chart__item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart--columns .chart__label {
+  height: 34px;
+  color: var(--fg-muted);
+}
+
+.chart--columns .chart__track {
+  flex-direction: column-reverse;
+  gap: 10px;
+  container-type: normal;
+}
+
+.chart--columns .chart__bar {
+  width: 24px;
+  height: calc(var(--v) * 250px);
+  border-radius: 4px 4px 0 0;
+  transform-origin: center bottom;
+  animation-name: grow-y;
+}
+
+.chart--columns .chart__value {
+  font-size: 36px;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* the one big number beside a chart */
+.hero-stat__figure {
   font-size: var(--text-stat);
   font-weight: var(--weight-stat);
   line-height: 0.95;
   letter-spacing: -0.04em;
-  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.stat__caption {
-  max-width: 720px;
+.hero-stat__caption {
+  max-width: 680px;
   font-size: 34px;
-  font-weight: 400;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.stat .source {
-  margin-top: 4px;
-}
-
-.proof__kicker {
-  margin-top: auto;
+  line-height: 1.25;
+  text-wrap: pretty;
 }
 
 /* ── 5 · What I'm solving ───────────────────────────────────────────────── */
@@ -1723,6 +1894,10 @@
 
   .chat__stack {
     transition: none;
+  }
+
+  .chart__bar {
+    animation: none;
   }
 
   .wave[data-active='true'] span {
