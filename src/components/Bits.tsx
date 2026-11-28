@@ -1,0 +1,63 @@
+import type { CSSProperties, ReactNode } from 'react';
+import type { Bilingual } from '../types';
+
+/** Hindi in Devanagari with its small English line underneath. */
+export function Bi({
+  text,
+  className = '',
+  as: Tag = 'div',
+}: {
+  text: Bilingual;
+  className?: string;
+  as?: 'div' | 'span';
+}) {
+  return (
+    <Tag className={`bi ${className}`}>
+      <span className="bi__hi" lang="hi">
+        {text.hi}
+      </span>
+      <span className="bi__en">{text.en}</span>
+    </Tag>
+  );
+}
+
+/** Hidden until the slide reaches `at`. Rises gently into place. */
+export function Build({
+  step,
+  at,
+  children,
+  className = '',
+  style,
+  as: Tag = 'div',
+}: {
+  step: number;
+  at: number;
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  as?: 'div' | 'li' | 'span';
+}) {
+  const on = step >= at;
+  return (
+    <Tag className={`build ${className}`} data-on={on} aria-hidden={!on} style={style}>
+      {children}
+    </Tag>
+  );
+}
+
+/** Staggered entrance when a slide appears. */
+export function rise(i: number): CSSProperties {
+  return { ['--i' as string]: i };
+}
+
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="eyebrow rise" style={rise(0)}>
+      {children}
+    </p>
+  );
+}
+
+export function Source({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`source ${className}`}>{children}</p>;
+}

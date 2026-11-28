@@ -1,0 +1,64 @@
+# Saathi deck
+
+A 14-slide story deck for **Saathi**, a voice-first jobs concept for Bharat. It's an unofficial concept and isn't affiliated with Lokal.
+
+Built with Vite, React and TypeScript on a 1920×1080 stage that scales to fit any window.
+
+## Run it
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+## Keys
+
+| Key | Does |
+|---|---|
+| `→` `Space` `PageDown` | Next build step, then the next slide |
+| `←` `Shift+Space` `PageUp` | Previous step, then the previous slide (at its last step) |
+| `N` | Speaker notes |
+| `G` | Grid of all slides (arrows and `Enter` to jump) |
+| `F` | Fullscreen |
+| `Home` / `End` | First / last slide |
+
+Every slide has its own URL: `#/4` is slide 4, and `#/9/3` is slide 9 at build step 3.
+
+## Edit the words
+
+All copy and speaker notes live in **`src/slides.ts`**. Type straight quotes; they're curled on screen.
+
+To check Rule 1 (headline ≤ 12 words, supporting text ≤ 20) after editing, run:
+
+```bash
+npm run check
+```
+
+## Swap the colours
+
+The seven colour tokens are at the top of **`src/styles/tokens.css`**. Every other colour is mixed from them.
+
+## Add the art and audio
+
+Drop files into `public/`. Anything missing shows a soft placeholder with its filename, and a play button hides if its clip is missing.
+
+- `public/illustrations/`: `lakshmi.png`, `gopal.png`, `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+- `public/screens/`: `s01.png` to `s13.png` (seeker side `s01`–`s10`, employer side `s11` and `s13`; `s12` is replaced by the avatar grid)
+- `public/audio/`: `lakshmi-hello.mp3`, `gopal-hello.mp3`, and `lakshmi-01.mp3` to `lakshmi-05.mp3` for Lakshmi's five lines on slide 9, in order
+
+To change any filename, edit its path in `src/slides.ts`.
+
+## Save as PDF
+
+Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown; slide 9 shows the whole conversation next to the job card.
+
+## Where things are
+
+- `src/slides.ts`: all copy and notes
+- `src/types.ts`: the shape of each slide
+- `src/layouts/`: one component per slide layout (`Climax.tsx` is slide 9)
+- `src/components/`: phone frame, placeholders, play button, waveform, icons
+- `src/styles/`: tokens, app chrome and print, slide layouts

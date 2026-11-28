@@ -1,0 +1,40 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design tokens. The seven colours are placeholders: swap them here and the
+   rest of the deck follows, because every other colour is mixed from them.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #fff7ec; /* warm cream */
+  --ink: #2a211b;
+  --muted: #7b6b5d;
+  --accent: #f0a030; /* marigold */
+  --leaf: #3e8e5a; /* "verified" and "supported" */
+  --lakshmi: #e8735a;
+  --gopal: #4a7fc1;
+
+  /* Mixed from the tokens above */
+  --card: color-mix(in oklab, var(--bg) 40%, white);
+  --soft: color-mix(in oklab, var(--bg) 94%, var(--ink));
+  --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --frame: color-mix(in oklab, var(--bg) 90%, var(--ink));
+  --accent-soft: color-mix(in oklab, var(--accent) 22%, var(--bg));
+  --leaf-soft: color-mix(in oklab, var(--leaf) 14%, var(--bg));
+  --lakshmi-soft: color-mix(in oklab, var(--lakshmi) 16%, var(--bg));
+  --gopal-soft: color-mix(in oklab, var(--gopal) 14%, var(--bg));
+
+  /* Shape */
+  --radius-card: 28px;
+  --radius-phone: 44px;
+  --shadow: 0 2px 8px color-mix(in oklab, var(--ink) 9%, transparent);
+
+  /* Motion: calm fades and rises, easing out */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 360ms;
+
+  /* Type. Allo covers Latin; Devanagari falls back to Baloo 2. */
+  --font: 'Allo', 'Baloo 2', sans-serif;
+  --font-hi: 'Baloo 2', 'Allo', sans-serif;
+  --rond: 'ROND' 80;
+  /* Devanagari looks smaller at the same size, so Hindi runs a little larger */
+  --hi-scale: 1.1;
+}
