@@ -57,11 +57,13 @@ export function Statement({ slide }: LayoutProps<StatementSlide>) {
       </header>
       {slide.paragraph && (
         <div className="story">
-          <p className="story__text rise" style={rise(1)}>
-            <Rich text={slide.paragraph} />
-          </p>
+          {slide.paragraph.split(/\n\s*\n/).map((para, i) => (
+            <p className="story__text rise" style={rise(1 + i)} key={i}>
+              <Rich text={para} />
+            </p>
+          ))}
           {slide.source && (
-            <Source className="rise" style={rise(2)}>
+            <Source className="rise" style={rise(3)}>
               {slide.source}
             </Source>
           )}

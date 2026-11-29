@@ -37,7 +37,7 @@ export type StatementSlide = Base & {
   /** A line straight under the headline. */
   subline?: string;
   support?: string;
-  /** The owner's own paragraph, shown word for word; *emphasis* marks the key words. */
+  /** The owner's own words, shown word for word; *emphasis* marks the key words. A blank line starts a new paragraph. */
   paragraph?: string;
   /** Source line for any numbers in the paragraph. */
   source?: string;

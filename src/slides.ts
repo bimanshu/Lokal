@@ -45,13 +45,13 @@ const deck: Deck = {
       title: 'Why',
       headline: 'Why',
       subline: 'Rethinking interfaces for *Tier 2/3 India.*',
-      // The owner's own paragraph. Keep it word for word: only the *emphasis* is ours.
+      // The owner's own words. Keep them word for word: only the *emphasis* is ours.
+      // A blank line (\n\n) starts a new paragraph.
       paragraph:
-        "Outside farming, India has *about 154 million blue- and grey-collar workers,* such as tailors, drivers, guards and electricians, against about 51 million white-collar workers. Yet most job apps expect people to *read, type and fill in forms,* and a quarter of rural teenagers can't fluently read a Class 2 passage. So work still travels *by word of mouth:* most people find jobs through a friend or relative. Anyone without that friend in the right city *waits, or pays a middleman.* Meanwhile, *8 in 10 rural homes now have a smartphone,* and short video is a daily habit.",
-      source:
-        'Sources: Redseer estimate, 2022 · ASER 2023 · South India Interstate Migration Survey, 2026 · NSO telecom survey, 2025',
+        "In small towns and villages, most jobs aren't found on job boards. *They're found through people.* My barber here in Vadodara left his home state and got his job through *a friend of a friend.* Back home in Bihar, I've seen the same story again and again.\n\n" +
+        "If you have that friend in the right city, you find work. If you don't, *you wait, or pay a middleman and hope the job is real.* *So who helps them when there's no friend to ask?*",
       notes:
-        "The why is on screen, in my own words. Let it land, then tell the story.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
+        "The why is on screen, in my own words. Read it as it is, and let the last question hang for a moment: the rest of the deck is my answer to it.\n\nThe next slide puts numbers behind this.",
     },
 
     {
