@@ -40,7 +40,7 @@ Rounds of work so far (see `git log`):
    - Slide 3 has six numbers instead of four, three across: the ASER reading figure and the NSO email figure were added and checked against the original reports.
    - The Kantar voice-search point couldn't be checked, so it's in speaker notes only. Section 5 has the details.
 8. **v7, the current state, "Show the owner's why word for word":** the owner asked for their paragraph exactly as written, and for a new heading.
-   - Slide 2's heading is now "Why", with the line "Rethinking interfaces for *Tier 2/3 India.*" under it. The owner dropped "In Bharat, your next job depends on who you know."
+   - Slide 2's heading is now "Why", with the line "Rethinking interfaces for *Tier 2/3 India.*" under it. "Tier 2/3 India." carries Lokal's gradient, the slide's only brand-colour highlight. The owner dropped "In Bharat, your next job depends on who you know."
    - The five rows are gone. The owner's paragraph is on the slide in full, word for word, as one block (key words white, the rest grey).
    - This breaks the brief's "no paragraphs" rule on purpose, at the owner's request.
 
@@ -225,7 +225,7 @@ Headlines are shown with their `*emphasis*` markers.
 | # | Slide | Layout and content | Build steps |
 |---|---|---|---|
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
-| 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it; below a hairline, the owner's paragraph word for word at 44 px, key words white and the rest grey; one source line | none |
+| 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it in white, "Tier 2/3 India." in Lokal's gradient; below a hairline, the owner's paragraph word for word at 44 px, key words white and the rest grey; one source line | none |
 | 3 | Proof | Six light-weight stats, three across (3 in 4, 1 in 4, 43.5%, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–5: next stats; 6: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work) | none |
 | 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |

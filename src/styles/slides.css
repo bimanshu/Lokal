@@ -664,6 +664,19 @@
   gap: 28px;
 }
 
+/* The line under the heading: ink, with its key words in Lokal's gradient, like a headline */
+.statement__head .statement__subline:has(.em) {
+  color: var(--fg);
+}
+
+.statement__head .statement__subline .em {
+  padding-bottom: 0.06em;
+  background: var(--key);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .statement__support {
   align-self: flex-end;
   width: 860px;
