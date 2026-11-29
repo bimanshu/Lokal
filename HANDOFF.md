@@ -67,10 +67,13 @@ Rounds of work so far (see `git log`):
 14. **v13, "Three numbers and two new assumptions":**
    - The worker-count chart on slide 3 is gone at the owner's request. Slide 3 is now three numbers in one row (39% · 63% · 8 in 10), larger and centred above the kicker. The chart code and its colour tokens were removed.
    - Slide 6 has two new statements from the owner: "Literacy ≠ digital literacy" (Supported, backed by the NSO email figure in the speaker note) and "Regional language alone isn't enough" (To test, with the test in the note).
-15. **v14, the current state, "Blur the answers first":** the owner wants to talk through the problems before showing the solutions.
+15. **v14, "Blur the answers first":** the owner wants to talk through the problems before showing the solutions.
    - "What I'm solving" is now two slides, 5 and 6, with the same content. On slide 5 the answers are blurred; on slide 6 they come into focus, row by row, while the rest of the slide stays still.
    - Slide 5's speaker note is new (set the context, ask the room); slide 6 keeps the original note.
    - The deck is 15 slides; every slide after 5 moved up by one. The history entries above keep the numbers they had at the time.
+16. **v15, the current state, "Meet the guides on slide 9":** the owner didn't want Lakshmi and Gopal named before slide 9, where their pictures first appear.
+   - Slides 5–6 answers: "A voice guide says it out loud." · "Verified employers, real photos, share with family." · "The guide becomes that friend." · "The guide knows far more."
+   - The notes for slides 6 and 7 say "the guide" instead of the names, and slide 6's note ends "You'll meet the guides in a moment."
 
 ---
 
@@ -331,7 +334,8 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
   - Everything else is the brief's own.
 - **Captions under `s01`–`s10`:** the concept doc's hero flow, minus "Who's using the phone?" (shared phones are out of scope): Meet your guide · About you · Lakshmi's summary · Job reels · Ramesh with Gopal · Share with family · Say "Haan" · Voice intro · How to reach you · Interview invite. Design the screens in that order.
 - **Slide 11 node subtitles** are Claude's, condensed from the doc: "Lakshmi or Gopal", "Work, distance and timings, by voice", "Share with family in one tap", "15 seconds", "WhatsApp, call or SMS", "And a reminder, the same way", "Haan plus a voice intro".
-- **Slides 5–6, row 4:** "A friend knows only a few jobs" and "Lakshmi and Gopal know far more." are Claude's wording of the owner's point, and so is the friend icon.
+- **Slides 5–6, row 4:** "A friend knows only a few jobs" and "The guide knows far more." are Claude's wording of the owner's point, and so is the friend icon.
+- **Slides 5–6, answers without names:** the brief's answers named the guides ("Lakshmi says it out loud.", "Lakshmi and Gopal are that friend."). At the owner's request, nothing names Lakshmi or Gopal before slide 9, where their pictures first appear. The answers now read "A voice guide says it out loud.", "The guide becomes that friend." and "The guide knows far more." (Claude's wording), and the notes for slides 6 and 7 say "the guide" too.
 - **Phone-owner scope wording:** "Has her own phone" (slide 4), "Most rural homes have a smartphone" (slide 7, from the NSO number on slide 3) and "shared phones" in the slides 5–6 pill are Claude's wording of the owner's decision.
 - **Slide 10 job reel extras:**
   - a picture area with Lakshmi presenting the job

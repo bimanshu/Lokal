@@ -22,7 +22,7 @@ const solving: SolvingSlide = {
   title: "What I'm solving",
   headline: "What I'm *solving*",
   rows: [
-    { icon: 'read', problem: "Can't read the job", answer: 'Lakshmi says it out loud.' },
+    { icon: 'read', problem: "Can't read the job", answer: 'A voice guide says it out loud.' },
     {
       icon: 'trust',
       problem: "Can't trust the job",
@@ -31,17 +31,17 @@ const solving: SolvingSlide = {
     {
       icon: 'city',
       problem: 'No friend in the city',
-      answer: 'Lakshmi and Gopal are that friend.',
+      answer: 'The guide becomes that friend.',
     },
     {
       icon: 'friend',
       problem: 'A friend knows only a few jobs',
-      answer: 'Lakshmi and Gopal know far more.',
+      answer: 'The guide knows far more.',
     },
   ],
   support: '*Not now:* shared phones, payments, skilling, bulk hiring.',
   notes:
-    "Four problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nAnd even if you do have a friend there, you only hear about the few jobs they happen to know. Lakshmi and Gopal know far more, near you and verified. So Saathi helps both: the person with no friend, and the person whose friend can only do so much.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
+    "Four problems, one answer each.\n\nIf you can't read the post, a voice guide reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nAnd even if you do have a friend there, you only hear about the few jobs they happen to know. The guide knows far more, near you and verified. So Saathi helps both: the person with no friend, and the person whose friend can only do so much. You'll meet the guides in a moment.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
 };
 
 const deck: Deck = {
@@ -166,7 +166,7 @@ const deck: Deck = {
         ],
       },
       notes:
-        "Each 'to test' has a test I'd run in week one.\n\nLiteracy isn't digital literacy: plenty of people who can read still can't use an app. Only 43.5% of people aged 15 and above can send or receive an email (NSO telecom survey, 2025).\n\nAnd translating the app isn't enough on its own. A Hindi form is still a form. The test: show the same job as Hindi text and as Lakshmi speaking it, and see which one people act on.",
+        "Each 'to test' has a test I'd run in week one.\n\nLiteracy isn't digital literacy: plenty of people who can read still can't use an app. Only 43.5% of people aged 15 and above can send or receive an email (NSO telecom survey, 2025).\n\nAnd translating the app isn't enough on its own. A Hindi form is still a form. The test: show the same job as Hindi text and as a voice guide speaking it, and see which one people act on.",
     },
 
     {
