@@ -52,9 +52,12 @@ Rounds of work so far (see `git log`):
    - **Shared phones are out:** Sunita's tag "Shares her husband's phone" is now "Has her own phone"; the Supported chip "Phones are shared" is now "Most rural homes have a smartphone"; slide 5's pill reads "Not now: shared phones, payments, skilling, bulk hiring."
    - The "1 in 2 rural women don't own a phone" stat stays on slide 3. Its speaker note now says why shared phones come later.
    - The appendix below still shows the brief as written, so its shared-phone lines are out of date.
-11. **v10, the current state, "Friends who know only a few jobs":** the owner pointed out that Saathi also helps people who do have a friend in the city, by being a friend who knows more jobs.
+11. **v10, "Friends who know only a few jobs":** the owner pointed out that Saathi also helps people who do have a friend in the city, by being a friend who knows more jobs.
    - Slide 5 has a fourth row: "A friend knows only a few jobs → Lakshmi and Gopal know far more.", with a new person-and-speech-bubble icon (`FriendIcon`).
    - Row 3 ("No friend in the city → Lakshmi and Gopal are that friend.") stays, so the slide covers both cases.
+12. **v11, the current state, "Four numbers":** the owner removed "1 in 4 rural 14–18-year-olds can't fluently read a Class 2 text" and "1 in 2 rural women don't own a phone" from slide 3.
+   - Slide 3 is back to a 2×2 grid: 3 in 4 · 43.5% · 63% · 8 in 10, then the kicker.
+   - The speaker note dropped both figures and the shared-phone line that went with the women's number.
 
 ---
 
@@ -161,7 +164,7 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
 - **Colour tiles:** guides and personas stand on brand-colour tiles, like Lokal's product tiles.
   - Lakshmi on orange, Gopal on purple: flat tiles on slide 8.
   - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 4.
-- **Big numbers** on slide 3 are Author Light: 180 px for up to four, 150 px when there are six.
+- **Big numbers** on slide 3 are Author Light, at 180 px (150 px if the grid ever holds six).
 - **Pills:** solid black with white text by default, or 1.5 px outline (`.pill--outline`). Uppercase with normal tracking.
 - **Chips (slide 6):** Supported chips are solid black with a yellow check; To test chips are black outlines.
 - **Accents:**
@@ -238,7 +241,7 @@ Headlines are shown with their `*emphasis*` markers.
 |---|---|---|---|
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
 | 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it in white, "Tier 2/3 India." in Lokal's gradient; below a hairline, the owner's two paragraphs word for word at 44 px, key words and the closing question white, the rest grey; no source line (no numbers) | none |
-| 3 | Proof | Six light-weight stats, three across (3 in 4, 1 in 4, 43.5%, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–5: next stats; 6: kicker |
+| 3 | Proof | Four light-weight stats in a 2×2 grid (3 in 4, 43.5%, 63%, 8 in 10), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–3: next stats; 4: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work). Sunita "Has her own phone" (shared phones are out of scope). | none |
 | 5 | What I'm solving (dark) | Four hairline table rows (can't read, can't trust, no friend in the city, a friend knows only a few jobs): number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
 | 6 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone. To test (outline chips). "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
@@ -264,12 +267,11 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 | # | Figure | Caption | Source | Checked |
 |---|---|---|---|---|
 | 1 | 3 in 4 | non-farm workers do blue- or grey-collar work | Redseer estimate, 2022 | brief's own |
-| 2 | 1 in 4 | rural 14–18-year-olds can't fluently read a Class 2 text | ASER 2023, Beyond Basics | yes: "About 25% of this age group still cannot read a Std II level text fluently in their regional language." The survey covered 28 rural districts. |
-| 3 | 43.5% | of people aged 15+ can send or receive an email | NSO telecom survey, 2025 | yes: NSS Report No. 593, CMS: Telecom 2025, Statement 11, all-India persons 15+ = 43.5 (male 50.9, female 35.9). Rural 15+ is 36.9 (Fig. 9.1). |
-| 4 | 63% | of migrant workers found their job through friends or relatives | South India Interstate Migration Survey, 2026 | brief's own |
-| 5 | 8 in 10 | rural households have a smartphone | NSO telecom survey, 2025 | brief's own |
-| 6 | 1 in 2 | rural women don't own a phone | NSO telecom survey, 2025 | brief's own |
+| 2 | 43.5% | of people aged 15+ can send or receive an email | NSO telecom survey, 2025 | yes: NSS Report No. 593, CMS: Telecom 2025, Statement 11, all-India persons 15+ = 43.5 (male 50.9, female 35.9). Rural 15+ is 36.9 (Fig. 9.1). |
+| 3 | 63% | of migrant workers found their job through friends or relatives | South India Interstate Migration Survey, 2026 | brief's own |
+| 4 | 8 in 10 | rural households have a smartphone | NSO telecom survey, 2025 | brief's own |
 
+- **Removed in v11 at the owner's request:** "1 in 4 rural 14–18-year-olds can't fluently read a Class 2 text" (ASER 2023, Beyond Basics; checked: yes: "About 25% of this age group still cannot read a Std II level text fluently in their regional language." The survey covered 28 rural districts.) and "1 in 2 rural women don't own a phone" (NSO telecom survey, 2025; the brief's own).
 - **Kantar point (not on a slide):** the owner also shared that a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video. The article blocks automated access, so the wording couldn't be checked, and the IAMAI–Kantar "Internet in India 2024" report doesn't contain it. It's in slide 8's speaker notes only, credited to the article.
 - **Verified alternatives from that report** (IAMAI–Kantar, ICUBE 2024), if a slide line is wanted: 98% of internet users accessed the internet in Indic languages in 2024; watching videos is the top activity done in Indic languages (81%); 1 in 5 internet users use voice commands (140M), and 55% of those voice users are rural.
 - **History:** v4 split the why into three chart slides from the owner's concept doc. The owner preferred the single numbers slide ("not one by one"), so v5 brought it back and removed the chart code (`git show c66975f` has it). v6 replaced the three-beat why with the owner's own story in five rows and added numbers 2 and 3. v7 put that paragraph on the slide word for word under the new "Why" heading (`git show 637a0e7` has it). v8 replaced it with the owner's personal why in two paragraphs.
@@ -295,7 +297,7 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 ### ⚠️ Copy and visuals that came from Claude, not the brief
 
 - **Slide 2 (the why story):** the heading, the line and the paragraph are all the owner's words. Only the emphasis (which words are white) is Claude's.
-- **Slide 3:** uses the brief's kicker as the headline, shown last. Four numbers are the brief's; "1 in 4" and "43.5%" are the owner's, with captions by Claude.
+- **Slide 3:** uses the brief's kicker as the headline, shown last. Three numbers are the brief's; "43.5%" is the owner's, with a caption by Claude.
 - **Slide 4:** headline "Meet two of them: Sunita and Ramesh." The brief gave no headline. The tags "Wants tailoring work near home" and "Wants driver, helper or warehouse work" come from the doc's persona table.
 - **Slide 7:** "User stories" label, so the quotes don't read as real.
 - **Cover:**
@@ -307,7 +309,7 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
   - Slide 9 adds "The job card at the end is sample data, not a real listing."
   - The notes for 1, 2 and 4 add a line on blue- and grey-collar targeting.
   - Slide 2's note is a cue by Claude: read the paragraphs as they are, let the closing question hang, then go to the numbers.
-  - Slide 3 keeps the brief's note and adds each number's fuller figure (62.7% of 1,824 workers, 36.9% email in rural India, and so on), plus a line on why shared phones come later.
+  - Slide 3 keeps the brief's note and adds each number's fuller figure (62.7% of 1,824 workers, 36.9% email in rural India, and so on).
   - Slide 8 adds the Kantar voice-search point, credited to Business Standard (not checked).
   - Everything else is the brief's own.
 - **Captions under `s01`–`s10`:** the concept doc's hero flow, minus "Who's using the phone?" (shared phones are out of scope): Meet your guide · About you · Lakshmi's summary · Job reels · Ramesh with Gopal · Share with family · Say "Haan" · Voice intro · How to reach you · Interview invite. Design the screens in that order.

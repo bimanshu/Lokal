@@ -65,11 +65,6 @@ const deck: Deck = {
           source: 'Source: Redseer estimate, 2022',
         },
         {
-          figure: '1 in 4',
-          caption: "rural 14–18-year-olds can't fluently read a Class 2 text",
-          source: 'Source: ASER 2023, Beyond Basics',
-        },
-        {
           figure: '43.5%',
           caption: 'of people aged 15+ can send or receive an email',
           source: 'Source: NSO telecom survey, 2025',
@@ -84,15 +79,10 @@ const deck: Deck = {
           caption: 'rural households have a smartphone',
           source: 'Source: NSO telecom survey, 2025',
         },
-        {
-          figure: '1 in 2',
-          caption: "rural women don't own a phone",
-          source: 'Source: NSO telecom survey, 2025',
-        },
       ],
       headline: "The phone is there. *The friend isn't.*",
       notes:
-        "The numbers behind the story, in the same order.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). About a quarter of rural 14–18-year-olds still can't fluently read a Class 2 text in their own language, and those are the young people who've had the most schooling (ASER 2023). Only 43.5% of people aged 15 and above can send or receive an email; in rural India it's 36.9% (NSO, 2025). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone, but only about half of rural women own a phone of their own (NSO, 2025).\n\nFor now, Saathi is for people who have a phone of their own. Shared family phones make every screen harder (whose profile, whose jobs, who gets the call), so they come later.\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
+        "Four numbers behind the story.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). Only 43.5% of people aged 15 and above can send or receive an email; in rural India it's 36.9% (NSO, 2025). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone (NSO, 2025).\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
     },
 
     {
