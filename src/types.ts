@@ -34,10 +34,12 @@ export type CoverSlide = Base & {
 export type StatementSlide = Base & {
   kind: 'statement';
   headline: string;
+  /** A line straight under the headline. */
+  subline?: string;
   support?: string;
-  /** The story in numbered beats, read top to bottom; *emphasis* marks the key words. */
-  beats?: { label: string; text: string }[];
-  /** Source line for any numbers in the beats. */
+  /** The owner's own paragraph, shown word for word; *emphasis* marks the key words. */
+  paragraph?: string;
+  /** Source line for any numbers in the paragraph. */
   source?: string;
 };
 

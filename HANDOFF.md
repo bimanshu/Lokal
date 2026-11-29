@@ -35,10 +35,14 @@ Rounds of work so far (see `git log`):
    - The proof slide is back, now straight after the why (slide 3), so the story runs claim → numbers → people.
    - The chart slides and their code are gone. Everything else from v4 stays.
    - The deck is 14 slides again.
-7. **v6, the current state, "Use the owner's why and add two numbers":** the owner gave their own "why" paragraph and three more research points.
+7. **v6, "Use the owner's why and add two numbers":** the owner gave their own "why" paragraph and three more research points.
    - Slide 2 now tells that story in five numbered rows (the work, the barrier, the workaround, the cost, the opening). The brief's "work is luck" line was dropped, because row 4 says it more concretely.
    - Slide 3 has six numbers instead of four, three across: the ASER reading figure and the NSO email figure were added and checked against the original reports.
    - The Kantar voice-search point couldn't be checked, so it's in speaker notes only. Section 5 has the details.
+8. **v7, the current state, "Show the owner's why word for word":** the owner asked for their paragraph exactly as written, and for a new heading.
+   - Slide 2's heading is now "Why", with the line "Rethinking interfaces for *Tier 2/3 India.*" under it. The owner dropped "In Bharat, your next job depends on who you know."
+   - The five rows are gone. The owner's paragraph is on the slide in full, word for word, as one block (key words white, the rest grey).
+   - This breaks the brief's "no paragraphs" rule on purpose, at the owner's request.
 
 ---
 
@@ -221,7 +225,7 @@ Headlines are shown with their `*emphasis*` markers.
 | # | Slide | Layout and content | Build steps |
 |---|---|---|---|
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
-| 2 | Why (dark) | "In Bharat, your next job depends on *who you know.*"; the owner's story in five hairline rows (01 The work · 02 The barrier · 03 The workaround · 04 The cost · 05 The opening), key words white and the rest grey; one source line | none |
+| 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it; below a hairline, the owner's paragraph word for word at 44 px, key words white and the rest grey; one source line | none |
 | 3 | Proof | Six light-weight stats, three across (3 in 4, 1 in 4, 43.5%, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–5: next stats; 6: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work) | none |
 | 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |
@@ -237,11 +241,11 @@ Headlines are shown with their `*emphasis*` markers.
 
 ### The why story and the proof slide (slides 2–3)
 
-Slide 2 is the owner's own "why", given in their words and cut into five rows for the slide:
+Slide 2 is the owner's own "why", shown on the slide word for word, under the heading "Why" and the line "Rethinking interfaces for Tier 2/3 India.":
 
 > Outside farming, India has about 154 million blue- and grey-collar workers, such as tailors, drivers, guards and electricians, against about 51 million white-collar workers. Yet most job apps expect people to read, type and fill in forms, and a quarter of rural teenagers can't fluently read a Class 2 passage. So work still travels by word of mouth: most people find jobs through a friend or relative. Anyone without that friend in the right city waits, or pays a middleman. Meanwhile, 8 in 10 rural homes now have a smartphone, and short video is a daily habit.
 
-The full paragraph is the slide's speaker note. Slide 3 then shows the numbers in the same order:
+Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. "Most people find jobs through a friend or relative" rests on the migration survey, which is about migrant workers in South India (63%), so it's broader than the source; be ready for that question. Slide 3 then shows the numbers in the same order:
 
 | # | Figure | Caption | Source | Checked |
 |---|---|---|---|---|
@@ -254,7 +258,7 @@ The full paragraph is the slide's speaker note. Slide 3 then shows the numbers i
 
 - **Kantar point (not on a slide):** the owner also shared that a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video. The article blocks automated access, so the wording couldn't be checked, and the IAMAI–Kantar "Internet in India 2024" report doesn't contain it. It's in slide 8's speaker notes only, credited to the article.
 - **Verified alternatives from that report** (IAMAI–Kantar, ICUBE 2024), if a slide line is wanted: 98% of internet users accessed the internet in Indic languages in 2024; watching videos is the top activity done in Indic languages (81%); 1 in 5 internet users use voice commands (140M), and 55% of those voice users are rural.
-- **History:** v4 split the why into three chart slides from the owner's concept doc. The owner preferred the single numbers slide ("not one by one"), so v5 brought it back and removed the chart code (`git show c66975f` has it). v6 replaced the three-beat why with the owner's own five-step story and added numbers 2 and 3.
+- **History:** v4 split the why into three chart slides from the owner's concept doc. The owner preferred the single numbers slide ("not one by one"), so v5 brought it back and removed the chart code (`git show c66975f` has it). v6 replaced the three-beat why with the owner's own story in five rows and added numbers 2 and 3. v7 put the paragraph on the slide word for word under the new "Why" heading.
 
 ---
 
@@ -276,7 +280,7 @@ The full paragraph is the slide's speaker note. Slide 3 then shows the numbers i
 
 ### ⚠️ Copy and visuals that came from Claude, not the brief
 
-- **Slide 2 (the why story):** the row text is the owner's paragraph, shortened by Claude to fit (for example "tailors, drivers, guards and electricians" became "tailors, drivers and guards"). The row labels and the emphasis are Claude's.
+- **Slide 2 (the why story):** the heading, the line and the paragraph are all the owner's words. Only the emphasis (which words are white) is Claude's.
 - **Slide 3:** uses the brief's kicker as the headline, shown last. Four numbers are the brief's; "1 in 4" and "43.5%" are the owner's, with captions by Claude.
 - **Slide 4:** headline "Meet two of them: Sunita and Ramesh." The brief gave no headline. The tags "Wants tailoring work near home" and "Wants driver, helper or warehouse work" come from the doc's persona table.
 - **Slide 7:** "User stories" label, so the quotes don't read as real.
@@ -288,7 +292,7 @@ The full paragraph is the slide's speaker note. Slide 3 then shows the numbers i
   - Claude wrote the notes for slides 5, 10, 11, 12, 13 and 14.
   - Slide 9 adds "The job card at the end is sample data, not a real listing."
   - The notes for 1, 2 and 4 add a line on blue- and grey-collar targeting.
-  - Slide 2's note is the owner's full "why" paragraph, then the brief's barber story.
+  - Slide 2's note is a cue line by Claude, then the brief's barber story.
   - Slide 3 keeps the brief's note and adds each number's fuller figure (62.7% of 1,824 workers, 36.9% email in rural India, and so on).
   - Slide 8 adds the Kantar voice-search point, credited to Business Standard (not checked).
   - Everything else is the brief's own.
@@ -309,6 +313,7 @@ The full paragraph is the slide's speaker note. Slide 3 then shows the numbers i
 
 - **Word limits (Rule 1):**
   - `npm run check` counts headlines (≤ 12 words) and the supporting line (≤ 20 words). All slides pass.
+  - **The one exception:** the owner's 97-word paragraph on slide 2. The owner asked for it word for word, so the check lists it with the items instead of holding it to 20.
   - Cards, chips, stat captions, diagram labels and dialogue are reported separately but not held to 20, because the brief's own copy for those runs past 20 on most slides.
   - **No brief copy was cut.**
 - **Slide 12:** the middle frame shows an avatar grid instead of `s12.png`. To use the screenshot, delete `avatarGrid` from that screen in `slides.ts`.

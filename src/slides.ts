@@ -43,26 +43,15 @@ const deck: Deck = {
       act: 1,
       theme: 'dark',
       title: 'Why',
-      headline: 'In Bharat, your next job depends on *who you know.*',
-      beats: [
-        {
-          label: 'The work',
-          text: 'Outside farming, India has *about 154M blue- and grey-collar workers,* like tailors, drivers and guards, against about 51M white-collar.',
-        },
-        {
-          label: 'The barrier',
-          text: "Yet job apps expect people to *read, type and fill in forms,* and 1 in 4 rural teens can't fluently read a Class 2 passage.",
-        },
-        { label: 'The workaround', text: 'So work still travels *by word of mouth,* through a friend or relative.' },
-        { label: 'The cost', text: 'Anyone without that friend in the right city *waits, or pays a middleman.*' },
-        {
-          label: 'The opening',
-          text: 'Meanwhile, *8 in 10 rural homes have a smartphone,* and short video is a daily habit.',
-        },
-      ],
-      source: 'Sources: Redseer estimate, 2022 · ASER 2023 · NSO telecom survey, 2025',
+      headline: 'Why',
+      subline: 'Rethinking interfaces for *Tier 2/3 India.*',
+      // The owner's own paragraph. Keep it word for word: only the *emphasis* is ours.
+      paragraph:
+        "Outside farming, India has *about 154 million blue- and grey-collar workers,* such as tailors, drivers, guards and electricians, against about 51 million white-collar workers. Yet most job apps expect people to *read, type and fill in forms,* and a quarter of rural teenagers can't fluently read a Class 2 passage. So work still travels *by word of mouth:* most people find jobs through a friend or relative. Anyone without that friend in the right city *waits, or pays a middleman.* Meanwhile, *8 in 10 rural homes now have a smartphone,* and short video is a daily habit.",
+      source:
+        'Sources: Redseer estimate, 2022 · ASER 2023 · South India Interstate Migration Survey, 2026 · NSO telecom survey, 2025',
       notes:
-        "Here's the why in five steps.\n\nOutside farming, India has about 154 million blue- and grey-collar workers, such as tailors, drivers, guards and electricians, against about 51 million white-collar workers. Yet most job apps expect people to read, type and fill in forms, and a quarter of rural teenagers can't fluently read a Class 2 passage. So work still travels by word of mouth: most people find jobs through a friend or relative. Anyone without that friend in the right city waits, or pays a middleman. Meanwhile, 8 in 10 rural homes now have a smartphone, and short video is a daily habit.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
+        "The why is on screen, in my own words. Let it land, then tell the story.\n\nMy barber in Vadodara left his home state with one phone number. A friend of a friend found him his job. I grew up in Bihar, and that's how almost everyone I know found work.",
     },
 
     {

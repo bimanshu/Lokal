@@ -36,7 +36,7 @@ Every slide has its own URL: `#/4` is slide 4, and `#/11/3` is slide 11 at build
 
 All copy and speaker notes live in **`src/slides.ts`**. Type straight quotes; they're curled on screen.
 
-To highlight the words that carry the point, wrap them in asterisks, as in `'In Bharat, your next job depends on *who you know.*'`. Hindi in Devanagari is tagged as Hindi automatically, wherever it appears.
+To highlight the words that carry the point, wrap them in asterisks, as in `"The phone is there. *The friend isn't.*"`. Hindi in Devanagari is tagged as Hindi automatically, wherever it appears.
 
 To make a slide dark, give it `theme: 'dark'` (slides 2, 5 and 13 have it).
 

@@ -1,5 +1,5 @@
 import { Asset } from '../components/Asset';
-import { Build, pad, rise, Source } from '../components/Bits';
+import { Build, rise, Source } from '../components/Bits';
 import { GridArcs, Spectrum, TILE_COLOURS } from '../components/Brand';
 import { Mark } from '../components/Icons';
 import { Rich } from '../components/Rich';
@@ -45,26 +45,23 @@ export function Cover({ slide }: LayoutProps<CoverSlide>) {
 export function Statement({ slide }: LayoutProps<StatementSlide>) {
   return (
     <div className="statement">
-      <h1 className="headline rise" style={rise(0)}>
-        <Rich text={slide.headline} />
-      </h1>
-      {slide.beats && (
+      <header className="statement__head rise" style={rise(0)}>
+        <h1 className="headline">
+          <Rich text={slide.headline} />
+        </h1>
+        {slide.subline && (
+          <p className="lead statement__subline">
+            <Rich text={slide.subline} />
+          </p>
+        )}
+      </header>
+      {slide.paragraph && (
         <div className="story">
-          <ol className="beats">
-            {slide.beats.map((b, i) => (
-              <li className="beat rise" style={rise(1 + i)} key={b.label}>
-                <span className="label beat__label">
-                  <span className="beat__num">{pad(i + 1)}</span>
-                  {b.label}
-                </span>
-                <span className="beat__text">
-                  <Rich text={b.text} />
-                </span>
-              </li>
-            ))}
-          </ol>
+          <p className="story__text rise" style={rise(1)}>
+            <Rich text={slide.paragraph} />
+          </p>
           {slide.source && (
-            <Source className="rise" style={rise(1 + slide.beats.length)}>
+            <Source className="rise" style={rise(2)}>
               {slide.source}
             </Source>
           )}

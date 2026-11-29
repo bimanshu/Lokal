@@ -7,6 +7,10 @@
 // Not counted: source lines, the footer, spec rows on the cover and close,
 // speaker notes, filenames, *emphasis* markers, and Hindi when an English line
 // sits under it (the English is counted instead).
+//
+// One exception by the owner's choice: the paragraph on the Why slide is their
+// own words, shown in full, so it is listed with the items, not held to the
+// 20-word supporting-text limit.
 
 import deck from '../src/slides.ts';
 import type { Slide } from '../src/types.ts';
@@ -27,9 +31,9 @@ function parts(s: Slide): Parts {
     case 'statement':
       return {
         headline: s.headline,
-        support: s.support ? [s.support] : [],
-        items: (s.beats ?? []).map((b) => b.text),
-        itemsLabel: 'story beats',
+        support: [s.subline ?? '', s.support ?? ''],
+        items: s.paragraph ? [s.paragraph] : [],
+        itemsLabel: "owner's paragraph",
       };
     case 'personas':
       return { ...none, headline: s.headline, items: s.people.flatMap((p) => p.tags), itemsLabel: 'tags' };
