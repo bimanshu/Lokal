@@ -121,15 +121,29 @@ export type ClimaxSlide = Base & {
   jobSource: string;
 };
 
-export type FlowStep = { title: string; sub?: string; hi?: Bilingual };
+export type FlowStep = {
+  title: string;
+  sub?: string;
+  hi?: Bilingual;
+  /** Fill the node in the accent colour (the Haan). */
+  accent?: boolean;
+};
+
+/** A hand-off between the lanes, in a column (1-based). `up` runs seeker → employer. */
+export type FlowLink = {
+  column: number;
+  direction: 'up' | 'down';
+  /** The one that makes the point: drawn in orange on the build step, and it highlights the employer step it reaches. */
+  key?: boolean;
+};
 
 export type FlowSlide = Base & {
   kind: 'flow';
   headline: string;
   employer: { label: string; steps: (FlowStep & { column: number })[] };
   seeker: { label: string; steps: FlowStep[] };
-  /** Seeker step index that links up to an employer step index. */
-  link: { fromSeeker: number; toEmployer: number };
+  /** Seeker steps take columns 1, 2, 3… in order; employer steps name their column. */
+  links: FlowLink[];
 };
 
 export type Screen = {

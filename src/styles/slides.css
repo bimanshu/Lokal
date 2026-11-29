@@ -1516,12 +1516,14 @@
   height: 100%;
 }
 
+/* each hand-off runs from the employer step's bottom edge to the seeker step's top edge,
+   crossing the seeker lane's label row (about 64px) */
 .link svg {
   position: absolute;
   left: 50%;
   top: -12px;
   width: 40px;
-  height: calc(100% + 24px);
+  height: calc(100% + 76px);
   translate: -50% 0;
   overflow: visible;
 }
@@ -1529,11 +1531,17 @@
 .link__line,
 .link__head {
   fill: none;
-  stroke: var(--orange);
-  stroke-width: 6;
+  stroke: var(--fg-soft);
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
+}
+
+/* the hand-off that makes the point */
+.link--key :is(.link__line, .link__head) {
+  stroke: var(--orange);
+  stroke-width: 6;
 }
 
 /* ── 11 & 12 · App screens ─────────────────────────────────────────────── */
@@ -1564,7 +1572,9 @@
 
 .screens--grid .screens__frames {
   grid-template-columns: repeat(5, 196px);
-  gap: 12px 28px;
+  /* the row gap leaves room for a bottom-row frame to scale up on the build step
+     without covering the caption above it */
+  gap: 28px;
 }
 
 .screens--row .screens__frames {

@@ -78,7 +78,8 @@ function Node({ step, className = '' }: { step: FlowStep; className?: string }) 
 
 export function Flow({ slide, step }: LayoutProps<FlowSlide>) {
   const linked = step >= 1;
-  const { employer, seeker, link } = slide;
+  const { employer, seeker, links } = slide;
+  const leadColumn = links.find((l) => l.key)?.column;
   return (
     <div className="flow" data-linked={linked}>
       {slide.eyebrow && <Eyebrow>{slide.eyebrow}</Eyebrow>}
@@ -97,7 +98,7 @@ export function Flow({ slide, step }: LayoutProps<FlowSlide>) {
                   style={{ gridColumn: s.column }}
                   data-arrow={Boolean(next && next.column === s.column + 1)}
                 >
-                  <Node step={s} className={i === link.toEmployer ? 'node--lead' : ''} />
+                  <Node step={s} className={s.column === leadColumn ? 'node--lead' : ''} />
                 </li>
               );
             })}
@@ -105,12 +106,29 @@ export function Flow({ slide, step }: LayoutProps<FlowSlide>) {
         </section>
 
         <div className="lanes__link" aria-hidden>
-          <Build step={step} at={1} className="link" style={{ gridColumn: link.fromSeeker + 1 }}>
-            <svg viewBox="0 0 40 120" preserveAspectRatio="none">
-              <path className="link__line" d="M20 116V14" />
-              <path className="link__head" d="M8 26L20 12l12 14" />
-            </svg>
-          </Build>
+          {links.map((l) => (
+            <Build
+              step={step}
+              at={l.key ? 1 : 0}
+              className={`link link--${l.direction}${l.key ? ' link--key' : ''}`}
+              style={{ gridColumn: l.column }}
+              key={l.column}
+            >
+              <svg viewBox="0 0 40 120" preserveAspectRatio="none">
+                {l.direction === 'up' ? (
+                  <>
+                    <path className="link__line" d="M20 116V14" />
+                    <path className="link__head" d="M8 26L20 12l12 14" />
+                  </>
+                ) : (
+                  <>
+                    <path className="link__line" d="M20 4V106" />
+                    <path className="link__head" d="M8 94l12 14 12-14" />
+                  </>
+                )}
+              </svg>
+            </Build>
+          ))}
         </div>
 
         <section className="lane rise" style={rise(2)}>
@@ -118,7 +136,7 @@ export function Flow({ slide, step }: LayoutProps<FlowSlide>) {
           <ol className="lane__steps">
             {seeker.steps.map((s, i) => (
               <li key={s.title} data-arrow={i < seeker.steps.length - 1}>
-                <Node step={s} className={i === link.fromSeeker ? 'node--haan' : ''} />
+                <Node step={s} className={s.accent ? 'node--haan' : ''} />
               </li>
             ))}
           </ol>

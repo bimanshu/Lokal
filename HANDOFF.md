@@ -43,9 +43,15 @@ Rounds of work so far (see `git log`):
    - Slide 2's heading is now "Why", with the line "Rethinking interfaces for *Tier 2/3 India.*" under it. "Tier 2/3 India." carries Lokal's gradient, the slide's only brand-colour highlight. The owner dropped "In Bharat, your next job depends on who you know."
    - The five rows are gone. The owner's paragraph is on the slide in full, word for word, as one block (key words white, the rest grey).
    - This breaks the brief's "no paragraphs" rule on purpose, at the owner's request.
-9. **v8, the current state, "A personal why":** the owner replaced the why with a new, personal one in two short paragraphs (small towns, the barber in Vadodara, Bihar, and the closing question "So who helps them when there's no friend to ask?").
+9. **v8, "A personal why":** the owner replaced the why with a new, personal one in two short paragraphs (small towns, the barber in Vadodara, Bihar, and the closing question "So who helps them when there's no friend to ask?").
    - It has no numbers, so slide 2 no longer has a source line. The numbers all live on slide 3.
    - The barber story is now on the slide, so the speaker note is a short cue instead.
+10. **v9, the current state, "Fix the flow; phone owners only":** the owner said the user flow was wrong, and ruled shared phones out of scope ("we'll design for the people who own the phone"), because a shared phone makes every screen more complex.
+   - **Slide 10 (the flow)** now follows the concept doc's hero flow. Seeker: Meet your guide → About you → Job reels → Haan → Voice intro → How to reach you → Interview invite. Three hand-offs link the lanes: the employer's job reel feeds the seeker's reels, the Haan plus voice intro becomes the ready-to-call lead (the orange build-step arrow), and booking a slot sends the invite. Before, the lead came straight from the Haan, the reel and the booking weren't connected to the seeker, and the flow had a "Who's using the phone?" step.
+   - **Slide 11 (seeker screens)** now uses the doc's ten screens, minus "Who's using the phone?": Meet your guide · About you · Lakshmi's summary · Job reels · Ramesh with Gopal · Share with family · Say "Haan" · Voice intro · How to reach you · Interview invite. Screens 4 and 7 scale up on the build step.
+   - **Shared phones are out:** Sunita's tag "Shares her husband's phone" is now "Has her own phone"; the Supported chip "Phones are shared" is now "Most rural homes have a smartphone"; slide 5's pill reads "Not now: shared phones, payments, skilling, bulk hiring."
+   - The "1 in 2 rural women don't own a phone" stat stays on slide 3. Its speaker note now says why shared phones come later.
+   - The appendix below still shows the brief as written, so its shared-phone lines are out of date.
 
 ---
 
@@ -230,14 +236,14 @@ Headlines are shown with their `*emphasis*` markers.
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
 | 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it in white, "Tier 2/3 India." in Lokal's gradient; below a hairline, the owner's two paragraphs word for word at 44 px, key words and the closing question white, the rest grey; no source line (no numbers) | none |
 | 3 | Proof | Six light-weight stats, three across (3 in 4, 1 in 4, 43.5%, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–5: next stats; 6: kicker |
-| 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work) | none |
-| 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* payments, skilling, bulk hiring." | none |
-| 6 | What I'm still guessing | Supported (solid black chips, yellow checks) and To test (outline chips). "Not everyone has WhatsApp" was removed at the owner's request. | none |
+| 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work). Sunita "Has her own phone" (shared phones are out of scope). | none |
+| 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
+| 6 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone. To test (outline chips). "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
 | 7 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
 | 8 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
 | 9 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
-| 10 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane over the seeker lane; the Haan node in yellow showing हाँ / Yes | 0: lanes; 1: orange arrow from Haan up to the lead, which highlights |
-| 11 | App: seeker side | "Built to be *heard,* not read."; grid of 10 phone frames `s01`–`s10` with numbered captions | 0: all; 1: frames 5 and 7 scale up and the others dim |
+| 10 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane (Make a job reel · Ready-to-call lead · Book a slot) over the seeker lane (Meet your guide · About you · Job reels · Haan · Voice intro · How to reach you · Interview invite); the Haan node in yellow showing हाँ / Yes; grey hand-off arrows from the reel down to Job reels and from Book a slot down to Interview invite | 0: lanes and grey hand-offs; 1: orange arrow from Voice intro up to the lead, which highlights |
+| 11 | App: seeker side | "Built to be *heard,* not read."; grid of 10 phone frames `s01`–`s10` with numbered captions, in the concept doc's order | 0: all; 1: frames 4 (Job reels) and 7 (Say "Haan") scale up and the others dim |
 | 12 | App: employer side | "The recruiter app gets *people who've already said yes.*"; three frames: `s11`, an avatar picker grid, `s13` | none |
 | 13 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
 | 14 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
@@ -298,10 +304,12 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
   - Slide 9 adds "The job card at the end is sample data, not a real listing."
   - The notes for 1, 2 and 4 add a line on blue- and grey-collar targeting.
   - Slide 2's note is a cue by Claude: read the paragraphs as they are, let the closing question hang, then go to the numbers.
-  - Slide 3 keeps the brief's note and adds each number's fuller figure (62.7% of 1,824 workers, 36.9% email in rural India, and so on).
+  - Slide 3 keeps the brief's note and adds each number's fuller figure (62.7% of 1,824 workers, 36.9% email in rural India, and so on), plus a line on why shared phones come later.
   - Slide 8 adds the Kantar voice-search point, credited to Business Standard (not checked).
   - Everything else is the brief's own.
-- **Captions under `s01`–`s10`** (guesses at the screens): Meet your guide · Who's using the phone? · What work you know · How far you can go · Job reels · Is it safe? · Say "Haan" · Voice intro · Interview booked · Interview reminder.
+- **Captions under `s01`–`s10`:** the concept doc's hero flow, minus "Who's using the phone?" (shared phones are out of scope): Meet your guide · About you · Lakshmi's summary · Job reels · Ramesh with Gopal · Share with family · Say "Haan" · Voice intro · How to reach you · Interview invite. Design the screens in that order.
+- **Slide 10 node subtitles** are Claude's, condensed from the doc: "Lakshmi or Gopal", "Work, distance and timings, by voice", "Share with family in one tap", "15 seconds", "WhatsApp, call or SMS", "And a reminder, the same way", "Haan plus a voice intro".
+- **Phone-owner scope wording:** "Has her own phone" (slide 4), "Most rural homes have a smartphone" (slide 6, from the NSO number on slide 3) and "shared phones" in the slide 5 pill are Claude's wording of the owner's decision.
 - **Slide 9 job reel extras:**
   - a picture area with Lakshmi presenting the job
   - a "1 of 3" counter

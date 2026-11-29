@@ -92,7 +92,7 @@ const deck: Deck = {
       ],
       headline: "The phone is there. *The friend isn't.*",
       notes:
-        "The numbers behind the story, in the same order.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). About a quarter of rural 14–18-year-olds still can't fluently read a Class 2 text in their own language, and those are the young people who've had the most schooling (ASER 2023). Only 43.5% of people aged 15 and above can send or receive an email; in rural India it's 36.9% (NSO, 2025). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone, but only about half of rural women own a phone of their own (NSO, 2025).\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
+        "The numbers behind the story, in the same order.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). About a quarter of rural 14–18-year-olds still can't fluently read a Class 2 text in their own language, and those are the young people who've had the most schooling (ASER 2023). Only 43.5% of people aged 15 and above can send or receive an email; in rural India it's 36.9% (NSO, 2025). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone, but only about half of rural women own a phone of their own (NSO, 2025).\n\nFor now, Saathi is for people who have a phone of their own. Shared family phones make every screen harder (whose profile, whose jobs, who gets the call), so they come later.\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
     },
 
     {
@@ -104,7 +104,7 @@ const deck: Deck = {
         {
           name: 'Sunita',
           image: 'illustrations/sunita.png',
-          tags: ['Knows silai', 'Wants tailoring work near home', "Shares her husband's phone"],
+          tags: ['Knows silai', 'Wants tailoring work near home', 'Has her own phone'],
         },
         {
           name: 'Ramesh',
@@ -141,9 +141,9 @@ const deck: Deck = {
           answer: 'Lakshmi and Gopal are that friend.',
         },
       ],
-      support: '*Not now:* payments, skilling, bulk hiring.',
+      support: '*Not now:* shared phones, payments, skilling, bulk hiring.',
       notes:
-        "Three problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nPayments, skilling and bulk hiring matter, but they come after the first match.",
+        "Three problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
     },
 
     {
@@ -153,7 +153,7 @@ const deck: Deck = {
       headline: "What I'm still *guessing*",
       supported: {
         label: 'Supported',
-        items: ['Jobs travel through friends', 'Phones are shared'],
+        items: ['Jobs travel through friends', 'Most rural homes have a smartphone'],
       },
       toTest: {
         label: 'To test',
@@ -294,26 +294,30 @@ const deck: Deck = {
       employer: {
         label: 'Employer (recruiter app)',
         steps: [
-          { title: 'Make a reel', sub: 'Yourself or with an AI avatar', column: 4 },
-          { title: 'Ready-to-call lead', column: 5 },
-          { title: 'Book a slot', column: 6 },
+          { title: 'Make a job reel', sub: 'Yourself or with an AI avatar', column: 3 },
+          { title: 'Ready-to-call lead', sub: 'Haan plus a voice intro', column: 5 },
+          { title: 'Book a slot', column: 7 },
         ],
       },
       seeker: {
         label: 'Seeker',
         steps: [
-          { title: 'Meet your guide' },
-          { title: "Who's using the phone?" },
-          { title: 'About you' },
-          { title: 'Job reels' },
-          { title: 'Haan', hi: { hi: 'हाँ', en: 'Yes' } },
-          { title: 'Voice intro' },
-          { title: 'Interview reminder', sub: 'WhatsApp, call or SMS' },
+          { title: 'Meet your guide', sub: 'Lakshmi or Gopal' },
+          { title: 'About you', sub: 'Work, distance and timings, by voice' },
+          { title: 'Job reels', sub: 'Share with family in one tap' },
+          { title: 'Haan', hi: { hi: 'हाँ', en: 'Yes' }, accent: true },
+          { title: 'Voice intro', sub: '15 seconds' },
+          { title: 'How to reach you', sub: 'WhatsApp, call or SMS' },
+          { title: 'Interview invite', sub: 'And a reminder, the same way' },
         ],
       },
-      link: { fromSeeker: 4, toEmployer: 1 },
+      links: [
+        { column: 3, direction: 'down' },
+        { column: 5, direction: 'up', key: true },
+        { column: 7, direction: 'down' },
+      ],
       notes:
-        "Two lanes, one handshake.\n\nThe seeker meets their guide, says who's using the phone, talks about themselves and swipes through job reels. A Haan plus a 15-second voice intro lands in the recruiter app as a lead that's ready to call.\n\nInterview reminders go by WhatsApp, voice call or SMS, because not everyone has WhatsApp.",
+        "Two lanes, three hand-offs.\n\nThe employer makes a job reel, themselves or with an AI avatar, and that reel is what the seeker swipes through. The seeker meets their guide, tells Lakshmi about themselves by voice, and watches the reels. A Haan plus a 15-second voice intro lands in the recruiter app as a lead that's ready to call.\n\nThen Lakshmi asks how to reach them: WhatsApp, a phone call or SMS. Asking here, when it matters, beats asking at sign-up. When the employer books a slot, the invite and the reminder go out that way.",
     },
 
     {
@@ -323,19 +327,19 @@ const deck: Deck = {
       headline: 'Built to be *heard,* not read.',
       screens: [
         { file: 'screens/s01.png', caption: 'Meet your guide' },
-        { file: 'screens/s02.png', caption: "Who's using the phone?" },
-        { file: 'screens/s03.png', caption: 'What work you know' },
-        { file: 'screens/s04.png', caption: 'How far you can go' },
-        { file: 'screens/s05.png', caption: 'Job reels' },
-        { file: 'screens/s06.png', caption: 'Is it safe?' },
+        { file: 'screens/s02.png', caption: 'About you' },
+        { file: 'screens/s03.png', caption: "Lakshmi's summary" },
+        { file: 'screens/s04.png', caption: 'Job reels' },
+        { file: 'screens/s05.png', caption: 'Ramesh with Gopal' },
+        { file: 'screens/s06.png', caption: 'Share with family' },
         { file: 'screens/s07.png', caption: 'Say “Haan”' },
         { file: 'screens/s08.png', caption: 'Voice intro' },
-        { file: 'screens/s09.png', caption: 'Interview booked' },
-        { file: 'screens/s10.png', caption: 'Interview reminder' },
+        { file: 'screens/s09.png', caption: 'How to reach you' },
+        { file: 'screens/s10.png', caption: 'Interview invite' },
       ],
-      highlight: [5, 7],
+      highlight: [4, 7],
       notes:
-        "Ten screens on the seeker side. Everything can be heard; reading is optional.\n\nThe two that matter most are the job reels and the decision screen, where one tap or one word says Haan.\n\nApplying is a 15-second voice intro instead of a form.",
+        "Ten screens on the seeker side, in the order she meets them. Everything can be heard; reading is optional.\n\nSunita picks her guide, answers by voice or by tapping pictures, and hears a summary she can change. Screen 5 is the same reel screen for Ramesh with Gopal, to show the guide changing with the person.\n\nThe two that matter most are the job reels and the decision screen, where one tap or one word says Haan. Applying is a 15-second voice intro instead of a form.",
     },
 
     {
