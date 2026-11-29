@@ -860,6 +860,29 @@
   margin-top: 36px;
 }
 
+/* The answers blurred: you can see there is an answer, not what it says */
+.solving[data-answers='blurred'] .solving__answer {
+  filter: blur(14px);
+  user-select: none;
+}
+
+/* The slide after: it reads as the same slide, so nothing re-enters;
+   only the answers come into focus, one row after another */
+.solving[data-answers='reveal'] .rise {
+  animation: none;
+}
+
+.solving[data-answers='reveal'] .solving__answer {
+  animation: unblur 700ms var(--ease) both;
+  animation-delay: calc(150ms + var(--n, 0) * 160ms);
+}
+
+@keyframes unblur {
+  from {
+    filter: blur(14px);
+  }
+}
+
 /* ── 6 · What I'm still guessing ────────────────────────────────────────── */
 
 .assumptions {

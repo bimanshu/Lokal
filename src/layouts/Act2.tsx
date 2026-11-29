@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Asset } from '../components/Asset';
 import { Eyebrow, pad, rise } from '../components/Bits';
 import { ArrowRight, Check, CityIcon, FriendIcon, ReadIcon, TrustIcon } from '../components/Icons';
@@ -9,7 +10,7 @@ const ICONS = { read: ReadIcon, trust: TrustIcon, city: CityIcon, friend: Friend
 
 export function Solving({ slide }: LayoutProps<SolvingSlide>) {
   return (
-    <div className="solving">
+    <div className="solving" data-answers={slide.answers ?? 'shown'}>
       {slide.eyebrow && <Eyebrow>{slide.eyebrow}</Eyebrow>}
       <h1 className="headline rise" style={rise(0)}>
         <Rich text={slide.headline} />
@@ -18,12 +19,18 @@ export function Solving({ slide }: LayoutProps<SolvingSlide>) {
         {slide.rows.map((r, i) => {
           const Icon = ICONS[r.icon];
           return (
-            <li className="solving__row rise" style={rise(1 + i)} key={r.problem}>
+            <li
+              className="solving__row rise"
+              style={{ ...rise(1 + i), ['--n' as string]: i } as CSSProperties}
+              key={r.problem}
+            >
               <span className="num">{pad(i + 1)}</span>
               <Icon className="solving__icon" size={52} />
               <span className="solving__problem">{r.problem}</span>
               <ArrowRight className="solving__arrow" size={52} />
-              <span className="solving__answer">{r.answer}</span>
+              <span className="solving__answer" aria-hidden={slide.answers === 'blurred'}>
+                {r.answer}
+              </span>
             </li>
           );
         })}

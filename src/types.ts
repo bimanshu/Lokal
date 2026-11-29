@@ -64,6 +64,11 @@ export type SolvingSlide = Base & {
   headline: string;
   rows: { icon: 'read' | 'trust' | 'city' | 'friend'; problem: string; answer: string }[];
   support: string;
+  /**
+   * `blurred`: the answers are blurred, to talk through the problems first.
+   * `reveal`: the slide after it; nothing re-enters, only the answers come into focus.
+   */
+  answers?: 'blurred' | 'reveal';
 };
 
 export type AssumptionsSlide = Base & {

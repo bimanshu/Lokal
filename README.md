@@ -1,6 +1,6 @@
 # Saathi deck
 
-A 14-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
+A 15-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
 
 Built with Vite, React and TypeScript on a 1920×1080 stage that scales to fit any window. The look follows Lokal's brand language from lokalapps.com: Author type, black on light-grey rounded panels over near-black, and the yellow, orange, magenta and purple spectrum. It uses no Lokal logo.
 
@@ -30,7 +30,7 @@ npm run dev
 | `Home` / `End` | First / last slide |
 | Click or tap | Left third of the slide goes back; anywhere else goes forward |
 
-Every slide has its own URL: `#/4` is slide 4, and `#/11/3` is slide 11 at build step 3.
+Every slide has its own URL: `#/4` is slide 4, and `#/10/3` is slide 10 at build step 3.
 
 ## Edit the words
 
@@ -38,7 +38,7 @@ All copy and speaker notes live in **`src/slides.ts`**. Type straight quotes; th
 
 To highlight the words that carry the point, wrap them in asterisks, as in `"The phone is there. *The friend isn't.*"`. Hindi in Devanagari is tagged as Hindi automatically, wherever it appears.
 
-To make a slide dark, give it `theme: 'dark'` (slides 2, 5 and 13 have it).
+To make a slide dark, give it `theme: 'dark'` (slides 2, 5, 6 and 14 have it).
 
 To check Rule 1 (headline ≤ 12 words, supporting text ≤ 20) after editing, run:
 
@@ -60,18 +60,18 @@ Drop files into `public/`. Anything missing shows a soft placeholder with its fi
 
 - `public/illustrations/`: `lakshmi.png`, `gopal.png`, `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
 - `public/screens/`: `s01.png` to `s13.png` (seeker side `s01`–`s10`, employer side `s11` and `s13`; `s12` is replaced by the avatar grid)
-- `public/audio/`: `lakshmi-hello.mp3`, `gopal-hello.mp3`, and `lakshmi-01.mp3` to `lakshmi-05.mp3` for Lakshmi's five lines on slide 9, in order
+- `public/audio/`: `lakshmi-hello.mp3`, `gopal-hello.mp3`, and `lakshmi-01.mp3` to `lakshmi-05.mp3` for Lakshmi's five lines on slide 10, in order
 
 To change any filename, edit its path in `src/slides.ts`.
 
 ## Save as PDF
 
-Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown; slide 9 shows the whole conversation next to the job card.
+Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown; slide 10 shows the whole conversation next to the job card. Slides 5 and 6 are the same slide, with the answers blurred and then in focus, so both versions are in the PDF.
 
 ## Where things are
 
 - `src/slides.ts`: all copy and notes
 - `src/types.ts`: the shape of each slide
-- `src/layouts/`: one component per slide layout (`Climax.tsx` is slide 9)
+- `src/layouts/`: one component per slide layout (`Climax.tsx` is slide 10)
 - `src/components/`: phone frame, placeholders, play button, waveform, icons
 - `src/styles/`: tokens, app chrome and print, slide layouts

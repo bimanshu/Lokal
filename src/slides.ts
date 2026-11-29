@@ -12,7 +12,37 @@
 // the filename, and missing audio hides its play button.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { Deck } from './types';
+import type { Deck, SolvingSlide } from './types';
+
+// "What I'm solving" appears twice (see the slides list), so it's defined once here.
+const solving: SolvingSlide = {
+  kind: 'solving',
+  act: 2,
+  theme: 'dark',
+  title: "What I'm solving",
+  headline: "What I'm *solving*",
+  rows: [
+    { icon: 'read', problem: "Can't read the job", answer: 'Lakshmi says it out loud.' },
+    {
+      icon: 'trust',
+      problem: "Can't trust the job",
+      answer: 'Verified employers, real photos, share with family.',
+    },
+    {
+      icon: 'city',
+      problem: 'No friend in the city',
+      answer: 'Lakshmi and Gopal are that friend.',
+    },
+    {
+      icon: 'friend',
+      problem: 'A friend knows only a few jobs',
+      answer: 'Lakshmi and Gopal know far more.',
+    },
+  ],
+  support: '*Not now:* shared phones, payments, skilling, bulk hiring.',
+  notes:
+    "Four problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nAnd even if you do have a friend there, you only hear about the few jobs they happen to know. Lakshmi and Gopal know far more, near you and verified. So Saathi helps both: the person with no friend, and the person whose friend can only do so much.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
+};
 
 const deck: Deck = {
   title: 'Saathi',
@@ -107,34 +137,14 @@ const deck: Deck = {
     },
 
     // ── Act 2: The problem I picked ────────────────────────────────────────
+    // The same slide twice: the answers blurred while you set the context, then in focus.
     {
-      kind: 'solving',
-      act: 2,
-      theme: 'dark',
-      title: "What I'm solving",
-      headline: "What I'm *solving*",
-      rows: [
-        { icon: 'read', problem: "Can't read the job", answer: 'Lakshmi says it out loud.' },
-        {
-          icon: 'trust',
-          problem: "Can't trust the job",
-          answer: 'Verified employers, real photos, share with family.',
-        },
-        {
-          icon: 'city',
-          problem: 'No friend in the city',
-          answer: 'Lakshmi and Gopal are that friend.',
-        },
-        {
-          icon: 'friend',
-          problem: 'A friend knows only a few jobs',
-          answer: 'Lakshmi and Gopal know far more.',
-        },
-      ],
-      support: '*Not now:* shared phones, payments, skilling, bulk hiring.',
+      ...solving,
+      answers: 'blurred',
       notes:
-        "Four problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nAnd even if you do have a friend there, you only hear about the few jobs they happen to know. Lakshmi and Gopal know far more, near you and verified. So Saathi helps both: the person with no friend, and the person whose friend can only do so much.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
+        "Before the answers, the four problems.\n\nYou can't read the job post. You can't tell if it's real. You have no friend in the city. Or you do, but they only know a few jobs.\n\nThe answers stay blurred for now. Go through each problem, and ask the room what they'd build.",
     },
+    { ...solving, answers: 'reveal' },
 
     {
       kind: 'assumptions',
