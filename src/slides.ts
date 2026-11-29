@@ -60,14 +60,24 @@ const deck: Deck = {
       title: 'Proof',
       stats: [
         {
-          figure: '3 in 4',
-          caption: 'non-farm workers do blue- or grey-collar work',
-          source: 'Source: Redseer estimate, 2022',
+          figure: '39%',
+          caption: "of India's workers do blue- or grey-collar work",
+          source: 'Source: Redseer estimate, all-India, 2022',
         },
         {
-          figure: '43.5%',
-          caption: 'of people aged 15+ can send or receive an email',
-          source: 'Source: NSO telecom survey, 2025',
+          title: 'India has about 154 million blue- and grey-collar workers',
+          bars: [
+            { label: 'White-collar', value: 51, display: '~51M', note: 'e.g. office, tech, finance' },
+            {
+              label: 'Blue & grey-collar',
+              value: 154,
+              display: '~154M',
+              note: 'e.g. guards, electricians, house helps',
+              highlight: true,
+            },
+            { label: 'Agriculture', value: 190, display: '~190M', note: 'e.g. farm work' },
+          ],
+          source: 'Source: Redseer estimate from PLFS and CMIE data, all-India, 2022',
         },
         {
           figure: '63%',
@@ -82,7 +92,7 @@ const deck: Deck = {
       ],
       headline: "The phone is there. *The friend isn't.*",
       notes:
-        "Four numbers behind the story.\n\nOutside farming, blue- and grey-collar work outnumbers white-collar about 3 to 1 (Redseer, 2022). Only 43.5% of people aged 15 and above can send or receive an email; in rural India it's 36.9% (NSO, 2025). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone (NSO, 2025).\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
+        "The numbers behind the story.\n\nIndia has about 154 million blue- and grey-collar workers, against about 51 million white-collar and 190 million in agriculture. That's about 39% of the people working (Redseer estimate for Omidyar Network India, all-India, 2022). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone (NSO, 2025).\n\nIf someone asks whether these are Tier 2/3 numbers: it's a national estimate. Most of these workers come from villages and small towns. That second part is from the PLFS rural data, not from Redseer.\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
     },
 
     {

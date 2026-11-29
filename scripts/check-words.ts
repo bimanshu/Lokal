@@ -38,7 +38,12 @@ function parts(s: Slide): Parts {
     case 'personas':
       return { ...none, headline: s.headline, items: s.people.flatMap((p) => p.tags), itemsLabel: 'tags' };
     case 'proof':
-      return { ...none, headline: s.headline, items: s.stats.map((x) => x.caption), itemsLabel: 'stat captions' };
+      return {
+        ...none,
+        headline: s.headline,
+        items: s.stats.map((x) => ('bars' in x ? x.title : x.caption)),
+        itemsLabel: 'stat captions',
+      };
     case 'solving':
       return {
         headline: s.headline,
