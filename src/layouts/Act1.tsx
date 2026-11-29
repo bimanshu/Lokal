@@ -3,8 +3,7 @@ import { Build, rise, Source } from '../components/Bits';
 import { GridArcs, Spectrum, TILE_COLOURS } from '../components/Brand';
 import { Mark } from '../components/Icons';
 import { Rich } from '../components/Rich';
-import type { CSSProperties } from 'react';
-import type { CoverSlide, PersonasSlide, ProofChart, ProofSlide, StatementSlide } from '../types';
+import type { CoverSlide, PersonasSlide, ProofSlide, StatementSlide } from '../types';
 import type { LayoutProps } from './shared';
 
 /** A hero in the style of lokalapps.com: big title low-left, a product tile, the spectrum bar. */
@@ -110,21 +109,15 @@ export function Proof({ slide, step }: LayoutProps<ProofSlide>) {
   return (
     <div className="proof">
       <div className="proof__grid" data-count={slide.stats.length}>
-        {slide.stats.map((s, i) =>
-          'bars' in s ? (
-            <Build step={step} at={i} className="stat stat--chart" key={s.title}>
-              <MiniBars chart={s} />
-            </Build>
-          ) : (
-            <Build step={step} at={i} className="stat" key={s.figure}>
-              <p className="stat__figure">{s.figure}</p>
-              <p className="stat__caption">
-                <Rich text={s.caption} />
-              </p>
-              <Source>{s.source}</Source>
-            </Build>
-          ),
-        )}
+        {slide.stats.map((s, i) => (
+          <Build step={step} at={i} className="stat" key={s.figure}>
+            <p className="stat__figure">{s.figure}</p>
+            <p className="stat__caption">
+              <Rich text={s.caption} />
+            </p>
+            <Source>{s.source}</Source>
+          </Build>
+        ))}
       </div>
       <Build step={step} at={slide.stats.length} className="proof__kicker">
         <h2 className="headline headline--h2">
@@ -135,36 +128,3 @@ export function Proof({ slide, step }: LayoutProps<ProofSlide>) {
   );
 }
 
-/**
- * Emphasis bars inside a proof cell: the highlighted bar in the accent, context
- * in grey. Every value is printed at its bar's tip, so there's no axis or legend.
- */
-function MiniBars({ chart }: { chart: ProofChart }) {
-  const max = Math.max(...chart.bars.map((b) => b.value));
-  const summary = `${chart.title}: ${chart.bars.map((b) => `${b.label} ${b.display}`).join(', ')}`;
-  return (
-    <figure className="minibars">
-      <figcaption className="stat__caption minibars__title">{chart.title}</figcaption>
-      <div className="minibars__plot" role="img" aria-label={summary}>
-        {chart.bars.map((b, i) => (
-          <div
-            className="minibars__row"
-            data-highlight={Boolean(b.highlight)}
-            key={b.label}
-            style={{ ['--v' as string]: b.value / max, ['--n' as string]: i } as CSSProperties}
-          >
-            <span className="minibars__label">
-              {b.label}
-              {b.note && <span className="minibars__note">{b.note}</span>}
-            </span>
-            <span className="minibars__track">
-              <span className="minibars__bar" />
-              <span className="minibars__value">{b.display}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-      <Source>{chart.source}</Source>
-    </figure>
-  );
-}

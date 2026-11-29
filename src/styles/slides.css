@@ -782,6 +782,16 @@
   margin-top: 4px;
 }
 
+/* three numbers: one row of three, larger, sitting midway between the top and the kicker */
+.proof__grid[data-count='3'] {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: auto;
+}
+
+.proof__grid[data-count='3'] .stat__figure {
+  font-size: 210px;
+}
+
 /* six numbers: three across, a little smaller so the kicker still fits */
 .proof__grid[data-count='6'] {
   grid-template-columns: repeat(3, 1fr);
@@ -794,78 +804,6 @@
 
 .proof__grid[data-count='6'] .stat__caption {
   font-size: 32px;
-}
-
-/* A small bar chart in a stat's cell. Thin bars, square at the baseline and 4px
-   round at the data end; values in text colours, never the bar colour. */
-.minibars {
-  display: grid;
-  gap: 18px;
-}
-
-.minibars__title {
-  max-width: none;
-}
-
-.minibars__plot {
-  display: grid;
-  gap: 14px;
-}
-
-.minibars__row {
-  display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 20px;
-}
-
-.minibars__label {
-  display: grid;
-  font-size: 26px;
-  line-height: 1.2;
-}
-
-.minibars__note {
-  color: var(--fg-muted);
-  font-size: 20px;
-}
-
-.minibars__track {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-  container-type: inline-size;
-}
-
-.minibars__bar {
-  flex: none;
-  height: 22px;
-  /* the longest bar leaves 120px for its printed value */
-  width: calc(var(--v) * (100cqw - 120px));
-  border-radius: 0 4px 4px 0;
-  background: var(--chart-muted);
-  transform-origin: left center;
-  transition: transform 600ms var(--ease) calc(160ms + var(--n) * 70ms);
-}
-
-.build[data-on='false'] .minibars__bar {
-  transform: scaleX(0);
-}
-
-.minibars__row[data-highlight='true'] .minibars__bar {
-  background: var(--chart-accent);
-}
-
-.minibars__value {
-  font-size: 26px;
-  font-weight: 500;
-  white-space: nowrap;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.minibars__row[data-highlight='false'] .minibars__value {
-  color: var(--fg-muted);
 }
 
 .proof__kicker {
@@ -1846,12 +1784,6 @@
   .build[data-on='false'],
   .reel[data-on='false'] > * {
     transform: none;
-  }
-
-  .minibars__bar,
-  .build[data-on='false'] .minibars__bar {
-    transform: none;
-    transition: none;
   }
 
   .climax[data-final='true'] .climax__phone,

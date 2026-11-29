@@ -41,7 +41,7 @@ function parts(s: Slide): Parts {
       return {
         ...none,
         headline: s.headline,
-        items: s.stats.map((x) => ('bars' in x ? x.title : x.caption)),
+        items: s.stats.map((x) => x.caption),
         itemsLabel: 'stat captions',
       };
     case 'solving':

@@ -31,10 +31,6 @@
   --lakshmi: var(--orange);
   --gopal: var(--purple);
 
-  /* Charts: the bar that makes the point, and the ones that give context */
-  --chart-accent: var(--magenta);
-  --chart-muted: color-mix(in oklab, var(--ink) 32%, var(--bg));
-
   /* Mixed from the tokens above */
   --frame: var(--night);
   --accent-soft: color-mix(in oklab, var(--accent) 22%, var(--bg));

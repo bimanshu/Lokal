@@ -65,21 +65,6 @@ const deck: Deck = {
           source: 'Source: Redseer estimate, all-India, 2022',
         },
         {
-          title: 'India has about 154 million blue- and grey-collar workers',
-          bars: [
-            { label: 'White-collar', value: 51, display: '~51M', note: 'e.g. office, tech, finance' },
-            {
-              label: 'Blue & grey-collar',
-              value: 154,
-              display: '~154M',
-              note: 'e.g. guards, electricians, house helps',
-              highlight: true,
-            },
-            { label: 'Agriculture', value: 190, display: '~190M', note: 'e.g. farm work' },
-          ],
-          source: 'Source: Redseer estimate from PLFS and CMIE data, all-India, 2022',
-        },
-        {
           figure: '63%',
           caption: 'of migrant workers found their job through friends or relatives',
           source: 'Source: South India Interstate Migration Survey, 2026',
@@ -158,18 +143,20 @@ const deck: Deck = {
       headline: "What I'm still *guessing*",
       supported: {
         label: 'Supported',
-        items: ['Jobs travel through friends', 'Most rural homes have a smartphone'],
+        items: ['Jobs travel through friends', 'Most rural homes have a smartphone', 'Literacy ≠ digital literacy'],
       },
       toTest: {
         label: 'To test',
         items: [
           'Voice beats reading',
+          "Regional language alone isn't enough",
           'People trust an illustrated guide',
           'Up-down swipe needs no teaching',
           'Employers will make a job reel',
         ],
       },
-      notes: "Each 'to test' has a test I'd run in week one.",
+      notes:
+        "Each 'to test' has a test I'd run in week one.\n\nLiteracy isn't digital literacy: plenty of people who can read still can't use an app. Only 43.5% of people aged 15 and above can send or receive an email (NSO telecom survey, 2025).\n\nAnd translating the app isn't enough on its own. A Hindi form is still a form. The test: show the same job as Hindi text and as Lakshmi speaking it, and see which one people act on.",
     },
 
     {

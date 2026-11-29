@@ -51,17 +51,10 @@ export type PersonasSlide = Base & {
 
 export type ProofStat = { figure: string; caption: string; source: string };
 
-/** A small emphasis bar chart in a stat's place: the highlighted bar in the accent, the rest in grey, every value printed. */
-export type ProofChart = {
-  title: string;
-  bars: { label: string; value: number; display: string; note?: string; highlight?: boolean }[];
-  source: string;
-};
-
 export type ProofSlide = Base & {
   kind: 'proof';
   /** Shown one per build step, in order. */
-  stats: (ProofStat | ProofChart)[];
+  stats: ProofStat[];
   /** Appears after the last number. Treated as the slide's headline. */
   headline: string;
 };

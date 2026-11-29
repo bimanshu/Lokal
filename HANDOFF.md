@@ -58,12 +58,15 @@ Rounds of work so far (see `git log`):
 12. **v11, "Four numbers":** the owner removed "1 in 4 rural 14–18-year-olds can't fluently read a Class 2 text" and "1 in 2 rural women don't own a phone" from slide 3.
    - Slide 3 is back to a 2×2 grid: 3 in 4 · 43.5% · 63% · 8 in 10, then the kicker.
    - The speaker note dropped both figures and the shared-phone line that went with the women's number.
-13. **v12, the current state, "Worker counts":** the owner shared the Redseer chart from their concept doc and asked for the percentage instead of "3 in 4", the counts as a chart, and no 43.5%.
+13. **v12, "Worker counts":** the owner shared the Redseer chart from their concept doc and asked for the percentage instead of "3 in 4", the counts as a chart, and no 43.5%.
    - Slide 3, cell 1 is now "39% of India's workers do blue- or grey-collar work" (154M of the ~395M working people in Redseer's split).
    - Cell 2 is a small emphasis bar chart titled "India has about 154 million blue- and grey-collar workers": White-collar ~51M, Blue & grey-collar ~154M (magenta), Agriculture ~190M, each with example jobs. The bars grow in when the cell appears; with reduced motion they don't move.
    - "43.5% can send or receive an email" is gone.
    - The owner's wording rule: say "India has about 154 million blue- and grey-collar workers (Redseer estimate, all-India)". Don't say they were surveyed, and don't say they're all from Tier 2/3. Their answer if asked is in the speaker note.
    - The chart tokens `--chart-accent` (magenta) and `--chart-muted` are back in `tokens.css`. The chart is `MiniBars` in `Act1.tsx`, and a proof cell is a chart when it has `bars` (`ProofChart` in `types.ts`).
+14. **v13, the current state, "Three numbers and two new assumptions":**
+   - The worker-count chart on slide 3 is gone at the owner's request. Slide 3 is now three numbers in one row (39% · 63% · 8 in 10), larger and centred above the kicker. The chart code and its colour tokens were removed.
+   - Slide 6 has two new statements from the owner: "Literacy ≠ digital literacy" (Supported, backed by the NSO email figure in the speaker note) and "Regional language alone isn't enough" (To test, with the test in the note).
 
 ---
 
@@ -170,7 +173,7 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
 - **Colour tiles:** guides and personas stand on brand-colour tiles, like Lokal's product tiles.
   - Lakshmi on orange, Gopal on purple: flat tiles on slide 8.
   - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 4.
-- **Big numbers** on slide 3 are Author Light, at 180 px (150 px if the grid ever holds six).
+- **Big numbers** on slide 3 are Author Light: 210 px for three in a row (the current layout), 180 px in a 2×2, 150 px for six.
 - **Pills:** solid black with white text by default, or 1.5 px outline (`.pill--outline`). Uppercase with normal tracking.
 - **Chips (slide 6):** Supported chips are solid black with a yellow check; To test chips are black outlines.
 - **Accents:**
@@ -247,10 +250,10 @@ Headlines are shown with their `*emphasis*` markers.
 |---|---|---|---|
 | 1 | Cover (light hero) | Disclaimer pill; "काम का साथी" / "A companion for finding work" / "Saathi"; "Finding work should feel like *talking to a friend.*"; byline "A voice-first jobs concept for blue- and grey-collar Bharat · Bimanshu Vatsa"; yellow Saathi tile; spectrum bar. No footer. | none |
 | 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it in white, "Tier 2/3 India." in Lokal's gradient; below a hairline, the owner's two paragraphs word for word at 44 px, key words and the closing question white, the rest grey; no source line (no numbers) | none |
-| 3 | Proof | 2×2 grid: "39%" (blue- and grey-collar share of workers); a bar chart "India has about 154 million blue- and grey-collar workers" (~51M white-collar, ~154M blue & grey-collar in magenta, ~190M agriculture); "63%"; "8 in 10". Stats are light-weight figures with a caption; every cell has an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–3: next stats; 4: kicker |
+| 3 | Proof | Three light-weight stats in one row, at 210 px: "39%" of India's workers do blue- or grey-collar work; "63%" of migrant workers found their job through friends or relatives; "8 in 10" rural households have a smartphone. Each has a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–2: next stats; 3: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work). Sunita "Has her own phone" (shared phones are out of scope). | none |
 | 5 | What I'm solving (dark) | Four hairline table rows (can't read, can't trust, no friend in the city, a friend knows only a few jobs): number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
-| 6 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone. To test (outline chips). "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
+| 6 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone · Literacy ≠ digital literacy. To test (outline chips): Voice beats reading · Regional language alone isn't enough · People trust an illustrated guide · Up-down swipe needs no teaching · Employers will make a job reel. "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
 | 7 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
 | 8 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
 | 9 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
@@ -273,10 +276,10 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 | # | Figure | Caption | Source | Checked |
 |---|---|---|---|---|
 | 1 | 39% | of India's workers do blue- or grey-collar work | Redseer estimate, all-India, 2022 | yes: "The Next Frontiers: Skilling & Employability for the Next Half Billion" (Omidyar Network India, Redseer analysis from PLFS and CMIE), Figure 1: labour force ~443M = grey/blue collar ~154M, white collar ~51M, agriculture ~190M, temporarily unemployed ~48M. 154 of the ~395M working = 39.0%. |
-| 2 | chart | ~51M white-collar · ~154M blue & grey-collar · ~190M agriculture | same report, Figure 1 | yes, as above. The report's "580 million" is the group it targets for skilling (it includes people outside the labour force), not a count of workers or a survey. |
 | 3 | 63% | of migrant workers found their job through friends or relatives | South India Interstate Migration Survey, 2026 | brief's own |
 | 4 | 8 in 10 | rural households have a smartphone | NSO telecom survey, 2025 | brief's own |
 
+- **Removed in v13 at the owner's request:** the bar chart "India has about 154 million blue- and grey-collar workers" (~51M white-collar, ~154M blue & grey-collar, ~190M agriculture; same report, Figure 1). Its numbers stay in the speaker note. The report's "580 million" is the group it targets for skilling (it includes people outside the labour force), not a count of workers or a survey. `git show 626b9a1` has the chart code (`MiniBars`).
 - **Removed in v12 at the owner's request:** "43.5% of people aged 15+ can send or receive an email" (NSO telecom survey, 2025; checked: yes: NSS Report No. 593, CMS: Telecom 2025, Statement 11, all-India persons 15+ = 43.5 (male 50.9, female 35.9). Rural 15+ is 36.9 (Fig. 9.1).).
 - **Not checked:** the owner's answer in the speaker note, "Most of these workers come from villages and small towns. That second part is from the PLFS rural data, not from Redseer." The owner sent the PLFS 2022–23 *Additional Tables* (MoSPI), but that volume has no industry shares and no rural count of these workers: its Table 4 lists sample counts, not population estimates. PLFS splits only rural and urban, so "small towns" isn't one of its categories. Check the main PLFS Annual Report 2022–23 before relying on the line.
 - **Removed in v11 at the owner's request:** "1 in 4 rural 14–18-year-olds can't fluently read a Class 2 text" (ASER 2023, Beyond Basics; checked: yes: "About 25% of this age group still cannot read a Std II level text fluently in their regional language." The survey covered 28 rural districts.) and "1 in 2 rural women don't own a phone" (NSO telecom survey, 2025; the brief's own).
@@ -305,7 +308,8 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 ### ⚠️ Copy and visuals that came from Claude, not the brief
 
 - **Slide 2 (the why story):** the heading, the line and the paragraph are all the owner's words. Only the emphasis (which words are white) is Claude's.
-- **Slide 3:** uses the brief's kicker as the headline, shown last. "63%" and "8 in 10" are the brief's. The 39% and the worker counts are from the owner's concept-doc chart (Redseer); the chart title is the owner's sentence, and the captions, example jobs and chart design are Claude's.
+- **Slide 3:** uses the brief's kicker as the headline, shown last. "63%" and "8 in 10" are the brief's. The 39% is from the owner's concept-doc chart (Redseer); its caption is Claude's.
+- **Slide 6, new chips:** "Literacy ≠ digital literacy" and "Regional language alone isn't enough" are the owner's statements. Putting the first under Supported (the NSO email figure backs it) and the second under To test is Claude's call, and so is the speaker note on both.
 - **Slide 4:** headline "Meet two of them: Sunita and Ramesh." The brief gave no headline. The tags "Wants tailoring work near home" and "Wants driver, helper or warehouse work" come from the doc's persona table.
 - **Slide 7:** "User stories" label, so the quotes don't read as real.
 - **Cover:**
