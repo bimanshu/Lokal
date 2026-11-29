@@ -140,10 +140,15 @@ const deck: Deck = {
           problem: 'No friend in the city',
           answer: 'Lakshmi and Gopal are that friend.',
         },
+        {
+          icon: 'friend',
+          problem: 'A friend knows only a few jobs',
+          answer: 'Lakshmi and Gopal know far more.',
+        },
       ],
       support: '*Not now:* shared phones, payments, skilling, bulk hiring.',
       notes:
-        "Three problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
+        "Four problems, one answer each.\n\nIf you can't read the post, Lakshmi reads it out. If you can't trust it, you see a verified employer and real photos, and you can share it with family before you say yes. If you don't have a friend in the city, the guide becomes that friend.\n\nAnd even if you do have a friend there, you only hear about the few jobs they happen to know. Lakshmi and Gopal know far more, near you and verified. So Saathi helps both: the person with no friend, and the person whose friend can only do so much.\n\nShared phones, payments, skilling and bulk hiring matter, but they come after the first match. Version one is for people who own their phone.",
     },
 
     {

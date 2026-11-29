@@ -59,7 +59,7 @@ export type ProofSlide = Base & {
 export type SolvingSlide = Base & {
   kind: 'solving';
   headline: string;
-  rows: { icon: 'read' | 'trust' | 'city'; problem: string; answer: string }[];
+  rows: { icon: 'read' | 'trust' | 'city' | 'friend'; problem: string; answer: string }[];
   support: string;
 };
 

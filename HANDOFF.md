@@ -46,12 +46,15 @@ Rounds of work so far (see `git log`):
 9. **v8, "A personal why":** the owner replaced the why with a new, personal one in two short paragraphs (small towns, the barber in Vadodara, Bihar, and the closing question "So who helps them when there's no friend to ask?").
    - It has no numbers, so slide 2 no longer has a source line. The numbers all live on slide 3.
    - The barber story is now on the slide, so the speaker note is a short cue instead.
-10. **v9, the current state, "Fix the flow; phone owners only":** the owner said the user flow was wrong, and ruled shared phones out of scope ("we'll design for the people who own the phone"), because a shared phone makes every screen more complex.
+10. **v9, "Fix the flow; phone owners only":** the owner said the user flow was wrong, and ruled shared phones out of scope ("we'll design for the people who own the phone"), because a shared phone makes every screen more complex.
    - **Slide 10 (the flow)** now follows the concept doc's hero flow. Seeker: Meet your guide → About you → Job reels → Haan → Voice intro → How to reach you → Interview invite. Three hand-offs link the lanes: the employer's job reel feeds the seeker's reels, the Haan plus voice intro becomes the ready-to-call lead (the orange build-step arrow), and booking a slot sends the invite. Before, the lead came straight from the Haan, the reel and the booking weren't connected to the seeker, and the flow had a "Who's using the phone?" step.
    - **Slide 11 (seeker screens)** now uses the doc's ten screens, minus "Who's using the phone?": Meet your guide · About you · Lakshmi's summary · Job reels · Ramesh with Gopal · Share with family · Say "Haan" · Voice intro · How to reach you · Interview invite. Screens 4 and 7 scale up on the build step.
    - **Shared phones are out:** Sunita's tag "Shares her husband's phone" is now "Has her own phone"; the Supported chip "Phones are shared" is now "Most rural homes have a smartphone"; slide 5's pill reads "Not now: shared phones, payments, skilling, bulk hiring."
    - The "1 in 2 rural women don't own a phone" stat stays on slide 3. Its speaker note now says why shared phones come later.
    - The appendix below still shows the brief as written, so its shared-phone lines are out of date.
+11. **v10, the current state, "Friends who know only a few jobs":** the owner pointed out that Saathi also helps people who do have a friend in the city, by being a friend who knows more jobs.
+   - Slide 5 has a fourth row: "A friend knows only a few jobs → Lakshmi and Gopal know far more.", with a new person-and-speech-bubble icon (`FriendIcon`).
+   - Row 3 ("No friend in the city → Lakshmi and Gopal are that friend.") stays, so the slide covers both cases.
 
 ---
 
@@ -237,7 +240,7 @@ Headlines are shown with their `*emphasis*` markers.
 | 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it in white, "Tier 2/3 India." in Lokal's gradient; below a hairline, the owner's two paragraphs word for word at 44 px, key words and the closing question white, the rest grey; no source line (no numbers) | none |
 | 3 | Proof | Six light-weight stats, three across (3 in 4, 1 in 4, 43.5%, 63%, 8 in 10, 1 in 2), each with a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–5: next stats; 6: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work). Sunita "Has her own phone" (shared phones are out of scope). | none |
-| 5 | What I'm solving (dark) | Hairline table rows: number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
+| 5 | What I'm solving (dark) | Four hairline table rows (can't read, can't trust, no friend in the city, a friend knows only a few jobs): number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
 | 6 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone. To test (outline chips). "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
 | 7 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
 | 8 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
@@ -309,6 +312,7 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
   - Everything else is the brief's own.
 - **Captions under `s01`–`s10`:** the concept doc's hero flow, minus "Who's using the phone?" (shared phones are out of scope): Meet your guide · About you · Lakshmi's summary · Job reels · Ramesh with Gopal · Share with family · Say "Haan" · Voice intro · How to reach you · Interview invite. Design the screens in that order.
 - **Slide 10 node subtitles** are Claude's, condensed from the doc: "Lakshmi or Gopal", "Work, distance and timings, by voice", "Share with family in one tap", "15 seconds", "WhatsApp, call or SMS", "And a reminder, the same way", "Haan plus a voice intro".
+- **Slide 5, row 4:** "A friend knows only a few jobs" and "Lakshmi and Gopal know far more." are Claude's wording of the owner's point, and so is the friend icon.
 - **Phone-owner scope wording:** "Has her own phone" (slide 4), "Most rural homes have a smartphone" (slide 6, from the NSO number on slide 3) and "shared phones" in the slide 5 pill are Claude's wording of the owner's decision.
 - **Slide 9 job reel extras:**
   - a picture area with Lakshmi presenting the job

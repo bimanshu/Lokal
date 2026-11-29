@@ -1,11 +1,11 @@
 import { Asset } from '../components/Asset';
 import { Eyebrow, pad, rise } from '../components/Bits';
-import { ArrowRight, Check, CityIcon, ReadIcon, TrustIcon } from '../components/Icons';
+import { ArrowRight, Check, CityIcon, FriendIcon, ReadIcon, TrustIcon } from '../components/Icons';
 import { Rich } from '../components/Rich';
 import type { AssumptionsSlide, NeedsSlide, SolvingSlide } from '../types';
 import type { LayoutProps } from './shared';
 
-const ICONS = { read: ReadIcon, trust: TrustIcon, city: CityIcon };
+const ICONS = { read: ReadIcon, trust: TrustIcon, city: CityIcon, friend: FriendIcon };
 
 export function Solving({ slide }: LayoutProps<SolvingSlide>) {
   return (

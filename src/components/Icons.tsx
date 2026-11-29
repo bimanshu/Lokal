@@ -50,6 +50,18 @@ export function CityIcon({ className, size = 48 }: IconProps) {
   );
 }
 
+/** A friend passing on word of a job: one person, one small speech bubble. */
+export function FriendIcon({ className, size = 48 }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <circle cx="17" cy="17" r="6.5" />
+      <path d="M5 42c0-7.5 5.4-13 12-13s12 5.5 12 13" />
+      <path d="M30 6h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-4 4v-4a3 3 0 0 1-4-3V9a3 3 0 0 1 3-3z" />
+      <path d="M33.5 12h4" />
+    </svg>
+  );
+}
+
 export function ArrowRight({ className, size = 48 }: IconProps) {
   return (
     <svg {...base(size)} className={className}>
