@@ -92,6 +92,7 @@ Rounds of work so far (see `git log`):
      - Slide 14's note says "given a phone number" instead of "sent a voice intro".
      - The phone frame has an Android punch-hole camera instead of an island.
    - The deck is now 16 slides, and `npm run check` passes.
+   - **Live:** https://saathi-deck-iota.vercel.app (Vercel project `saathi-deck`, Git deploys off). To redeploy, run `npx vercel deploy --prod` from the repo root.
 
 ---
 

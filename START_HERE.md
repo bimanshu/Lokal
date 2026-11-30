@@ -17,7 +17,7 @@ This repo holds the interview deck (repo root), the working prototype of the see
 - **Branch:** `claude/gifted-meitner-0xorx1` (the default branch has only the deck). Repo: `github.com/bimanshu/Lokal`.
 - **Everything from 30 Nov is committed and pushed** to `claude/gifted-meitner-0xorx1`, except the interview prep notes, which `.gitignore` keeps on the owner's Mac (rule 5).
 - **Live app:** https://saathi-three-flax.vercel.app (Vercel project `saathi`). It doesn't deploy on push; to redeploy, run `npx vercel deploy --prod` in `app/`.
-- **Live deck:** Vercel project `saathi-deck`, deployed from the repo root with `npx vercel deploy --prod`. `.vercelignore` leaves out `app/` and `case-study/`, so the private prep notes are never uploaded. Its URL is in `HANDOFF.md`, v18.
+- **Live deck:** https://saathi-deck-iota.vercel.app (Vercel project `saathi-deck`). It's deployed from the repo root with `npx vercel deploy --prod`. `.vercelignore` leaves out `app/` and `case-study/`, so the private prep notes are never uploaded.
 - **Deck (v18, `HANDOFF.md`):** it matches the app as built. Slide 11 shows the real flow with no voice intro, slide 12 has ten real screenshots, the new slide 13 shows four before → after iterations, and slide 15 has the new metrics. 16 slides; `npm run check` passes.
 - **Mic fixes:** heard words now count without a final mark (Safari), blocked or refused speech falls back to tapping, and "mahila"/"purush" in English letters match. Tested with a fake recogniser (`tools/mictest.cjs`); not yet confirmed on a real phone.
 - **Tools:** the scripts behind the screenshots, recordings and checks are in `tools/` (see `tools/README.md`).
