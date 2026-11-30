@@ -1,82 +1,276 @@
-// Job cards, one at a time (APP_HANDOFF section 7). The guide reads each job
-// out while its reel plays, with subtitles. Haan applies, Na shows the next
-// card, and so does a swipe up.
+// Jobs, in two parts (iteration 04).
+//
+// The shelf: every job that fits the person's work and places, read by
+// pictures and numbers rather than text, at most six to start with. The guide
+// introduces it in one line. Since iteration 09 it's two columns of tall cards,
+// Pinterest-style, with the workplace photo first and only the pay, the work
+// and the distance under it. Before that it was a list of rows, which the
+// owner found a little overwhelming too.
+//
+// The card: tapping a job opens it full screen (APP_HANDOFF section 7) and the
+// guide reads it out while its reel plays. Swipe up for the next job, down for
+// the one before; swiping only moves, it never decides. Na means "not for me":
+// the job leaves the shelf and the next one opens. Back returns to the shelf.
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { Btn, Dock } from '../components/Bits'
-import { Clock, Flag, Person, Pin, Replay, Room, Share, Speaker, SpeakerOff, VerifiedSeal } from '../components/Icons'
+import { Btn, Dock, TopBar } from '../components/Bits'
+import { Back, Check, Clock, Close, Flag, Person, Pin, Replay, Room, Share, Speaker, SpeakerOff, VerifiedSeal } from '../components/Icons'
+import { Picture } from '../components/Pictures'
+import { Stage } from '../components/Stage'
+import { jobWords } from '../data/jobs-gu'
 import { PHOTO_FOCUS, jobAudio, type Job } from '../data/jobs'
 import type { GuideId, Said } from '../data/script'
-import { useApp, useLine } from '../lib/app'
+import { useApp, useIntro, useLang, useLine, useT } from '../lib/app'
 import { rupees } from '../lib/hindi'
+import { pick, type Lang } from '../lib/i18n'
 import { jobById } from '../lib/recommend'
+import type { AppState } from '../lib/store'
 import { setMuted, speak, useVoice } from '../lib/voice'
 
-function jobSaid(job: Job, guide: GuideId): Said {
-  return { hi: job.say.hi, en: job.say.en, audio: jobAudio(job.id, guide) }
+/** How many jobs the shelf shows before "See more", so it never overwhelms. */
+const SHELF_FIRST = 6
+
+/** The jobs on the shelf: this round's matches, minus the ones the person said Na to. */
+export function shelfJobs(state: AppState): Job[] {
+  return state.round
+    .map((id) => jobById(id))
+    .filter((j): j is Job => Boolean(j) && state.decisions[j!.id] !== 'na')
 }
 
-export function JobsScreen() {
-  const { state, dispatch, go, openMenu } = useApp()
+function jobSaid(job: Job, guide: GuideId, lang: Lang): Said {
+  return { text: jobWords(job, lang).say, lang, audio: jobAudio(job.id, guide, lang) }
+}
+
+/* ── The shelf ─────────────────────────────────────────────────────────── */
+
+export function ShelfScreen() {
+  const { state, dispatch, go, back, openMenu } = useApp()
   const line = useLine()
+  const t = useT()
+  const lang = useLang()
+  const guide = state.seeker.guide
+  const jobs = shelfJobs(state)
+  const undecided = jobs.filter((j) => !state.decisions[j.id])
+  const anyHaan = jobs.some((j) => state.decisions[j.id] === 'haan')
+  const [all, setAll] = useState(jobs.length <= SHELF_FIRST)
+  const shown = all ? jobs : jobs.slice(0, SHELF_FIRST)
+
+  // Nothing at all fits: say so on the next screen.
+  useEffect(() => {
+    if (!jobs.length) go('done')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // First visit: "Here are some jobs…". Back from applying: "Shall we look at
+  // the next job?". Every job answered: "That's all for now".
+  const intro = [line(!undecided.length ? 'jobs_none' : anyHaan ? 'next_job' : 'shelf_intro')]
+  useIntro(intro, `shelf-${intro[0].audio}`)
+
+  if (!jobs.length) return null
+
+  function open(job: Job) {
+    dispatch({ type: 'open', jobId: job.id })
+    go('job')
+  }
+
+  return (
+    <main className="screen screen--slimdock" data-guide={guide}>
+      <TopBar onBack={back} onMenu={openMenu} />
+      <Stage guide={guide} size="sm" />
+      <div className="body">
+        <p className="shelf__count">
+          <span lang={lang}>
+            {jobs.length} {t('नौकरियाँ मिलीं', 'નોકરીઓ મળી', jobs.length === 1 ? 'job found' : 'jobs found')}
+          </span>
+        </p>
+        <ul className="pins" aria-label="Jobs that fit your work and places">
+          {shown.map((job, i) => (
+            <li key={job.id}>
+              <ShelfCard job={job} nearest={i === 0 && job.distanceKm !== null} applied={state.decisions[job.id] === 'haan'} onOpen={() => open(job)} />
+            </li>
+          ))}
+        </ul>
+        {!all && (
+          <Btn
+            kind="quiet"
+            hi={t(
+              `${jobs.length - SHELF_FIRST} और नौकरियाँ देखें`,
+              `બીજી ${jobs.length - SHELF_FIRST} નોકરીઓ જુઓ`,
+              `See ${jobs.length - SHELF_FIRST} more`,
+            )}
+            en={`See ${jobs.length - SHELF_FIRST} more`}
+            onClick={() => setAll(true)}
+          />
+        )}
+        <div className="shelf__more">
+          <p className="hint">
+            <span lang={lang}>{t('और नौकरियों के लिए', 'વધુ નોકરીઓ માટે', 'For more jobs')}</span>
+          </p>
+          <div className="btn-row">
+            <Btn kind="secondary" hi={t('जगह बदलें', 'જગ્યા બદલો', 'Change places')} en="Change places" onClick={() => go('places')} />
+            <Btn kind="secondary" hi={t('काम जोड़ें', 'કામ ઉમેરો', 'Add work')} en="Add work" onClick={() => go('skills')} />
+          </div>
+        </div>
+        <p className="sample-note" lang={lang}>
+          {t('नमूना नौकरियाँ, असली नहीं', 'નમૂનાની નોકરીઓ, સાચી નથી', 'Sample data · not real listings')}
+        </p>
+      </div>
+      <Dock slim />
+    </main>
+  )
+}
+
+/**
+ * One job on the shelf (iteration 09): a tall card, like a pin, so the
+ * workplace photo is what the eye meets first. Under it only the pay, the work
+ * and how far. The hours are on the full card, where the guide also reads them.
+ */
+function ShelfCard({ job, nearest, applied, onOpen }: { job: Job; nearest: boolean; applied: boolean; onOpen: () => void }) {
+  const lang = useLang()
+  const t = useT()
+  const w = jobWords(job, lang)
+  return (
+    <button
+      type="button"
+      className="pin"
+      onClick={onOpen}
+      aria-label={`${job.employer}, ${job.titleEn}. ${rupees(job.payPerMonth)} a month. ${
+        job.city ? job.city : `${job.distanceKm} km away`
+      }. ${job.hoursEn}. Verified.${applied ? ' You said Haan.' : nearest ? ' Nearest.' : ''}`}
+    >
+      <span className="pin__photo" aria-hidden="true">
+        <img
+          src={job.image}
+          alt=""
+          width={960}
+          height={540}
+          style={{ objectPosition: `${PHOTO_FOCUS[job.id] ?? '50%'} 50%` }}
+          draggable={false}
+          loading="lazy"
+        />
+        {applied ? (
+          <span className="tag tag--applied pin__tag">
+            <Check />
+            <span lang={lang}>{t('हाँ कहा', 'હા કહી', 'Applied')}</span>
+          </span>
+        ) : nearest ? (
+          <span className="tag tag--near pin__tag" lang={lang}>
+            {t('सबसे पास', 'સૌથી નજીક', 'Nearest')}
+          </span>
+        ) : null}
+        <span className="pin__verified" title="Verified">
+          <VerifiedSeal />
+        </span>
+        <span className="pin__skill">
+          <Picture name={job.skill} />
+        </span>
+      </span>
+      <span className="pin__body" aria-hidden="true">
+        <span className="pin__pay">
+          {rupees(job.payPerMonth)}
+          <small lang={lang}>{t(' महीना', ' મહિને', ' a month')}</small>
+        </span>
+        <span className="pin__title" lang={lang}>
+          {w.title}
+        </span>
+        <span className="pin__where">
+          <Pin />
+          {job.city ? <span lang={lang}>{w.city}</span> : `${job.distanceKm} km`}
+        </span>
+      </span>
+    </button>
+  )
+}
+
+/* ── One job, full screen ──────────────────────────────────────────────── */
+
+export function CardScreen() {
+  const { state, dispatch, go, backTo, openMenu } = useApp()
+  const line = useLine()
+  const t = useT()
+  const lang = useLang()
   const guide = state.seeker.guide
   const voice = useVoice()
-  const round = state.round.map((id) => jobById(id)).filter(Boolean) as Job[]
-  const index = round.findIndex((j) => !state.decisions[j.id])
-  const job = index >= 0 ? round[index] : null
+  const jobs = shelfJobs(state)
+  const index = jobs.findIndex((j) => j.id === state.openJob)
+  const job = index >= 0 ? jobs[index] : null
+  const applied = job ? state.decisions[job.id] === 'haan' : false
   const [leaving, setLeaving] = useState(false)
   const [reported, setReported] = useState(false)
+  const [enter, setEnter] = useState<'next' | 'prev' | null>(null)
   const lastSpoken = useRef<string | null>(null)
+  const afterNa = useRef(false)
 
-  // Nothing left in this round: say so on the next screen.
+  // The job left the shelf (Na on the last one, or a report): back to the shelf.
   useEffect(() => {
-    if (!job) go('done')
-  }, [job, go])
+    if (!job) backTo('jobs')
+  }, [job, backTo])
 
-  // Read each new card out. The first card of a round starts with "I found
-  // some jobs for you"; a card after a Na starts with "Here's the next one".
+  // Read each job out as it opens, and again in the new language if it changes.
   useEffect(() => {
-    if (!job || lastSpoken.current === job.id) return
-    const first = index === 0 || round.slice(0, index).every((j) => state.decisions[j.id] === undefined)
-    const prev = lastSpoken.current
-    lastSpoken.current = job.id
-    const lead: Said[] = prev ? [line('job_na')] : first ? [line('jobs_found')] : []
-    void speak([...lead, jobSaid(job, guide)])
+    if (!job) return
+    const key = `${job.id}-${lang}`
+    if (lastSpoken.current === key) return
+    lastSpoken.current = key
+    const lead: Said[] = afterNa.current ? [line('job_na')] : []
+    afterNa.current = false
+    void speak([...lead, jobSaid(job, guide, lang)])
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [job?.id])
+  }, [job?.id, lang])
 
   if (!job) return null
+
+  function move(to: number, dir: 'next' | 'prev') {
+    const target = jobs[to]
+    if (!target) return
+    setReported(false)
+    setEnter(dir)
+    dispatch({ type: 'open', jobId: target.id })
+  }
 
   function decide(answer: 'haan' | 'na') {
     if (!job || leaving) return
     if (answer === 'na') {
+      // "Not for me": the job leaves the shelf and the next one opens.
+      const nextJob = jobs[index + 1] ?? jobs[index - 1] ?? null
       setLeaving(true)
       setTimeout(() => {
         setLeaving(false)
         setReported(false)
+        afterNa.current = true
+        setEnter('next')
         dispatch({ type: 'decide', jobId: job.id, answer })
+        dispatch({ type: 'open', jobId: nextJob?.id ?? null })
       }, 240)
+      return
+    }
+    // Haan, plus a phone number, is the whole application (iteration 01).
+    dispatch({ type: 'decide', jobId: job.id, answer })
+    if (state.seeker.phone) {
+      dispatch({ type: 'apply' })
+      go('congrats')
     } else {
-      dispatch({ type: 'decide', jobId: job.id, answer })
-      go(state.seeker.phone ? 'proof' : 'phone')
+      go('phone')
     }
   }
 
-  const showSubtitles = voice.speaking && voice.caption?.audio === jobAudio(job.id, guide)
-  const leadCaption = voice.caption && voice.caption.audio !== jobAudio(job.id, guide) ? voice.caption : null
+  const sayAudio = jobAudio(job.id, guide, lang)
+  const showSubtitles = voice.speaking && voice.caption?.audio === sayAudio
+  const leadCaption = voice.caption && voice.caption.audio !== sayAudio ? voice.caption : null
+  const nextJob = jobs[index + 1]
 
   return (
     <main className="jobs" data-guide={guide}>
       <header className="jobs__bar">
+        <button type="button" className="icon-btn" onClick={() => backTo('jobs')} aria-label="Back to all jobs">
+          <Back />
+        </button>
         <div className="mini-bubble" role="status" aria-live="polite">
           <span className="mini-bubble__face" aria-hidden="true">
             <img src={`/illustrations/${guide}.webp`} alt="" width={420} height={600} />
           </span>
-          <span className="mini-bubble__text" lang="hi">
-            {leadCaption ? leadCaption.hi : 'आपके लिए नौकरियाँ'}
-            <span className="en" lang="en">
-              {leadCaption ? leadCaption.en : 'Jobs for you'}
-            </span>
+          <span className="mini-bubble__text" lang={leadCaption?.lang ?? lang}>
+            {leadCaption ? leadCaption.text : t('आपके लिए नौकरियाँ', 'તમારા માટે નોકરીઓ', 'Jobs for you')}
           </span>
         </div>
         <button type="button" className="icon-btn" onClick={openMenu} aria-label="Your details and settings">
@@ -88,71 +282,103 @@ export function JobsScreen() {
         key={job.id}
         job={job}
         guide={guide}
+        lang={lang}
         position={index + 1}
-        total={round.length}
+        total={jobs.length}
         leaving={leaving}
+        enter={enter}
+        applied={applied}
         subtitles={showSubtitles}
-        onReplay={() => void speak(jobSaid(job, guide))}
-        onSwipeUp={() => decide('na')}
+        onReplay={() => void speak(jobSaid(job, guide, lang))}
+        onSwipe={(dir) => (dir === 'up' ? move(index + 1, 'next') : move(index - 1, 'prev'))}
         reported={reported}
         onReport={() => {
           setReported(true)
           setTimeout(() => {
             setReported(false)
             dispatch({ type: 'report', jobId: job.id })
+            dispatch({ type: 'open', jobId: (jobs[index + 1] ?? jobs[index - 1])?.id ?? null })
           }, 1600)
         }}
       />
-      <p className="sample-note">Sample data · not a real listing</p>
+      <p className="sample-note" lang={lang}>
+        {t('नमूना नौकरी, असली नहीं', 'નમૂનાની નોકરી, સાચી નથી', 'Sample data · not a real listing')}
+      </p>
 
-      <Dock split>
-        <Btn kind="secondary" hi="ना" en="Na · No" onClick={() => decide('na')} />
-        <Btn hi="हाँ" en="Haan · Yes" onClick={() => decide('haan')} />
-      </Dock>
+      {applied ? (
+        <Dock>
+          <Btn
+            block
+            kind="secondary"
+            hi={nextJob ? t('अगली नौकरी', 'આગલી નોકરી', 'Next job') : t('सभी नौकरियाँ', 'બધી નોકરીઓ', 'All jobs')}
+            en={nextJob ? 'Next job' : 'All jobs'}
+            onClick={() => (nextJob ? move(index + 1, 'next') : backTo('jobs'))}
+          />
+        </Dock>
+      ) : (
+        <Dock split>
+          <Btn kind="secondary" icon={<Close />} hi={t('ना', 'ના', 'No')} en="No" onClick={() => decide('na')} />
+          <Btn icon={<Check />} hi={t('हाँ', 'હા', 'Yes')} en="Yes" onClick={() => decide('haan')} />
+        </Dock>
+      )}
     </main>
   )
 }
 
 function JobCard({
   job,
+  guide,
+  lang,
   position,
   total,
   leaving,
+  enter,
+  applied,
   subtitles,
   onReplay,
-  onSwipeUp,
+  onSwipe,
   onReport,
   reported,
-  guide,
 }: {
-  guide: GuideId
   job: Job
+  guide: GuideId
+  lang: Lang
   position: number
   total: number
   leaving: boolean
+  enter: 'next' | 'prev' | null
+  applied: boolean
   subtitles: boolean
   onReplay: () => void
-  onSwipeUp: () => void
+  onSwipe: (dir: 'up' | 'down') => void
   onReport: () => void
   reported: boolean
 }) {
   const voice = useVoice()
+  const t = useT()
+  const w = jobWords(job, lang)
   const drag = useRef<{ y: number; id: number } | null>(null)
   const [dy, setDy] = useState(0)
+  const canUp = position < total
+  const canDown = position > 1
 
-  // Swipe up on the reel does what Na does (APP_HANDOFF section 7).
+  // Swipe up on the reel for the next job, down for the one before. Swiping
+  // only moves between jobs; it never says Na.
   function down(e: PointerEvent) {
     drag.current = { y: e.clientY, id: e.pointerId }
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
-  function move(e: PointerEvent) {
+  function moveDrag(e: PointerEvent) {
     if (!drag.current) return
-    setDy(Math.min(0, e.clientY - drag.current.y))
+    const d = e.clientY - drag.current.y
+    // Resist at the ends, so it's clear there's nothing further that way.
+    setDy((d < 0 && !canUp) || (d > 0 && !canDown) ? d * 0.25 : d)
   }
   function up() {
     if (!drag.current) return
     drag.current = null
-    if (dy < -90) onSwipeUp()
+    if (dy < -90 && canUp) onSwipe('up')
+    else if (dy > 90 && canDown) onSwipe('down')
     setDy(0)
   }
 
@@ -161,14 +387,15 @@ function JobCard({
       className="card"
       aria-label={`${job.employer}, job ${position} of ${total}`}
       data-leaving={leaving}
+      data-enter={enter ?? undefined}
       data-dragging={dy !== 0}
-      style={dy ? { transform: `translateY(${dy * 0.6}px)`, opacity: 1 + dy / 600 } : undefined}
+      style={dy ? { transform: `translateY(${dy * 0.6}px)`, opacity: 1 - Math.abs(dy) / 600 } : undefined}
     >
       <div
         className="reel"
         data-playing={voice.speaking}
         onPointerDown={down}
-        onPointerMove={move}
+        onPointerMove={moveDrag}
         onPointerUp={up}
         onPointerCancel={up}
         style={{ touchAction: 'pan-x' }}
@@ -183,14 +410,16 @@ function JobCard({
         />
         <div className="reel__shade" />
         <div className="reel__tag">
-          <span className="tag">AI-made photo</span>
+          <span className="tag" lang={lang}>
+            {t('AI से बनी फ़ोटो', 'AI થી બનેલો ફોટો', 'AI-made photo')}
+          </span>
         </div>
         <span className="tag reel__count" aria-hidden="true">
           {position} / {total}
         </span>
         {subtitles && (
-          <p className="reel__say" lang="hi">
-            {job.say.hi}
+          <p className="reel__say" lang={lang}>
+            {w.say}
           </p>
         )}
         <div className="reel__controls">
@@ -211,19 +440,27 @@ function JobCard({
 
       <div className="details">
         <div className="details__head">
-          <h2 className="employer">{job.employer}</h2>
-          <span className="employer__hi" lang="hi">
-            {job.employerHi} · {job.titleHi}
+          <h2 className="employer" lang={lang}>
+            {w.employer}
+          </h2>
+          <span className="employer__hi" lang={lang}>
+            {w.title}
           </span>
         </div>
         <div className="badges">
           <span className="badge badge--verified">
             <VerifiedSeal />
-            <span lang="hi">जाँचा हुआ</span> · Verified
+            <span lang={lang}>{t('जाँचा हुआ', 'ચકાસાયેલ', 'Verified')}</span>
           </span>
           {job.badges.includes('women_run') && (
             <span className="badge badge--women">
-              <span lang="hi">महिलाओं का</span> · Women-run
+              <span lang={lang}>{t('महिलाओं का', 'મહિલાઓનું', 'Women-run')}</span>
+            </span>
+          )}
+          {applied && (
+            <span className="badge badge--applied">
+              <Check />
+              <span lang={lang}>{t('आपने हाँ कहा', 'તમે હા કહી', 'You said yes')}</span>
             </span>
           )}
         </div>
@@ -232,9 +469,8 @@ function JobCard({
             <dt>Pay</dt>
             <dd>
               <span className="pay">
-                {rupees(job.payPerMonth)} <small lang="hi">महीना</small>
+                {rupees(job.payPerMonth)} <small lang={lang}>{t('महीना', 'મહિને', 'a month')}</small>
               </span>
-              <span className="en">a month</span>
             </dd>
           </div>
           <div className="fact">
@@ -243,17 +479,15 @@ function JobCard({
             <dd>
               {job.city ? (
                 <>
-                  <span className="hi" lang="hi">
-                    {job.cityHi}
+                  <span className="hi" lang={lang}>
+                    {w.city}
                   </span>
-                  <span className="en">{job.city}</span>
                 </>
               ) : (
                 <>
-                  <span className="hi" lang="hi">
-                    {job.distanceKm} km दूर
+                  <span className="hi" lang={lang}>
+                    {job.distanceKm} km {t('दूर', 'દૂર', 'away')}
                   </span>
-                  <span className="en">{job.distanceKm} km away</span>
                 </>
               )}
             </dd>
@@ -262,35 +496,37 @@ function JobCard({
             <Clock />
             <dt>Hours</dt>
             <dd>
-              <span className="hi" lang="hi">
-                {job.hoursHi}
+              <span className="hi" lang={lang}>
+                {w.hours}
               </span>
-              <span className="en">{job.hoursEn}</span>
             </dd>
           </div>
-          {job.extraHi && (
+          {w.extra && (
             <div className="fact fact--pay">
               <Room />
               <dt>Also</dt>
               <dd>
-                <span className="hi" lang="hi">
-                  {job.extraHi}
+                <span className="hi" lang={lang}>
+                  {w.extra}
                 </span>
-                <span className="en">{job.extraEn}</span>
               </dd>
             </div>
           )}
         </dl>
         <div className="details__actions">
-          <button type="button" className="link-btn" onClick={() => void shareJob(job, guide)}>
+          <button type="button" className="link-btn" onClick={() => void shareJob(job, guide, lang)}>
             <Share />
             <span>
-              <span lang="hi">परिवार को भेजें</span> · Share with family
+              <span lang={lang}>{t('परिवार को भेजें', 'પરિવારને મોકલો', 'Share with family')}</span>
             </span>
           </button>
           <button type="button" className="link-btn link-btn--muted" onClick={onReport} disabled={reported}>
             <Flag />
-            {reported ? 'Thanks, noted' : 'Report'}
+            <span lang={lang}>
+              {reported
+                ? t('धन्यवाद, ध्यान दिया', 'આભાર, નોંધ લીધી', 'Thanks, noted')
+                : t('शिकायत करें', 'ફરિયાદ કરો', 'Report')}
+            </span>
           </button>
         </div>
       </div>
@@ -302,13 +538,23 @@ function JobCard({
  * Share with family on WhatsApp: the job in words, plus the guide's recording
  * of it where the phone can share files (APP_HANDOFF section 7).
  */
-async function shareJob(job: Job, guide: GuideId) {
-  const text = `${job.employerHi} · ${job.titleHi}\n${rupees(job.payPerMonth)} महीना · ${
-    job.city ? job.cityHi : `${job.distanceKm} km दूर`
-  } · ${job.hoursHi}\n\n(साथी पर देखी गई नमूना नौकरी · Sample job from the Saathi prototype)`
+async function shareJob(job: Job, guide: GuideId, lang: Lang) {
+  const w = jobWords(job, lang)
+  const month = pick(lang, 'महीना', 'મહિને', 'a month')
+  const away = pick(lang, 'दूर', 'દૂર', 'away')
+  const note = pick(
+    lang,
+    '(साथी पर देखी गई नमूना नौकरी)',
+    '(સાથી પર જોયેલી નમૂનાની નોકરી)',
+    '(A sample job from the Saathi prototype)',
+  )
+  const text = `${w.employer} · ${w.title}\n${rupees(job.payPerMonth)} ${month} · ${
+    job.city ? w.city : `${job.distanceKm} km ${away}`
+  } · ${w.hours}\n\n${note}`
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean }
   try {
-    const res = await fetch(jobAudio(job.id, guide))
+    const res = await fetch(jobAudio(job.id, guide, lang))
+    if (!res.ok) throw new Error('no recording')
     const file = new File([await res.blob()], `${job.id}.mp3`, { type: 'audio/mpeg' })
     if (nav.canShare?.({ files: [file] })) {
       await nav.share({ text, files: [file] })

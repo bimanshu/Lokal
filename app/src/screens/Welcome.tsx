@@ -1,16 +1,18 @@
-import { Btn } from '../components/Bits'
+import { Btn, LangSwitch } from '../components/Bits'
 import { GuideArt } from '../components/Stage'
 import { say } from '../data/script'
-import { useApp } from '../lib/app'
+import { useApp, useT } from '../lib/app'
 import { speak } from '../lib/voice'
 
 export function Welcome() {
   const { state, go, dispatch } = useApp()
+  const t = useT()
+  const lang = state.seeker.lang
   const returning = state.resume && state.seeker.name
 
   function start() {
     // Speaking inside the tap unlocks audio for the rest of the visit.
-    void speak([say('hello_l', 'lakshmi'), say('hello_g', 'gopal'), say('gender_ask', 'lakshmi')])
+    void speak([say('hello_l', 'lakshmi', lang), say('hello_g', 'gopal', lang), say('gender_ask', 'lakshmi', lang)])
     go('gender')
   }
 
@@ -23,13 +25,12 @@ export function Welcome() {
   return (
     <main className="welcome">
       <section className="welcome__panel" aria-labelledby="wordmark">
-        <h1 className="wordmark" id="wordmark" lang="hi">
-          साथी
+        <h1 className="wordmark" id="wordmark" lang={lang}>
+          {t('साथी', 'સાથી', 'Saathi')}
         </h1>
-        <p className="wordmark__sub" lang="hi">
-          काम का साथी
+        <p className="wordmark__sub" lang={lang}>
+          {t('काम का साथी', 'કામનો સાથી', 'A companion for finding work')}
         </p>
-        <p className="wordmark__en">Saathi · A companion for finding work</p>
         <div className="welcome__duo">
           <GuideArt id="lakshmi" />
           <GuideArt id="gopal" />
@@ -38,29 +39,28 @@ export function Welcome() {
 
       <div className="welcome__body">
         {returning ? (
-          <p className="promise" lang="hi">
-            फिर से नमस्ते, {state.seeker.name} जी!
-            <span className="promise__en" lang="en">
-              Welcome back, {state.seeker.name} ji!
-            </span>
+          <p className="promise" lang={lang}>
+            {t(`फिर से नमस्ते, ${state.seeker.name} जी!`, `ફરી નમસ્તે, ${state.seeker.name}!`, `Welcome back, ${state.seeker.name}!`)}
           </p>
         ) : (
-          <p className="promise" lang="hi">
-            काम ढूँढना, किसी दोस्त से बात करने जैसा।
-            <span className="promise__en" lang="en">
-              Finding work should feel like talking to a friend.
-            </span>
+          <p className="promise" lang={lang}>
+            {t(
+              'काम ढूँढना, किसी दोस्त से बात करने जैसा।',
+              'કામ શોધવું, કોઈ મિત્ર સાથે વાત કરવા જેવું.',
+              'Finding work should feel like talking to a friend.',
+            )}
           </p>
         )}
 
         <div className="welcome__foot">
+          <LangSwitch className="welcome__lang" />
           {returning ? (
             <>
-              <Btn block hi="आगे बढ़ें" en="Carry on" onClick={carryOn} />
+              <Btn block hi={t('आगे बढ़ें', 'આગળ વધો', 'Carry on')} en="Carry on" onClick={carryOn} />
               <Btn
                 block
                 kind="quiet"
-                hi="नए सिरे से शुरू करें"
+                hi={t('नए सिरे से शुरू करें', 'નવેસરથી શરૂ કરો', 'Start again')}
                 en="Start again"
                 onClick={() => {
                   dispatch({ type: 'reset' })
@@ -69,14 +69,16 @@ export function Welcome() {
               />
             </>
           ) : (
-            <Btn block hi="शुरू करें" en="Start" onClick={start} />
+            <Btn block hi={t('शुरू करें', 'શરૂ કરો', 'Start')} en="Start" onClick={start} />
           )}
           <p className="fineprint">
-            <span className="hi" lang="hi">
-              आपकी जानकारी सिर्फ़ काम ढूँढने में लगेगी। इसे कभी भी मिटाया जा सकता है।
+            <span lang={lang}>
+              {t(
+                'आपकी जानकारी सिर्फ़ काम ढूँढने में लगेगी, और इसे कभी भी मिटाया जा सकता है। साथी एक अनौपचारिक कॉन्सेप्ट है, Lokal से जुड़ा नहीं है। सभी नौकरियाँ नमूना हैं।',
+                'તમારી માહિતી ફક્ત કામ શોધવામાં વપરાશે, અને તેને ક્યારેય પણ ભૂંસી શકાય છે. સાથી એક બિનસત્તાવાર કોન્સેપ્ટ છે, Lokal સાથે જોડાયેલું નથી. બધી નોકરીઓ નમૂનારૂપ છે.',
+                'Your details are used only to find you work, and can be deleted any time. Saathi is an unofficial concept, not affiliated with Lokal. All jobs are sample data.',
+              )}
             </span>
-            Your details are used only to find you work, and can be deleted any time. Saathi is an unofficial concept,
-            not affiliated with Lokal. All jobs are sample data.
           </p>
         </div>
       </div>

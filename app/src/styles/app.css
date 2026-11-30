@@ -1,8 +1,14 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    Saathi tokens. The palette is the deck's Lokal-inspired one (APP_HANDOFF
-   section 11): light #F4F4F4 surfaces, black ink, yellow for the one action,
-   orange for Lakshmi and purple for Gopal. Every other colour is mixed from
-   these. Contrast pairs were measured, see APP_HANDOFF_2.md.
+   section 11): black ink, yellow for the one action, orange for Lakshmi and
+   purple for Gopal, #F4F4F4 for wells. Every other colour is mixed from these.
+
+   Iteration 08 (visual polish, after Duolingo): white screens; chunky controls
+   with a 2px edge and a solid 4px "lip" underneath that they press down into;
+   what the person picks takes their guide's colour; a thick progress bar; the
+   guide on their own colour tile beside a bordered speech bubble; and a
+   congratulations screen that celebrates. Contrast pairs were measured (see
+   case-study/ITERATIONS.md, 08).
    ───────────────────────────────────────────────────────────────────────── */
 
 :root {
@@ -12,7 +18,6 @@
   --c-ink: #000000;
   --c-night: #242424;
   --c-muted: #646464;
-  --c-hairline: #c9c9c9;
   --c-yellow: #fdb100;
   --c-orange: #fd5c05;
   --c-magenta: #cb005b;
@@ -21,60 +26,91 @@
   --c-navy: #1f1446; /* the outline colour of the guide art */
 
   /* Roles */
-  --bg: var(--c-surface);
+  --bg: var(--c-card); /* screens are white, as in Duolingo */
+  --well: var(--c-surface); /* progress track, disabled fills, the language track */
   --surface: var(--c-card);
   --text: var(--c-ink);
-  --text-muted: var(--c-muted); /* 5.4:1 on --bg, 5.9:1 on white */
-  --text-on-tint: #545454; /* 5.5:1 on both guide tints */
-  --line: var(--c-hairline); /* decorative dividers only */
-  --line-control: #8a8a8a; /* input and option edges, 3.4:1 on white */
-  --action: var(--c-yellow); /* Haan, the mic, the picked ring */
+  --text-muted: var(--c-muted); /* 5.9:1 on white */
+  --text-on-tint: #545454; /* 6.1:1 on the guide tiles */
+  --icon-muted: #777777; /* 4.5:1 on white */
+  --line: #e5e5e5; /* edges and lips of cards and quiet buttons; decorative */
+  --line-control: #8a8a8a; /* text-input edges, 3.4:1 on white */
+  --action: var(--c-yellow); /* Haan, Speak, Continue */
+  --action-lip: #d08a00;
+  --action-hover: #ffbe24;
   --action-ink: var(--c-ink); /* 11.5:1 on yellow */
-  --action-soft: #f6e5be;
   --verified-icon: var(--c-green);
   --verified-text: #0e6b36; /* 6.6:1 on white; the brand green is 4.1:1 */
   --verified-soft: #e7f4ed;
+  --danger: #a3001f; /* 8.2:1 on white */
+  --danger-edge: #f3b8c1;
+  --disabled-ink: #6b6b6b; /* 4.9:1 on the well, so a disabled button's hint still reads */
   --focus: #1f1446;
 
-  /* The guide's colour follows whoever is talking */
+  /* The guide's colours: their tile, what the person picks, the title */
   --guide: var(--c-orange);
-  --guide-tint: #f5dcce;
-  --guide-ink: var(--c-ink);
+  --guide-strong: #d64b00; /* 4.3:1 on white: icons and big titles */
+  --guide-tile: #fbe3d4;
+  --guide-tint: #ffede2; /* a picked card */
+  --guide-edge: #ffb993; /* its edge and lip */
+  --guide-text: #b23e00; /* 5.2:1 on the tint */
+  --guide-ink: var(--c-ink); /* text on --guide */
 
   /* Shape */
-  --r-card: 24px;
-  --r-stage: 32px;
-  --r-tile: 20px;
+  --r-btn: 16px;
+  --r-tile: 16px;
+  --r-card: 20px;
   --r-pill: 999px;
+  --lip: 4px; /* the solid edge under a chunky control */
 
-  /* Elevation: shadows for depth, borders for structure */
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.06), 0 4px 16px oklch(0 0 0 / 0.06);
-  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.08), 0 10px 28px oklch(0 0 0 / 0.1);
-
-  /* Motion: calm fades and rises, easing out */
+  /* Motion: calm fades and rises, easing out. Presses are quick. */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --dur: 360ms;
   --dur-fast: 150ms;
+  --dur-press: 100ms;
 
-  /* Type. Hind (bundled) carries Devanagari; Author (Fontshare) carries Latin. */
-  --font: 'Author', 'Hind', system-ui, sans-serif;
-  --font-hi: 'Hind', 'Author', system-ui, sans-serif;
+  /* Type. Hind (bundled) carries Devanagari, Hind Vadodara (bundled) carries
+     Gujarati, Author (Fontshare) carries Latin. Hind has no Gujarati glyphs, so
+     Gujarati text falls through to Hind Vadodara in the same stack. */
+  --font: 'Author', 'Hind', 'Hind Vadodara', system-ui, sans-serif;
+  --font-hi: 'Hind', 'Hind Vadodara', 'Author', system-ui, sans-serif;
+
+  /* The page: the phone's own screen, or the device frame's (see the end) */
+  --app-h: 100dvh;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
 
   /* Spacing */
   --gutter: 16px;
-  --dock-h: 128px;
+  --dock-h: 92px; /* one row of 60px buttons plus the lip */
+  --lang-h: 50px; /* the language switch's row at the top of the dock (iteration 05) */
+}
+
+/* English chosen (iteration 07): everything set in the Indian-script stack
+   switches to Author, the Latin face, instead of Hind's Latin. */
+:root[lang='en'] {
+  --font-hi: var(--font);
 }
 
 /* Both guides set their colours, so a nested card never inherits the other's */
 [data-guide='lakshmi'] {
   --guide: var(--c-orange);
-  --guide-tint: #f5dcce;
+  --guide-strong: #d64b00;
+  --guide-tile: #fbe3d4;
+  --guide-tint: #ffede2;
+  --guide-edge: #ffb993;
+  --guide-text: #b23e00;
   --guide-ink: var(--c-ink);
 }
 
 [data-guide='gopal'] {
   --guide: var(--c-purple);
-  --guide-tint: #e3d7eb;
+  --guide-strong: var(--c-purple); /* 9.8:1 on white */
+  --guide-tile: #eadcf3;
+  --guide-tint: #f3e9fa;
+  --guide-edge: #cfa6eb;
+  --guide-text: var(--c-purple); /* 8.4:1 on the tint */
   --guide-ink: #ffffff;
 }
 
@@ -106,6 +142,7 @@ body {
 }
 
 [lang='hi'],
+[lang='gu'],
 .hi {
   font-family: var(--font-hi);
 }
@@ -163,6 +200,91 @@ img {
   border: 0;
 }
 
+/* ── Chunky controls ──────────────────────────────────────────────────────
+   One recipe for everything you can tap: a 2px edge, and a solid lip under it
+   in --lip-c. Pressing moves it down into the lip, so it feels pushed. */
+
+.btn,
+.mic,
+.side-btn,
+.tile,
+.option,
+.pin,
+.answer,
+.chip,
+.guide-card {
+  --lip-c: var(--line);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 var(--lip) 0 var(--lip-c);
+  transition-property: translate, box-shadow, background-color, border-color, color;
+  transition-duration: var(--dur-press);
+  transition-timing-function: ease-out;
+}
+
+:is(.btn--primary, .btn--secondary, .mic, .side-btn, .tile, .option, .pin, .answer, .chip, .guide-card):not(:disabled):active {
+  translate: 0 var(--lip);
+  box-shadow: 0 0 0 var(--lip-c);
+}
+
+/* Picked: the guide's colour, with a check. Colour is never the only cue. */
+.tile[aria-pressed='true'],
+.option[aria-pressed='true'],
+.option[aria-checked='true'],
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
+  --lip-c: var(--guide-edge);
+  background: var(--guide-tint);
+  border-color: var(--guide-edge);
+  color: var(--guide-text);
+}
+
+.check {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  background: var(--guide);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+[data-guide='lakshmi'] .check,
+.check {
+  color: #fff; /* 3.1:1 on orange, 9.8:1 on purple */
+}
+
+.check svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .check {
+    animation: check-in 300ms var(--ease-out) both;
+  }
+  @keyframes check-in {
+    from {
+      opacity: 0;
+      scale: 0.25;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check {
+    animation: check-fade 200ms ease-out both;
+  }
+  @keyframes check-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
 /* ── App frame: a phone-width column, full screen on a phone ───────────── */
 
 .app {
@@ -170,7 +292,7 @@ img {
   margin-inline: auto;
   width: 100%;
   max-width: 440px;
-  min-height: 100dvh;
+  min-height: var(--app-h);
   background: var(--bg);
   display: flex;
   flex-direction: column;
@@ -187,12 +309,8 @@ img {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
-  padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
-}
-
-.screen--nodock {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  min-height: var(--app-h);
+  padding-bottom: calc(var(--dock-h) + var(--lang-h) + var(--safe-b));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -208,13 +326,13 @@ img {
   }
 }
 
-/* ── Top bar ───────────────────────────────────────────────────────────── */
+/* ── Top bar: back, the progress bar, your details ─────────────────────── */
 
 .topbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 0;
+  padding: calc(8px + var(--safe-t)) 8px 0;
   min-height: 56px;
 }
 
@@ -222,14 +340,20 @@ img {
   flex: 1;
 }
 
+.topbar__gap {
+  width: 44px;
+  flex: none;
+}
+
 .icon-btn {
   position: relative;
+  flex: none;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   border-radius: var(--r-pill);
-  color: var(--text);
+  color: var(--icon-muted);
   transition-property: background-color, scale;
   transition-duration: var(--dur-fast);
   transition-timing-function: ease-out;
@@ -237,54 +361,71 @@ img {
 
 .icon-btn:not(:disabled):active {
   scale: 0.96;
-  background: oklch(0 0 0 / 0.08);
+  background: oklch(0 0 0 / 0.06);
 }
 
 .icon-btn svg {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.5;
 }
 
 .progress {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.progress__dot {
-  width: 8px;
-  height: 8px;
+  flex: 1;
+  height: 16px;
+  margin-inline: 4px;
   border-radius: var(--r-pill);
-  background: oklch(0 0 0 / 0.18);
-  transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  background: var(--line);
+  overflow: hidden;
 }
 
-.progress__dot[data-state='done'] {
-  background: var(--text);
+.progress__fill {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-width: 16px;
+  border-radius: inherit;
+  background: var(--action);
+  clip-path: inset(0 0 0 0 round 999px);
 }
 
-.progress__dot[data-state='now'] {
-  width: 24px;
-  background: var(--text);
+/* The light streak along the top of the fill */
+.progress__fill::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  inset-inline: 8px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: oklch(1 0 0 / 0.4);
 }
 
-/* ── Stage: the guide sits on the bottom edge of their colour panel ────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* The step just reached grows in, from where the last screen left it. */
+  .progress__fill {
+    animation: progress-grow 700ms var(--ease) 120ms backwards;
+  }
+  @keyframes progress-grow {
+    from {
+      clip-path: inset(0 var(--grow, 0%) 0 0 round 999px);
+    }
+  }
+}
+
+/* ── Stage: the guide on their colour tile, the bubble beside them ─────── */
 
 .stage {
   position: relative;
-  margin: 4px 8px 0;
-  padding: 16px 16px 0;
-  border-radius: var(--r-stage);
-  background: var(--guide-tint);
+  padding: 8px var(--gutter) 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: end;
-  column-gap: 4px;
-  transition: background-color var(--dur) var(--ease);
+  align-items: center;
+  column-gap: 14px;
 }
 
 .stage--duo {
   grid-template-columns: minmax(0, 1fr);
+  row-gap: 14px;
 }
 
 .guide {
@@ -304,6 +445,22 @@ img {
 .guide img {
   width: 100%;
   height: auto;
+}
+
+/* On the stage, the bust sits on the bottom edge of its own tile */
+.stage .guide {
+  align-self: center;
+  width: 100px;
+  padding: 10px 10px 0;
+  border-radius: var(--r-card);
+  background: var(--guide-tile);
+  overflow: hidden;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.stage .guide--sm {
+  width: 84px;
+  padding: 8px 8px 0;
 }
 
 /* While speaking, the guide breathes. Reduced motion keeps her still. */
@@ -327,81 +484,97 @@ img {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 4px;
-  margin-top: 4px;
+  gap: 12px;
 }
 
 .duo .guide {
-  width: 128px;
-  transition: opacity var(--dur) var(--ease);
+  width: 120px;
+}
+
+/* On shorter phones the two guides and the answers shrink a little, so all
+   three gender answers, including "Prefer not to say", stay above the dock. */
+@media (max-height: 880px) {
+  .duo .guide {
+    width: 100px;
+  }
+  .stage--duo ~ .body .option {
+    min-height: 68px;
+    padding-block: 6px;
+  }
 }
 
 .duo .guide[data-dim='true'] {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-/* The speech bubble */
+/* The speech bubble: white, a 2px edge, a tail toward whoever is talking */
 .bubble {
   position: relative;
-  align-self: center;
-  margin-bottom: 20px;
-  padding: 14px 16px 14px;
-  border-radius: 20px;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-tile);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
-  min-height: 72px;
+  min-height: 60px;
 }
 
 .bubble::before {
-  /* tail toward the guide */
+  /* Tail toward the guide: the square's left and bottom edges, turned 45° */
   content: '';
   position: absolute;
-  inset-inline-start: -7px;
-  bottom: 22px;
+  inset-inline-start: -9px;
+  top: 50%;
   width: 16px;
   height: 16px;
-  background: inherit;
-  border-radius: 3px;
+  margin-top: -8px;
+  background: var(--surface);
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  border-bottom-left-radius: 4px;
   rotate: 45deg;
 }
 
-.stage--duo .bubble {
-  margin: 0 0 4px;
+/* With both guides, the tail points down at whoever is speaking */
+.stage--duo .bubble::before {
+  inset-inline-start: calc(50% - 74px);
+  top: auto;
+  bottom: -9px;
+  margin-top: 0;
+  border-left: 0;
+  border-right: 2px solid var(--line);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 4px;
+  transition: inset-inline-start var(--dur) var(--ease);
 }
 
-.stage--duo .bubble::before {
-  inset-inline-start: calc(50% - 8px);
-  bottom: -7px;
+.stage--duo[data-guide='gopal'] .bubble::before {
+  inset-inline-start: calc(50% + 58px);
 }
 
 .bubble__hi {
   margin: 0;
   font-family: var(--font-hi);
-  font-size: 1.375rem; /* 22px; Hindi runs about 10% larger than the English */
+  font-size: 1.3125rem; /* 21px; Hindi runs about 10% larger than the English */
   line-height: 1.45;
   font-weight: 500;
   text-wrap: pretty;
 }
 
-.bubble__en {
-  margin: 4px 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
 .bubble__replay {
   position: absolute;
-  inset-inline-end: 4px;
-  top: 4px;
+  inset-inline-end: 2px;
+  top: 2px;
   width: 40px;
   height: 40px;
-  color: var(--text-muted);
+  color: var(--guide-strong);
 }
 
-.bubble--has-replay .bubble__hi,
-.bubble--has-replay .bubble__en {
+.bubble__replay svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+.bubble--has-replay .bubble__hi {
   padding-inline-end: 28px;
 }
 
@@ -412,6 +585,7 @@ img {
   height: 12px;
   margin-inline-start: 6px;
   vertical-align: middle;
+  color: var(--guide-strong);
 }
 
 .speaking-bars span {
@@ -453,7 +627,7 @@ img {
 
 .body {
   flex: 1;
-  padding: 16px var(--gutter) 24px;
+  padding: 18px var(--gutter) 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -466,33 +640,27 @@ img {
   font-size: 0.9375rem;
 }
 
-/* The answer the guide heard, shown as a big chip to tap and change */
+/* The answer the guide heard: a big picked card to tap and change */
 .answer {
+  --lip-c: var(--guide-edge);
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 12px 16px 20px;
-  border-radius: var(--r-card);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  text-align: start;
   width: 100%;
-  transition-property: scale;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
-}
-
-.answer:active {
-  scale: 0.98;
+  padding: 14px 12px 14px 20px;
+  border-color: var(--guide-edge);
+  border-radius: var(--r-card);
+  background: var(--guide-tint);
+  text-align: start;
 }
 
 .answer__value {
   flex: 1;
   min-width: 0;
   font-family: var(--font-hi);
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
@@ -503,14 +671,15 @@ img {
   align-items: center;
   gap: 2px;
   min-width: 56px;
-  font-size: 0.8125rem;
-  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--guide-text);
 }
 
 .answer__edit svg {
   width: 22px;
   height: 22px;
-  color: var(--text);
+  stroke-width: 2.5;
 }
 
 .live {
@@ -518,9 +687,9 @@ img {
   margin: 0;
   text-align: center;
   font-family: var(--font-hi);
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -530,7 +699,7 @@ img {
   color: var(--text-muted);
 }
 
-/* Typed input */
+/* Typed input: a stronger edge, since a field's boundary must read (3:1) */
 .field {
   display: flex;
   flex-direction: column;
@@ -543,22 +712,22 @@ img {
 }
 
 .field__label .hi {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .field__input {
   width: 100%;
-  min-height: 60px;
+  min-height: 62px;
   padding: 12px 16px;
   border: 2px solid var(--line-control);
-  border-radius: 16px;
+  border-radius: var(--r-tile);
   background: var(--surface);
   font-family: var(--font-hi);
   font-size: 1.5rem; /* never under 16px, so iOS doesn't zoom */
   line-height: 1.3;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -570,8 +739,9 @@ img {
 
 .field__error {
   margin: 0;
-  color: #a3001f;
+  color: var(--danger);
   font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
@@ -579,68 +749,78 @@ img {
 .btn {
   position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
   min-height: 60px;
   padding: 8px 20px;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-btn);
   text-align: center;
-  transition-property: scale, background-color, box-shadow;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
-}
-
-.btn:not(:disabled):active {
-  scale: 0.96;
 }
 
 .btn__hi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-family: var(--font-hi);
   font-size: 1.3125rem;
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.btn__en {
-  font-size: 0.8125rem;
-  line-height: 1.2;
-  font-weight: 500;
-  opacity: 0.8;
+.btn__hi svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  stroke-width: 3;
 }
 
 .btn--primary {
+  --lip-c: var(--action-lip);
   background: var(--action);
+  border-color: var(--action);
   color: var(--action-ink);
 }
 
 .btn--secondary {
-  background: var(--surface);
   color: var(--text);
-  box-shadow: inset 0 0 0 2px var(--text);
 }
 
 .btn--quiet {
   min-height: 44px;
   padding: 6px 14px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
   color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: from-font;
-  text-underline-offset: 3px;
+  transition-property: scale;
+  transition-duration: var(--dur-fast);
+}
+
+.btn--quiet:not(:disabled):active {
+  scale: 0.96;
 }
 
 .btn--quiet .btn__hi {
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .btn--block {
   width: 100%;
 }
 
+/* Disabled: flat on the well, no lip. Its words still read (4.9:1), because
+   some of them are the instruction ("Pick at least one"). */
 .btn:disabled {
-  opacity: 0.4;
+  --lip-c: transparent;
+  background: var(--well);
+  border-color: var(--well);
+  box-shadow: none;
+  color: var(--disabled-ink);
   cursor: not-allowed;
 }
 
@@ -662,156 +842,162 @@ img {
   bottom: 0;
   margin-inline: auto;
   max-width: 440px;
-  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, var(--bg) 78%, oklch(0.965 0 0 / 0));
+  padding: 10px var(--gutter) calc(14px + var(--lip) + var(--safe-b));
+  background: var(--bg);
+  border-top: 2px solid var(--line);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: flex-end;
   justify-content: center;
-  gap: 12px;
-  min-height: var(--dock-h);
+  gap: 10px 12px;
+  min-height: calc(var(--dock-h) + var(--lang-h));
 }
 
 .dock--split > .btn {
   flex: 1;
 }
 
-.dock__side {
-  width: 72px;
-  display: flex;
-  justify-content: center;
+/* Three in a row (No, the mic, Yes on the proof question): tighter, so
+   "हाँ, किया है" stays on one line */
+.dock--split:has(.mic) > .btn {
+  padding-inline: 10px;
+}
+
+.dock--split:has(.mic) .btn__hi {
+  font-size: 1.125rem;
 }
 
 /* ── The mic ──────────────────────────────────────────────────────────── */
 
+/* Wide, with its word inside, where speaking is the main way to answer */
 .mic {
-  display: flex;
-  flex-direction: column;
+  --lip-c: var(--action-lip);
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  border-radius: var(--r-btn);
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-ink);
 }
 
-.mic__btn {
-  position: relative;
-  width: 76px;
-  height: 76px;
-  border-radius: var(--r-pill);
-  background: var(--action);
-  color: var(--action-ink);
+.mic--wide {
+  flex: 1;
+  padding: 8px 18px;
+}
+
+/* Square, beside the main button, where picking is the main way */
+.mic--quiet {
+  --lip-c: var(--line);
+  flex: none;
+  width: 60px;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.mic__icon {
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 0 oklch(0 0 0 / 0.12), 0 8px 20px oklch(0.7 0.16 75 / 0.35);
-  transition-property: scale, box-shadow;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
 }
 
-.mic__btn:not(:disabled):active {
-  scale: 0.96;
+.mic__icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.5;
 }
 
-.mic__btn svg {
-  width: 32px;
-  height: 32px;
+.mic__label {
+  font-family: var(--font-hi);
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: start;
 }
 
-.mic__btn--quiet {
-  width: 60px;
-  height: 60px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 2px var(--text);
+/* Listening: the guide's colour, a stop icon, and a ring that breathes out */
+.mic[data-state='listening'] {
+  --lip-c: var(--guide-edge);
+  background: var(--guide-tint);
+  border-color: var(--guide);
+  color: var(--guide-text);
 }
 
-.mic__btn--quiet svg {
-  width: 26px;
-  height: 26px;
+.mic[data-state='listening'] .mic__label {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.mic__btn[data-state='listening']::before,
-.mic__btn[data-state='listening']::after {
+.mic[data-state='listening']::after {
   content: '';
   position: absolute;
-  inset: -8px;
-  border-radius: inherit;
-  border: 3px solid var(--action);
+  inset: -6px;
+  border-radius: 20px;
+  border: 3px solid var(--guide);
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mic__btn[data-state='listening']::before,
-  .mic__btn[data-state='listening']::after {
-    animation: ring 1.6s linear infinite;
+  .mic[data-state='listening']::after {
+    animation: mic-ring 1.4s linear infinite;
   }
-  .mic__btn[data-state='listening']::after {
-    animation-delay: -0.8s;
+  .mic--quiet[data-state='listening']::after {
+    animation-name: mic-ring-square;
   }
-  @keyframes ring {
+  @keyframes mic-ring {
     from {
-      opacity: 0.9;
-      transform: scale(0.9);
+      opacity: 0.8;
+      transform: scale(1);
     }
     to {
       opacity: 0;
-      transform: scale(1.45);
+      transform: scale(1.03, 1.25);
+    }
+  }
+  @keyframes mic-ring-square {
+    from {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.3);
     }
   }
 }
 
-.mic__label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.2;
-  min-height: 2.4em;
-}
-
-.mic__label .hi {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.mic__label .en {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-
 .side-btn {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-width: 64px;
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  line-height: 1.2;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 60px;
+  padding: 8px 16px;
+  border-radius: var(--r-btn);
+  color: var(--text);
 }
 
 .side-btn__icon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--r-pill);
   display: grid;
   place-items: center;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: inset 0 0 0 2px oklch(0 0 0 / 0.14);
-  transition-property: scale;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
-}
-
-.side-btn:active .side-btn__icon {
-  scale: 0.96;
 }
 
 .side-btn__icon svg {
   width: 24px;
   height: 24px;
+  stroke-width: 2.5;
 }
 
-.side-btn .hi {
-  font-size: 0.9375rem;
-  color: var(--text);
-  font-weight: 500;
+.side-btn__text {
+  font-family: var(--font-hi);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 /* ── Picture choices ──────────────────────────────────────────────────── */
@@ -819,7 +1005,7 @@ img {
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px 10px;
 }
 
 .tile {
@@ -827,19 +1013,10 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 6px 10px;
+  gap: 6px;
+  padding: 12px 4px 10px;
   border-radius: var(--r-tile);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
   text-align: center;
-  transition-property: scale, box-shadow, background-color;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
-}
-
-.tile:active {
-  scale: 0.96;
 }
 
 .tile svg.picture {
@@ -849,48 +1026,16 @@ img {
 
 .tile__hi {
   font-family: var(--font-hi);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
   text-wrap: balance;
-}
-
-.tile__en {
-  font-size: 0.75rem;
-  line-height: 1.25;
-  color: var(--text-muted);
-  text-wrap: balance;
-}
-
-.tile[aria-pressed='true'],
-.option[aria-pressed='true'],
-.option[aria-checked='true'] {
-  background: var(--action-soft);
-  box-shadow: inset 0 0 0 3px var(--text);
-}
-
-.check {
-  position: absolute;
-  top: 6px;
-  inset-inline-end: 6px;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--r-pill);
-  background: var(--text);
-  color: var(--action);
-  display: grid;
-  place-items: center;
-}
-
-.check svg {
-  width: 16px;
-  height: 16px;
 }
 
 .options {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .option {
@@ -899,25 +1044,16 @@ img {
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 84px;
-  padding: 10px 16px 10px 12px;
+  min-height: 76px;
+  padding: 8px 16px 8px 10px;
   border-radius: var(--r-tile);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
   text-align: start;
-  transition-property: scale, box-shadow, background-color;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
-}
-
-.option:active {
-  scale: 0.98;
 }
 
 .option svg.picture {
   flex: none;
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
 }
 
 .option__text {
@@ -930,11 +1066,11 @@ img {
   font-family: var(--font-hi);
   font-size: 1.25rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .option__en {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--text-muted);
 }
 
@@ -947,46 +1083,28 @@ img {
 .sub {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 4px 4px 8px 86px;
+  gap: 10px 8px;
+  padding: 12px 4px 4px 72px;
 }
 
 .chip {
+  --lip: 3px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
   padding: 6px 14px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1.5px var(--line-control);
+  border-radius: 12px;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
-  transition-property: scale, background-color;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
-}
-
-.chip:active {
-  scale: 0.96;
-}
-
-.chip[aria-pressed='true'],
-.chip[aria-checked='true'] {
-  background: var(--text);
-  color: #fff;
-  box-shadow: none;
-}
-
-.chip[aria-pressed='true'] svg,
-.chip[aria-checked='true'] svg {
-  color: var(--action);
 }
 
 .chip svg {
   width: 16px;
   height: 16px;
+  stroke-width: 3;
+  color: var(--guide-strong);
 }
 
 /* ── Guide picker cards ───────────────────────────────────────────────── */
@@ -1004,15 +1122,11 @@ img {
   align-items: center;
   border-radius: var(--r-card);
   overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  transition-property: scale, box-shadow;
-  transition-duration: var(--dur-fast);
-  transition-timing-function: ease-out;
 }
 
-.guide-card:active {
-  scale: 0.97;
+.guide-card[aria-pressed='true'] {
+  --lip-c: var(--guide-strong);
+  border-color: var(--guide);
 }
 
 .guide-card__art {
@@ -1036,29 +1150,20 @@ img {
 }
 
 .guide-card__name .hi {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.3125rem;
+  font-weight: 700;
 }
 
 .guide-card__name .en {
-  font-size: 0.8125rem;
-  opacity: 0.85;
-}
-
-.guide-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.guide-card[aria-pressed='true']::after {
-  box-shadow: inset 0 0 0 4px var(--c-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.9;
 }
 
 .guide-card .check {
   z-index: 1;
+  top: 8px;
+  inset-inline-end: 8px;
 }
 
 .sheet .guide-card__art .guide {
@@ -1068,16 +1173,16 @@ img {
 /* ── Welcome ──────────────────────────────────────────────────────────── */
 
 .welcome {
-  min-height: 100dvh;
+  min-height: var(--app-h);
   display: flex;
   flex-direction: column;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(16px + var(--safe-b));
 }
 
+/* Full-bleed Lokal yellow, like a splash, with the guides on its edge */
 .welcome__panel {
-  margin: 0 8px;
-  padding: 28px 20px 0;
-  border-radius: var(--r-stage);
+  padding: calc(36px + var(--safe-t)) 20px 0;
+  border-radius: 0 0 32px 32px;
   background: var(--action);
   display: flex;
   flex-direction: column;
@@ -1089,23 +1194,17 @@ img {
 .wordmark {
   margin: 0;
   font-family: var(--font-hi);
-  font-size: 3.5rem;
-  line-height: 1.1;
-  font-weight: 600;
+  font-size: 4rem;
+  line-height: 1.05;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .wordmark__sub {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-family: var(--font-hi);
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.wordmark__en {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 1.3125rem;
+  font-weight: 600;
 }
 
 .welcome__duo {
@@ -1113,11 +1212,11 @@ img {
   align-items: flex-end;
   justify-content: center;
   gap: 0;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .welcome__duo .guide {
-  width: 150px;
+  width: 158px;
 }
 
 .welcome__body {
@@ -1125,25 +1224,16 @@ img {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 24px 20px 0;
+  padding: 26px 20px 0;
 }
 
 .promise {
   margin: 0;
   font-family: var(--font-hi);
-  font-size: 1.5rem;
-  line-height: 1.4;
-  font-weight: 500;
+  font-size: 1.625rem;
+  line-height: 1.35;
+  font-weight: 700;
   text-wrap: balance;
-}
-
-.promise__en {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font);
-  font-size: 1rem;
-  color: var(--text-muted);
-  font-weight: 400;
 }
 
 .fineprint {
@@ -1153,26 +1243,24 @@ img {
   color: var(--text-muted);
 }
 
-.fineprint .hi {
-  display: block;
-  font-size: 0.9375rem;
-  color: var(--text);
-}
-
 .welcome__foot {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.welcome__lang {
+  align-self: flex-start;
 }
 
 /* ── Job card ─────────────────────────────────────────────────────────── */
 
 .jobs {
-  min-height: 100dvh;
+  min-height: var(--app-h);
   display: flex;
   flex-direction: column;
-  padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--dock-h) + var(--lang-h) + var(--safe-b));
   background: var(--bg);
 }
 
@@ -1180,61 +1268,54 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px;
+  padding: calc(8px + var(--safe-t)) 8px 10px;
 }
 
+/* The guide's line, small: her face on her tile and a bordered bubble */
 .mini-bubble {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 4px;
-  border-radius: var(--r-pill);
-  background: var(--guide-tint);
-  min-height: 48px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 14px 4px 4px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-tile);
+  background: var(--surface);
 }
 
 .mini-bubble__face {
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: var(--r-pill);
-  background: var(--guide);
+  border-radius: 10px;
+  background: var(--guide-tile);
   overflow: hidden;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
 }
 
 .mini-bubble__face img {
-  width: 58px;
+  width: 40px;
+  height: auto;
   max-width: none;
-  margin-top: -7px;
+  margin-top: 3px;
 }
 
 .mini-bubble__text {
   min-width: 0;
   font-family: var(--font-hi);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.3;
-  font-weight: 500;
-}
-
-.mini-bubble__text .en {
-  display: block;
-  font-family: var(--font);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--text-on-tint);
+  font-weight: 600;
 }
 
 .card {
   position: relative;
-  margin: 0 8px;
+  margin: 0 12px;
+  border: 2px solid var(--line);
   border-radius: var(--r-card);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 var(--lip) 0 var(--line);
   overflow: hidden;
   touch-action: pan-x;
 }
@@ -1257,7 +1338,9 @@ img {
 
 .reel {
   position: relative;
-  height: min(52dvh, 440px);
+  /* Leaves pay, distance and hours above the dock on a 812px phone, now the
+     dock also carries the language switch (iteration 05). */
+  height: min(calc(var(--app-h) * 0.42), 400px);
   background: var(--c-night);
   overflow: hidden;
 }
@@ -1305,12 +1388,12 @@ img {
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  border-radius: var(--r-pill);
+  border-radius: 8px;
   background: oklch(0 0 0 / 0.62);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1334,6 +1417,10 @@ img {
   background: oklch(0 0 0 / 0.5);
 }
 
+.reel__controls .icon-btn svg {
+  stroke-width: 2;
+}
+
 .reel__say {
   position: absolute;
   inset-inline-start: 16px;
@@ -1341,14 +1428,14 @@ img {
   max-width: calc(100% - 128px);
   color: #fff;
   font-family: var(--font-hi);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.35;
-  font-weight: 500;
+  font-weight: 600;
   text-shadow: 0 1px 2px oklch(0 0 0 / 0.5);
 }
 
 .details {
-  padding: 16px 16px 12px;
+  padding: 14px 16px 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1362,14 +1449,14 @@ img {
 
 .employer {
   margin: 0;
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .employer__hi {
   font-family: var(--font-hi);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   color: var(--text-muted);
   font-weight: 500;
 }
@@ -1385,9 +1472,9 @@ img {
   align-items: center;
   gap: 4px;
   padding: 3px 10px 3px 6px;
-  border-radius: var(--r-pill);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -1411,6 +1498,11 @@ img {
   color: #8a0040;
 }
 
+.badge--applied {
+  background: var(--guide-tint);
+  color: var(--guide-text);
+}
+
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1431,6 +1523,7 @@ img {
   height: 22px;
   margin-top: 2px;
   color: var(--text-muted);
+  stroke-width: 2.25;
 }
 
 .fact dt {
@@ -1449,13 +1542,8 @@ img {
 }
 
 .fact .hi {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 600;
-}
-
-.fact .en {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
 }
 
 .fact--pay {
@@ -1463,8 +1551,8 @@ img {
 }
 
 .pay {
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 2rem;
+  font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: -0.01em;
@@ -1482,7 +1570,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
   margin-top: 4px;
   padding-top: 4px;
 }
@@ -1494,7 +1582,7 @@ img {
   min-height: 44px;
   padding: 4px 8px;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -1508,21 +1596,13 @@ img {
 }
 
 .sample-note {
-  margin: 8px 16px 0;
+  margin: 10px 16px 0;
   text-align: center;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
 
-.yesno .btn {
-  min-height: 64px;
-}
-
-.yesno .btn__hi {
-  font-size: 1.5rem;
-}
-
-/* ── Proof and celebration ────────────────────────────────────────────── */
+/* ── Proof ────────────────────────────────────────────────────────────── */
 
 .proof-grid {
   display: grid;
@@ -1544,89 +1624,263 @@ img {
   align-items: center;
   gap: 12px;
   padding: 12px;
+  border: 2px solid var(--line);
   border-radius: var(--r-tile);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
 }
 
 .proof-preview img,
 .proof-preview video {
   width: 72px;
   height: 72px;
-  border-radius: 12px;
+  border-radius: 10px;
   object-fit: cover;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
 }
 
+/* ── Congratulations (iteration 08: a celebration) ────────────────────── */
+
 .celebrate {
-  margin: 4px 8px 0;
-  padding: 24px 16px 0;
-  border-radius: var(--r-stage);
-  background: var(--guide-tint);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  overflow: hidden;
+  padding: calc(40px + var(--safe-t)) 20px 0;
+}
+
+/* The guide on a big tile, sparkles around her, the green seal on her corner */
+.celebrate__art {
+  position: relative;
+  padding: 16px 18px 0;
+  border-radius: 28px;
+  background: var(--guide-tile);
+}
+
+.celebrate__art .guide {
+  width: 150px;
 }
 
 .celebrate__seal {
-  width: 64px;
-  height: 64px;
+  position: absolute;
+  inset-inline-end: -14px;
+  bottom: -12px;
+  width: 58px;
+  height: 58px;
   border-radius: var(--r-pill);
   background: var(--verified-icon);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 6px oklch(1 0 0 / 0.7);
+  border: 4px solid var(--bg);
 }
 
 .celebrate__seal svg {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .celebrate__seal {
-    animation: seal-in 520ms var(--ease) 120ms both;
-  }
-  @keyframes seal-in {
-    from {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-  }
+.spark {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+
+.spark--1 {
+  top: -10px;
+  inset-inline-start: -30px;
+  width: 30px;
+  height: 30px;
+  color: var(--c-yellow);
+}
+
+.spark--2 {
+  top: 34px;
+  inset-inline-end: -38px;
+  color: var(--c-magenta);
+}
+
+.spark--3 {
+  bottom: 36px;
+  inset-inline-start: -36px;
+  width: 18px;
+  height: 18px;
+  color: var(--c-purple);
+}
+
+.spark--4 {
+  top: -18px;
+  inset-inline-end: 6px;
+  width: 16px;
+  height: 16px;
+  color: var(--c-orange);
 }
 
 .celebrate__title {
-  margin: 14px 0 0;
+  margin: 26px 0 0;
   font-family: var(--font-hi);
-  font-size: 1.875rem;
-  line-height: 1.25;
-  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--guide-strong);
   text-wrap: balance;
 }
 
 .celebrate__line {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-hi);
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
+  font-weight: 500;
   text-wrap: balance;
 }
 
-.celebrate__en {
-  margin: 4px 0 0;
-  font-size: 0.9375rem;
-  color: var(--text-on-tint);
+/* The job they said Haan to, as three tiles in Lokal's spectrum, each
+   labelled by an icon in its band */
+.stats {
+  list-style: none;
+  margin: 22px var(--gutter) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--stat);
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.stat__band {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  background: var(--stat);
+  color: var(--stat-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.stat__band svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
+.stat__value {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 10px 6px 12px;
+  font-family: var(--font-hi);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: center;
   text-wrap: balance;
 }
 
-.celebrate .guide {
-  margin-top: 12px;
-  align-self: center;
+.stat--pay {
+  --stat: var(--c-yellow);
+  --stat-ink: var(--c-ink);
 }
+
+.stat--where {
+  --stat: var(--c-magenta);
+  --stat-ink: #fff; /* 5.7:1 */
+}
+
+.stat--hours {
+  --stat: var(--c-purple);
+  --stat-ink: #fff; /* 9.8:1 */
+}
+
+/* An infrequent moment, so it gets the expressive entrance: the guide, the
+   words, then the tiles, 100ms apart. The sparkles twinkle a few times and
+   stop. Reduced motion keeps everything still. */
+@media (prefers-reduced-motion: no-preference) {
+  .screen--celebrate > .celebrate,
+  .screen--celebrate > .stats,
+  .screen--celebrate > .body {
+    animation: none;
+  }
+  .celebrate__art,
+  .celebrate__title,
+  .celebrate__line,
+  .stats > li,
+  .screen--celebrate .body {
+    animation: rise-in 300ms ease-out backwards;
+  }
+  .celebrate__art {
+    animation-name: pop-in;
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease);
+  }
+  .celebrate__title {
+    animation-delay: 100ms;
+  }
+  .celebrate__line {
+    animation-delay: 160ms;
+  }
+  .stats > li:nth-child(1) {
+    animation-delay: 260ms;
+  }
+  .stats > li:nth-child(2) {
+    animation-delay: 360ms;
+  }
+  .stats > li:nth-child(3) {
+    animation-delay: 460ms;
+  }
+  .screen--celebrate .body {
+    animation-delay: 560ms;
+  }
+  .celebrate__seal {
+    animation: check-in 360ms var(--ease-out) 320ms backwards;
+  }
+  .spark {
+    animation: twinkle 1.4s ease-in-out 3 backwards;
+  }
+  .spark--2 {
+    animation-delay: 0.25s;
+  }
+  .spark--3 {
+    animation-delay: 0.5s;
+  }
+  .spark--4 {
+    animation-delay: 0.75s;
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(12px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(12px);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.35;
+      scale: 0.6;
+    }
+  }
+}
+
+/* ── Lists of things already said ─────────────────────────────────────── */
 
 .summary {
   margin: 0;
@@ -1642,9 +1896,9 @@ img {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-tile);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
 }
 
 .summary li svg {
@@ -1662,8 +1916,8 @@ img {
   margin: auto auto 0;
   width: 100%;
   max-width: 440px;
-  max-height: 88dvh;
-  border-radius: 28px 28px 0 0;
+  max-height: calc(var(--app-h) * 0.88);
+  border-radius: 24px 24px 0 0;
   background: var(--bg);
   color: var(--text);
   overscroll-behavior: contain;
@@ -1686,17 +1940,17 @@ img {
 }
 
 .sheet__inner {
-  padding: 8px var(--gutter) calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: 8px var(--gutter) calc(20px + var(--safe-b));
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .sheet__grab {
   width: 40px;
   height: 5px;
   border-radius: var(--r-pill);
-  background: oklch(0 0 0 / 0.2);
+  background: var(--line);
   margin: 4px auto 0;
 }
 
@@ -1709,8 +1963,8 @@ img {
 .sheet__title {
   margin: 0;
   font-family: var(--font-hi);
-  font-size: 1.375rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .sheet__section {
@@ -1721,13 +1975,15 @@ img {
 
 .sheet__label {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
-.danger {
-  color: #a3001f;
-  box-shadow: inset 0 0 0 2px #a3001f;
+.btn.danger {
+  --lip-c: var(--danger-edge);
+  border-color: var(--danger-edge);
+  color: var(--danger);
 }
 
 .about {
@@ -1737,21 +1993,578 @@ img {
   color: var(--text-muted);
 }
 
-/* Hover styles only where the pointer can hover */
+/* ── Iterations 05 and 07: the language switch ───────────────────────── */
+
+/* All three languages in view, each in its own script, so whoever needs one
+   can read it. Compact and to the side, so it's on every screen without
+   competing with the one main action. */
+.lang-switch {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--well);
+}
+
+.lang-switch__opt {
+  position: relative;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 11px;
+  color: var(--text-muted); /* 5.4:1 on the well */
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition-property: background-color, color, scale;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: ease-out;
+}
+
+/* Each script in its own face, whatever language the page is in */
+.lang-switch__opt[lang='hi'],
+.lang-switch__opt[lang='gu'] {
+  font-family: 'Hind', 'Hind Vadodara', system-ui, sans-serif;
+}
+.lang-switch__opt[lang='en'] {
+  font-family: 'Author', system-ui, sans-serif;
+}
+
+/* A 44px-tall hit area around each 34px option */
+.lang-switch__opt::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+.lang-switch__opt:active {
+  scale: 0.96;
+}
+
+.lang-switch__opt[aria-checked='true'] {
+  background: var(--text);
+  color: #fff;
+}
+
+.dock--slim {
+  min-height: 0;
+}
+
+.screen--slimdock {
+  padding-bottom: calc(var(--lang-h) + 32px + var(--safe-b));
+}
+
+/* Its own row at the top of the dock, inside the dock's band, so it never sits
+   over the screen's content or beside an answer someone means to tap. */
+.dock__langrow {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ── Iteration 03: "pick as many as you like" ────────────────────────── */
+
+.many-hint {
+  align-self: center;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  border-radius: var(--r-pill);
+  background: var(--guide-tint);
+  color: var(--guide-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Two overlapping "picked" checks, as on the tiles, to say "more than one" */
+.many-hint__icons {
+  flex: none;
+  display: inline-flex;
+}
+
+.many-hint__icons svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: var(--r-pill);
+  background: var(--guide);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--guide-tint);
+}
+
+.many-hint__icons svg + svg {
+  margin-inline-start: -9px;
+}
+
+/* ── Iteration 04: the shelf ──────────────────────────────────────────── */
+
+.shelf__count {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* Iteration 09: two columns of tall cards, like pins, instead of a list of
+   rows. The photo is what the eye meets first; under it only the pay, the work
+   and how far. The two cards in a row line up and share a height, so the
+   photos sit side by side (the owner chose this over a staggered column). */
+.pins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  align-items: stretch;
+}
+
+.pins > li {
+  display: flex;
+}
+
+.pin {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  text-align: start;
+}
+
+.pin__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: var(--c-night);
+}
+
+.pin__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pin__tag {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+}
+
+.pin__verified {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.25);
+}
+
+.pin__verified svg {
+  width: 22px;
+  height: 22px;
+  color: var(--verified-icon);
+}
+
+/* The type of work as a picture, on the photo's corner */
+.pin__skill {
+  position: absolute;
+  inset-inline-start: 8px;
+  bottom: 8px;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.25);
+}
+
+.pin__skill svg.picture {
+  width: 36px;
+  height: 36px;
+}
+
+.pin__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+
+.pin__pay {
+  font-size: 1.375rem;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pin__pay small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pin__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-hi);
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.pin__where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.pin__where svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.tag--near {
+  background: var(--action);
+  color: var(--action-ink);
+  font-family: var(--font-hi);
+  font-weight: 700;
+}
+
+.tag--applied {
+  background: var(--verified-soft);
+  color: var(--verified-text);
+  font-family: var(--font-hi);
+  font-weight: 700;
+}
+
+.tag--applied svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/* Widening the search sits after the list, not in the dock: the shelf's one
+   main action is opening a job. */
+.shelf__more {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shelf__more .btn {
+  min-height: 54px;
+}
+
+/* Moving between jobs on the card: the next one rises from below, the
+   previous one comes down from above. */
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-enter='next'] {
+    animation: card-from-below var(--dur) var(--ease) backwards;
+  }
+  .card[data-enter='prev'] {
+    animation: card-from-above var(--dur) var(--ease) backwards;
+  }
+  @keyframes card-from-below {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
+  @keyframes card-from-above {
+    from {
+      opacity: 0;
+      transform: translateY(-32px);
+    }
+  }
+}
+
+/* ── Iteration 01: optional proof of skill ───────────────────────────── */
+
+.optional-tag {
+  align-self: center;
+  margin: 0;
+  padding: 3px 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.skip-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Hover, only where the pointer can hover ─────────────────────────── */
+
 @media (hover: hover) and (pointer: fine) {
-  .tile:hover,
-  .option:hover,
-  .guide-card:hover {
-    box-shadow: var(--shadow-lift);
+  :is(.btn--secondary, .side-btn, .mic--quiet, .tile, .option, .pin, .chip, .guide-card):not([aria-pressed='true']):not([aria-checked='true']):not(:disabled):hover {
+    background: #f7f7f7;
   }
-  .tile[aria-pressed='true']:hover,
-  .option[aria-pressed='true']:hover {
-    box-shadow: inset 0 0 0 3px var(--text), var(--shadow-lift);
+  .btn--primary:not(:disabled):hover,
+  .mic--wide:not([data-state='listening']):hover {
+    background: var(--action-hover);
+    border-color: var(--action-hover);
   }
-  .btn--primary:hover {
-    background: #ffbe24;
+  .lang-switch__opt[aria-checked='false']:hover {
+    color: var(--text);
+    background: oklch(0 0 0 / 0.05);
   }
   .icon-btn:hover {
-    background: oklch(0 0 0 / 0.06);
+    background: oklch(0 0 0 / 0.05);
+  }
+}
+
+/* ── Iteration 07: English sizes ─────────────────────────────────────────
+   The big labels are sized for Devanagari and Gujarati, which run about 10%
+   larger than Latin at the same reading size (APP_HANDOFF section 11). In
+   English they step down by that much, so "Yes, that's right" fits a button. */
+:root[lang='en'] .btn__hi,
+:root[lang='en'] .mic__label {
+  font-size: 1.1875rem;
+}
+:root[lang='en'] .bubble__hi {
+  font-size: 1.1875rem;
+}
+:root[lang='en'] .option__hi {
+  font-size: 1.125rem;
+}
+:root[lang='en'] .tile__hi {
+  font-size: 0.9375rem;
+}
+:root[lang='en'] .promise {
+  font-size: 1.5rem;
+}
+:root[lang='en'] .celebrate__title {
+  font-size: 1.75rem;
+}
+
+/* ── Device frame (presentation only) ─────────────────────────────────────
+   On a laptop or projector the app sits inside an Android phone: a dark body
+   with a thin rim, a punch-hole camera, a status bar, the gesture bar and side
+   buttons. On a phone (touch, or a narrow window) the wrappers disappear and
+   the app is full screen, as before. The sizes match Device.tsx. */
+
+.device,
+.device__screen,
+.device__scroll {
+  display: contents;
+}
+
+.device__status,
+.device__gesture {
+  display: none;
+}
+
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+  :root {
+    --screen-w: 384px;
+    --screen-h: 832px;
+    --screen-r: 38px;
+    --bezel: 12px;
+    --status-h: 30px;
+    /* Inside the frame, the page is the phone's screen */
+    --app-h: var(--screen-h);
+    --safe-t: var(--status-h);
+    --safe-b: 18px; /* room for the gesture bar */
+  }
+
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(120% 80% at 50% 0%, #303030, var(--c-night) 70%);
+  }
+
+  .device {
+    zoom: var(--device-zoom, 1);
+    position: relative;
+    display: block;
+    padding: var(--bezel);
+    border-radius: calc(var(--screen-r) + var(--bezel));
+    background: #0f0f10;
+    box-shadow:
+      inset 0 0 0 2px #3b3b3e,
+      inset 0 0 0 4px #0f0f10,
+      0 0 0 1px #000,
+      0 40px 90px oklch(0 0 0 / 0.55),
+      0 12px 24px oklch(0 0 0 / 0.35);
+  }
+
+  /* Power and volume keys on the right edge */
+  .device::before,
+  .device::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: -4px;
+    width: 4px;
+    border-radius: 0 3px 3px 0;
+    background: #2a2a2d;
+  }
+
+  .device::before {
+    top: 168px;
+    height: 64px;
+  }
+
+  .device::after {
+    top: 256px;
+    height: 108px;
+  }
+
+  /* The screen holds the app's fixed dock (a transform makes it the containing
+     block) and doesn't scroll itself; its child does. */
+  .device__screen {
+    position: relative;
+    display: block;
+    width: var(--screen-w);
+    height: var(--screen-h);
+    border-radius: var(--screen-r);
+    overflow: hidden;
+    background: var(--bg);
+    transform: translateZ(0);
+  }
+
+  .device__scroll {
+    display: block;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .device__scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .device__status {
+    position: absolute;
+    z-index: 30;
+    inset: 0 0 auto;
+    height: var(--status-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 22px 0 26px;
+    background: var(--bg);
+    color: var(--c-ink);
+    font-family: 'Author', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Edge to edge on the yellow welcome screen */
+  .device__screen:has(.welcome) .device__status {
+    background: var(--action);
+  }
+
+  .device__camera {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    margin-left: -7.5px;
+    border-radius: 50%;
+    background: #0b0b0c;
+    box-shadow: inset 0 0 0 3px #1d1d20;
+  }
+
+  .device__icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .device__gesture {
+    position: absolute;
+    z-index: 30;
+    display: block;
+    bottom: 7px;
+    left: 50%;
+    width: 108px;
+    height: 4px;
+    margin-left: -54px;
+    border-radius: 4px;
+    background: oklch(0 0 0 / 0.8);
+    pointer-events: none;
+  }
+
+  .app {
+    max-width: none;
+    min-height: var(--app-h);
+    box-shadow: none;
+  }
+
+  .dock {
+    max-width: none;
+  }
+
+  /* The settings sheet opens in the top layer, outside the frame, so it's
+     placed over the phone's screen: the dim layer is the dialog itself, the
+     sheet its child, both inside the screen's rounded corners. */
+  .sheet {
+    inset: 0;
+    margin: auto;
+    width: var(--screen-w);
+    height: var(--screen-h);
+    max-width: none;
+    max-height: none;
+    border-radius: var(--screen-r);
+    background: oklch(0 0 0 / 0.45);
+    overflow: hidden;
+  }
+
+  .sheet[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .sheet::backdrop {
+    background: transparent;
+  }
+
+  .sheet__inner {
+    max-height: 88%;
+    overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    background: var(--bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet[open] {
+      animation: sheet-dim 240ms ease-out both;
+    }
+    .sheet[open] .sheet__inner {
+      animation: sheet-in 380ms var(--ease) both;
+    }
+    @keyframes sheet-dim {
+      from {
+        background-color: oklch(0 0 0 / 0);
+      }
+    }
   }
 }

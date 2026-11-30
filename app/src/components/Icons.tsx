@@ -134,6 +134,16 @@ export const Person = (p: P) => (
   </Svg>
 )
 
+/** A four-point sparkle for the congratulations (iteration 08). Filled, no stroke. */
+export const Sparkle = (p: P) => (
+  <Svg stroke="none" {...p}>
+    <path
+      d="M12 2C12.8 8.2 15.8 11.2 22 12C15.8 12.8 12.8 15.8 12 22C11.2 15.8 8.2 12.8 2 12C8.2 11.2 11.2 8.2 12 2Z"
+      fill="currentColor"
+    />
+  </Svg>
+)
+
 export const Close = (p: P) => (
   <Svg {...p}>
     <path d="M6 6l12 12M18 6L6 18" />

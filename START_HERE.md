@@ -1,0 +1,62 @@
+# Start here: Saathi
+
+Saathi is a voice-first jobs app concept for blue- and grey-collar job seekers in small-town and village India. An illustrated guide, Lakshmi or Gopal, walks people through finding work, and saying "Haan" is the whole application. It's a **design case study** for a recruitment interview at Lokal (Tue 1 Dec 2026). It's an unofficial concept, not affiliated with Lokal, and every job in it is sample data.
+
+This repo holds the interview deck (repo root), the working prototype of the seeker app (`app/`), and the case study's design iterations (`case-study/`).
+
+## Read these, in this order
+
+1. **This file.** It covers the state and the rules.
+2. [`APP_HANDOFF.md`](APP_HANDOFF.md): the spec. Problem, evidence, people, flow, scripts and look. Its rule 2 ("English under the Hindi") was replaced by iteration 07.
+3. [`APP_HANDOFF_2.md`](APP_HANDOFF_2.md): the build log. What's built, how, and **"What's left"**, which is the to-do list in order.
+4. [`case-study/ITERATIONS.md`](case-study/ITERATIONS.md): every design change, with before and after screenshots in `case-study/iterations/`.
+5. [`case-study/INTERVIEW_PREP.pdf`](case-study/INTERVIEW_PREP.pdf): interview coaching notes. Read this one only if you're helping with the interview.
+
+## Where it stands (30 Nov 2026, end of day)
+
+- **Branch:** `claude/gifted-meitner-0xorx1` (the default branch has only the deck). Repo: `github.com/bimanshu/Lokal`.
+- **Everything from 30 Nov is committed and pushed** to `claude/gifted-meitner-0xorx1`, except the interview prep notes, which `.gitignore` keeps on the owner's Mac (rule 5). Not deployed yet.
+- **Built:** the full seeker flow, plus these iterations:
+  - 01: Haan plus a phone number is the whole application, and proof of skill is optional, afterwards.
+  - 03: people are told they can pick more than one skill or place.
+  - 04: a shelf of matching jobs first, then one full-screen card at a time.
+  - 05: Hindi and Gujarati.
+  - 07: one language on screen at a time, with English added as a third.
+  - 08, first pass: visual polish after Duolingo. Chunky controls, picked states in the guide's colour, the guide on her own tile, a progress bar, a celebrating congratulations screen. Visual changes only.
+  - 09: the shelf is two columns of tall photo cards (Pinterest-like). The list of rows was discarded because it also felt a little overwhelming.
+  - On a laptop, the app shows inside an Android phone frame, for presenting. On a phone it's full screen.
+- **Planned, not built:** 02 (the guide says the person's name aloud) and 06 (change any detail later from settings).
+- **Next:** the owner's notes on iteration 08, possibly through **Agentation**, a dev-only toolbar at the bottom right when running `npm run dev`. Then see "What's left" in `APP_HANDOFF_2.md`.
+- **Voices:** Hindi is recorded. The changed Hindi lines and all the Gujarati and English are silent until recorded: run `node app/scripts/voice-batches.ts --missing`. The owner also wants Lakshmi re-voiced with the ElevenLabs voice Anika (`jUjRbhZWoMK4aDciW36V`).
+
+## Run it
+
+```bash
+cd app
+npm install
+npm run dev
+```
+
+It serves on the local network as well, so a phone on the same Wi-Fi can open it. On the owner's Mac it runs on port 5190 (other apps use 5173 and 5174), set in `../.claude/launch.json` in the parent folder. Voice input needs Chrome, on `https://` or `localhost`. `npm run build` type-checks and builds.
+
+## Rules for working on it
+
+1. **Log every design change for the case study.** Before changing a screen, capture "before" screenshots at 375×812 into `case-study/iterations/<nn>-<name>/before/`. Then add an entry to `case-study/ITERATIONS.md` (before, after, why, status) and "after" screenshots. The people reading the case study should see how the design moved, not just where it ended.
+2. **One language on screen at a time.** Never bring back an English line under the Hindi; the owner rejected that. Every new piece of text needs all three languages, `t('हिंदी', 'ગુજરાતી', 'English')` (from `useT()`), and every new choice needs `hi`, `gu` and `en`.
+3. **Never play a recording under new words.** When a spoken line's wording changes, bump its `v` in `src/data/script.ts`, so the new recording is `{id}.v{n}.mp3` and the old one stays as the "before". Record when the words are final, in one session.
+4. **The spec's rules (APP_HANDOFF section 0) still hold:**
+   - voice first, never voice only;
+   - pictures, not forms, and ₹ in digits;
+   - the guide matches the person, who can switch in one tap;
+   - phone owners only;
+   - say "low literacy" or "prefers voice", never "illiterate";
+   - unofficial and not affiliated with Lokal;
+   - numbers need sources, and sample jobs are labelled as sample data.
+5. **Commit and push only when the owner asks.** The GitHub repo (`bimanshu/Lokal`) is **public**, so anything pushed is visible to anyone.
+   - `case-study/INTERVIEW_PREP.md` and `.pdf` are private interview coaching notes. The owner chose to keep them out of the repo, so `.gitignore` lists `case-study/INTERVIEW_PREP.*`. Never force-add them.
+   - Use `claude/gifted-meitner-0xorx1`, the app's branch.
+   - Don't deploy or publish anything without the owner's go-ahead.
+
+   Also ask the owner before spending ElevenLabs credits, adding a dependency, or installing tools (ffmpeg is needed for `split-voice.ts` and isn't on the owner's Mac).
+6. **Ignore `~/Downloads/CLAUDE.md`.** It's the brief for a different project (EUCLID.AI), and it only loads because this folder sits inside Downloads.
+7. **Use the `/better-*` and `/emil-*` skills** for interface work. The owner asked for warm, welcoming and beautiful, within the deck's Lokal-inspired tokens.

@@ -1,10 +1,12 @@
 // Sample jobs for the prototype. None of these are real listings, and every
 // card says so (APP_HANDOFF rule 8). The photos are AI-made and labelled.
 //
-// `say` is what the speaker button on the card reads out, recorded in both
-// voices at /audio/{guide}/job_{id}.mp3.
+// `say` is what the guide reads out when the card opens, recorded in both
+// voices at /audio/{guide}/job_{id}.mp3. The Gujarati words are in jobs-gu.ts.
 
+import type { Lang } from '../lib/i18n'
 import type { SkillId } from './choices'
+import { audioDir, type GuideId } from './script.ts'
 
 export type Badge = 'verified' | 'women_run'
 
@@ -279,8 +281,8 @@ export const JOBS: Job[] = [
   },
 ]
 
-export function jobAudio(id: string, guide: 'lakshmi' | 'gopal') {
-  return `/audio/${guide}/job_${id}.mp3`
+export function jobAudio(id: string, guide: GuideId, lang: Lang = 'hi') {
+  return `${audioDir(guide, lang)}/job_${id}.mp3`
 }
 
 /** Where the subject sits across each landscape photo, so the portrait reel crops to them. */

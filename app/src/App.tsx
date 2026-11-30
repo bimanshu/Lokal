@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppContext, type App as AppApi } from './lib/app'
+import { setListenLang } from './lib/listen'
 import { useStore, type Screen } from './lib/store'
 import { hush } from './lib/voice'
+import { scrollToTop } from './components/Device'
 import { CongratsScreen, ContactScreen, DoneScreen, PhoneScreen, ProofScreen } from './screens/Apply'
 import { GenderScreen, PickGuideScreen } from './screens/Intro'
-import { JobsScreen } from './screens/Jobs'
+import { CardScreen, ShelfScreen } from './screens/Jobs'
 import { Menu } from './screens/Menu'
 import { AgeScreen, NameScreen, PlacesScreen, SkillsScreen, Under18Screen } from './screens/Profile'
 import { Welcome } from './screens/Welcome'
@@ -18,7 +20,8 @@ const SCREENS: Record<Screen, () => React.ReactElement | null> = {
   under18: Under18Screen,
   skills: SkillsScreen,
   places: PlacesScreen,
-  jobs: JobsScreen,
+  jobs: ShelfScreen,
+  job: CardScreen,
   phone: PhoneScreen,
   proof: ProofScreen,
   congrats: CongratsScreen,
@@ -37,21 +40,33 @@ export function App() {
       stack.current.push(screen)
       history.pushState({ depth: stack.current.length }, '')
       dispatch({ type: 'go', screen })
-      window.scrollTo(0, 0)
+      scrollToTop()
     },
     [dispatch],
   )
 
   const back = useCallback(() => history.back(), [])
 
+  const backTo = useCallback(
+    (screen: Screen) => {
+      const at = stack.current.lastIndexOf(screen)
+      const steps = stack.current.length - 1 - at
+      if (at < 0) go(screen)
+      else if (steps > 0) history.go(-steps)
+    },
+    [go],
+  )
+
   useEffect(() => {
     history.replaceState({ depth: 1 }, '')
-    const onPop = () => {
-      if (stack.current.length > 1) stack.current.pop()
+    const onPop = (e: PopStateEvent) => {
+      // A jump of several steps (backTo) arrives as one event, so trust its depth.
+      const depth = (e.state as { depth?: number } | null)?.depth ?? stack.current.length - 1
+      stack.current = stack.current.slice(0, Math.max(1, depth))
       hush()
       setMenu(false)
       dispatch({ type: 'go', screen: stack.current[stack.current.length - 1] })
-      window.scrollTo(0, 0)
+      scrollToTop()
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -61,9 +76,16 @@ export function App() {
     if (state.screen === 'welcome') stack.current = ['welcome']
   }, [state.screen])
 
+  // The mic listens in, and the page declares, the person's language.
+  const lang = state.seeker.lang
+  useEffect(() => {
+    setListenLang(lang)
+    document.documentElement.lang = lang
+  }, [lang])
+
   const api = useMemo<AppApi>(
-    () => ({ state, dispatch, go, back, openMenu: () => setMenu(true) }),
-    [state, dispatch, go, back],
+    () => ({ state, dispatch, go, back, backTo, openMenu: () => setMenu(true) }),
+    [state, dispatch, go, back, backTo],
   )
 
   const Current = SCREENS[state.screen]

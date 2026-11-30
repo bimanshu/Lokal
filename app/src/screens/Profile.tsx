@@ -7,10 +7,21 @@ import { Check, Keyboard } from '../components/Icons'
 import { MicButton, SideButton } from '../components/Mic'
 import { Picture } from '../components/Pictures'
 import { GUIDE_NAME, Stage } from '../components/Stage'
-import { CITIES, PLACES, RADII_KM, SKILLS, choiceAudio, type PlaceId, type SkillId } from '../data/choices'
-import { placesLine, skillsLine } from '../data/script'
-import { useApp, useIntro, useLine } from '../lib/app'
-import { cleanName, fold, matchChoices, parseAge, validAge } from '../lib/hindi'
+import {
+  CITIES,
+  OTHER_PLACE_WORDS,
+  PLACES,
+  RADII_KM,
+  SKILLS,
+  choiceAudio,
+  label,
+  type PlaceId,
+  type SkillId,
+} from '../data/choices'
+import { placesLine, say, skillsLine, type GuideId, type LineId } from '../data/script'
+import { useApp, useIntro, useLang, useLine, useT } from '../lib/app'
+import { cleanName, fold, matchChoices, parseAge, validAge, years } from '../lib/hindi'
+import type { Lang } from '../lib/i18n'
 import { useListen } from '../lib/listen'
 import { recommend } from '../lib/recommend'
 import { prefetch, playClip, speak } from '../lib/voice'
@@ -21,7 +32,9 @@ const STEPS = 4
 export function NameScreen() {
   const { state, dispatch, go, back } = useApp()
   const line = useLine()
+  const t = useT()
   const guide = state.seeker.guide
+  const lang = state.seeker.lang
   const other = guide === 'lakshmi' ? 'gopal' : 'lakshmi'
 
   function switchGuide() {
@@ -37,12 +50,15 @@ export function NameScreen() {
       intro={[line('intro')]}
       parse={(t) => cleanName(t) || null}
       show={(v) => v}
-      check={(v) => (v && v.trim().length >= 2 ? null : { hi: 'अपना नाम लिखिए', en: 'Type your name' })}
+      check={(v) => (v && v.trim().length >= 2 ? null : { hi: t('अपना नाम लिखिए', 'તમારું નામ લખો', 'Type your name'), en: 'Type your name' })}
       confirmLine="heard_right"
       field={{
-        hi: 'आपका नाम',
+        hi: t('आपका नाम', 'તમારું નામ', 'Your name'),
         en: 'Your name',
-        placeholder: guide === 'lakshmi' ? 'जैसे: सुनीता' : 'जैसे: रमेश',
+        placeholder:
+          guide === 'lakshmi'
+            ? t('जैसे: सुनीता', 'જેમ કે: સુનીતા', 'e.g. Sunita')
+            : t('जैसे: रमेश', 'જેમ કે: રમેશ', 'e.g. Ramesh'),
         inputMode: 'text',
         autoComplete: 'given-name',
         maxLength: 40,
@@ -50,14 +66,18 @@ export function NameScreen() {
       initial={state.seeker.name || null}
       onDone={(name) => {
         dispatch({ type: 'seeker', patch: { name: name.trim() } })
-        prefetch(guideAudio(guide))
+        prefetch(guideAudio(guide, lang))
         go('age')
       }}
       above={
         <div className="switch-guide">
           <Btn
             kind="quiet"
-            hi={`${GUIDE_NAME[other].hi} से बात करें`}
+            hi={t(
+              `${GUIDE_NAME[other].hi} से बात करें`,
+              `${GUIDE_NAME[other].gu} સાથે વાત કરો`,
+              `Talk to ${GUIDE_NAME[other].en} instead`,
+            )}
             en={`Talk to ${GUIDE_NAME[other].en} instead`}
             onClick={switchGuide}
           />
@@ -67,19 +87,41 @@ export function NameScreen() {
   )
 }
 
-/** Every line this guide might say, to fetch ahead on patchy data. */
-function guideAudio(guide: 'lakshmi' | 'gopal') {
-  const ids = ['age_ask', 'is_right', 'skills_n', 'skills_w', 'skills_m', 'places_n', 'places_w', 'places_m', 'jobs_found', 'job_na', 'phone_ask', 'proof_ask', 'congrats']
-  return [
-    ...ids.map((id) => `/audio/${guide}/${id}.mp3`),
-    ...SKILLS.map((s) => choiceAudio('skill', s.id, guide)),
-    ...PLACES.map((p) => choiceAudio('place', p.id, guide)),
+/** Every line this guide might say next, to fetch ahead on patchy data. */
+function guideAudio(guide: GuideId, lang: Lang) {
+  const ids: LineId[] = [
+    'age_ask', 'is_right', 'skills_n', 'skills_w', 'skills_m', 'places_n', 'places_w', 'places_m',
+    'shelf_intro', 'job_na', 'phone_ask', 'congrats', 'proof_offer', 'proof_ask', 'next_job',
   ]
+  return [
+    ...ids.map((id) => say(id, guide, lang).audio),
+    ...SKILLS.map((s) => choiceAudio('skill', s.id, guide, lang)),
+    ...PLACES.map((p) => choiceAudio('place', p.id, guide, lang)),
+  ]
+}
+
+/** Shown under the question the whole time (iteration 03): several can be picked. */
+function ManyHint() {
+  const t = useT()
+  const lang = useLang()
+  return (
+    <p className="many-hint">
+      <span className="many-hint__icons" aria-hidden="true">
+        <Check />
+        <Check />
+      </span>
+      <span>
+        <span lang={lang}>{t('जितने चाहें, उतने चुनिए', 'જેટલા જોઈએ, એટલા પસંદ કરો', 'Pick as many as you like')}</span>
+      </span>
+    </p>
+  )
 }
 
 export function AgeScreen() {
   const { state, dispatch, go, back } = useApp()
   const line = useLine()
+  const t = useT()
+  const lang = state.seeker.lang
   return (
     <Ask<number>
       id="age"
@@ -87,12 +129,14 @@ export function AgeScreen() {
       onBack={back}
       intro={[line('age_ask')]}
       parse={parseAge}
-      show={(v) => `${v} साल`}
+      show={(v) => years(v, lang)}
       check={(v) =>
-        validAge(v) ? null : { hi: 'अपनी उम्र अंकों में लिखिए, जैसे 24', en: 'Type your age in numbers, like 24' }
+        validAge(v)
+          ? null
+          : { hi: t('अपनी उम्र अंकों में लिखिए, जैसे 24', 'તમારી ઉંમર અંકોમાં લખો, જેમ કે 24', 'Type your age in numbers, like 24'), en: 'Type your age in numbers, like 24' }
       }
       confirmLine="is_right"
-      field={{ hi: 'आपकी उम्र', en: 'Your age', placeholder: '24', inputMode: 'numeric', maxLength: 2 }}
+      field={{ hi: t('आपकी उम्र', 'તમારી ઉંમર', 'Your age'), en: 'Your age', placeholder: '24', inputMode: 'numeric', maxLength: 2 }}
       initial={state.seeker.age}
       onDone={(age) => {
         dispatch({ type: 'seeker', patch: { age } })
@@ -105,6 +149,7 @@ export function AgeScreen() {
 export function Under18Screen() {
   const { state, go, back, openMenu } = useApp()
   const line = useLine()
+  const t = useT()
   useIntro([line('under18')], 'under18')
   return (
     <main className="screen" data-guide={state.seeker.guide}>
@@ -112,7 +157,7 @@ export function Under18Screen() {
       <Stage guide={state.seeker.guide} />
       <div className="body" />
       <Dock>
-        <Btn block hi="उम्र बदलें" en="Change my age" kind="secondary" onClick={() => go('age')} />
+        <Btn block hi={t('उम्र बदलें', 'ઉંમર બદલો', 'Change my age')} en="Change my age" kind="secondary" onClick={() => go('age')} />
       </Dock>
     </main>
   )
@@ -121,7 +166,8 @@ export function Under18Screen() {
 export function SkillsScreen() {
   const { state, dispatch, go, back, openMenu } = useApp()
   const line = useLine()
-  const { guide, gender } = state.seeker
+  const t = useT()
+  const { guide, gender, lang } = state.seeker
   const [skills, setSkills] = useState<SkillId[]>(state.seeker.skills)
   const [other, setOther] = useState(state.seeker.otherSkill)
   const [typing, setTyping] = useState(false)
@@ -133,7 +179,7 @@ export function SkillsScreen() {
   function toggle(id: SkillId) {
     const on = !skills.includes(id)
     setSkills((s) => (on ? [...s, id] : s.filter((x) => x !== id)))
-    if (on) void playClip(choiceAudio('skill', id, guide))
+    if (on) void playClip(choiceAudio('skill', id, guide, lang))
     if (id === 'other') setTyping(on)
   }
 
@@ -147,12 +193,12 @@ export function SkillsScreen() {
           misses.current = 0
           setSkills((s) => [...new Set([...s, ...found])])
           const first = [...found][0]
-          void playClip(choiceAudio('skill', first, guide))
+          void playClip(choiceAudio('skill', first, guide, lang))
         } else {
           // Not one of the pictures: keep what they said as "something else".
           setSkills((s) => (s.includes('other') ? s : [...s, 'other']))
           setOther(alts[0])
-          void playClip(choiceAudio('skill', 'other', guide))
+          void playClip(choiceAudio('skill', 'other', guide, lang))
         }
       },
       () => {
@@ -174,12 +220,13 @@ export function SkillsScreen() {
       <TopBar onBack={back} step={3} steps={STEPS} onMenu={openMenu} />
       <Stage guide={guide} size="sm" />
       <div className="body">
+        <ManyHint />
         {listen.state === 'listening' && (
           <p className="live" aria-live="polite">
             {listen.interim}
           </p>
         )}
-        <div className="tiles" role="group" aria-label="The work you know. Pick one or more.">
+        <div className="tiles" role="group" aria-label="The work you know. Pick as many as you like.">
           {SKILLS.map((s) => (
             <button
               key={s.id}
@@ -194,27 +241,25 @@ export function SkillsScreen() {
                 </span>
               )}
               <Picture name={s.id} />
-              <span className="tile__hi" lang="hi">
-                {s.hi}
+              <span className="tile__hi" lang={lang}>
+                {label(s, lang)}
               </span>
-              <span className="tile__en">{s.en}</span>
             </button>
           ))}
         </div>
         {skills.includes('other') && (typing || other) && (
           <div className="field">
             <label className="field__label" htmlFor="other-skill">
-              <span className="hi" lang="hi">
-                कौन-सा काम?
-              </span>{' '}
-              · Which work?
+              <span className="hi" lang={lang}>
+                {t('कौन-सा काम?', 'કયું કામ?', 'Which work?')}
+              </span>
             </label>
             <input
               id="other-skill"
               className="field__input"
               type="text"
               autoComplete="off"
-              placeholder="जैसे: पेंटिंग"
+              placeholder={t('जैसे: पेंटिंग', 'જેમ કે: પેઇન્ટિંગ', 'e.g. Painting')}
               value={other}
               onChange={(e) => setOther(e.target.value)}
             />
@@ -225,14 +270,18 @@ export function SkillsScreen() {
         {listen.supported ? (
           <MicButton state={listen.state} guide={guide} onPress={pressMic} quiet={ready} />
         ) : (
-          <SideButton icon={<Keyboard />} hi="चुनिए" en="Pick" label="Pick pictures" onClick={() => undefined} />
+          <SideButton icon={<Keyboard />} hi={t('चुनिए', 'પસંદ કરો', 'Pick')} en="Pick" label="Pick pictures" onClick={() => undefined} />
         )}
         <div style={{ flex: 1 }}>
           <Btn
             block
             kind={ready ? 'primary' : 'secondary'}
-            hi="आगे बढ़ें"
-            en={ready ? 'Continue' : 'Pick at least one'}
+            hi={
+              ready
+                ? t(`आगे बढ़ें · ${skills.length} चुने`, `આગળ વધો · ${skills.length} પસંદ`, `Continue · ${skills.length} picked`)
+                : t('कोई काम चुनिए', 'કોઈ કામ પસંદ કરો', 'Pick at least one')
+            }
+            en={ready ? `Continue · ${skills.length} picked` : 'Pick at least one'}
             onClick={next}
             disabled={!ready}
           />
@@ -245,7 +294,8 @@ export function SkillsScreen() {
 export function PlacesScreen() {
   const { state, dispatch, go, back, openMenu } = useApp()
   const line = useLine()
-  const { guide, gender } = state.seeker
+  const t = useT()
+  const { guide, gender, lang } = state.seeker
   const [places, setPlaces] = useState(state.seeker.places)
   const listen = useListen()
   const misses = useRef(0)
@@ -260,7 +310,7 @@ export function PlacesScreen() {
 
   function toggle(id: PlaceId, force?: boolean) {
     const next = force ?? !on[id]
-    if (next && !on[id]) void playClip(choiceAudio('place', id, guide))
+    if (next && !on[id]) void playClip(choiceAudio('place', id, guide, lang))
     setPlaces((p) =>
       id === 'near'
         ? { ...p, near: next ? (p.near ?? { radiusKm: 5 }) : null }
@@ -283,9 +333,10 @@ export function PlacesScreen() {
       (alts) => {
         const text = alts.join(' ')
         const cities = matchChoices(text, CITIES)
-        const found = matchChoices(text, PLACES).filter((id) => !(id === 'town' && fold(text).includes(fold('दूसरे'))))
+        const another = OTHER_PLACE_WORDS.some((w) => fold(text).includes(fold(w)))
+        const found = matchChoices(text, PLACES).filter((id) => !(id === 'town' && another))
         if (cities.length && !found.includes('city')) found.push('city')
-        const km = fold(text).match(/(\d+)\s*(km|किलो|कि\.मी)/)
+        const km = fold(text).match(/(\d+)\s*(km|किलो|कि\.मी|કિલો|કિ\.મી)/)
         if (!found.length && !cities.length && !km) {
           misses.current += 1
           void speak(line(misses.current >= 2 ? 'fallback_pick' : 'retry'))
@@ -315,31 +366,32 @@ export function PlacesScreen() {
   }
 
   const ready = on.near || on.town || on.city
+  const picked = Number(on.near) + Number(on.town) + Number(on.city)
 
   return (
     <main className="screen" data-guide={guide}>
       <TopBar onBack={back} step={4} steps={STEPS} onMenu={openMenu} />
       <Stage guide={guide} size="sm" />
       <div className="body">
+        <ManyHint />
         {listen.state === 'listening' && (
           <p className="live" aria-live="polite">
             {listen.interim}
           </p>
         )}
-        <div className="options" role="group" aria-label="Where you would like to work. Pick one or more.">
+        <div className="options" role="group" aria-label="Where you would like to work. Pick as many as you like.">
           {PLACES.map((p) => (
             <div key={p.id}>
               <button type="button" className="option" aria-pressed={on[p.id]} onClick={() => toggle(p.id)}>
                 <Picture name={p.id} />
                 <span className="option__text">
-                  <span className="option__hi" lang="hi">
-                    {p.hi}
+                  <span className="option__hi" lang={lang}>
+                    {label(p, lang)}
                   </span>
-                  <span className="option__en">
-                    {p.en}
-                    {p.id === 'near' && ' · walking'}
-                    {p.id === 'town' && ' · bus or auto'}
-                    {p.id === 'city' && ' · ready to move'}
+                  <span className="option__en" lang={lang}>
+                    {p.id === 'near' && t('पैदल', 'ચાલીને', 'Walking distance')}
+                    {p.id === 'town' && t('बस या ऑटो से', 'બસ કે રિક્ષાથી', 'By bus or auto')}
+                    {p.id === 'city' && t('शहर बदलने को तैयार', 'શહેર બદલવા તૈયાર', 'Ready to move')}
                   </span>
                 </span>
                 {on[p.id] && (
@@ -376,7 +428,7 @@ export function PlacesScreen() {
                       onClick={() => toggleCity(c.id)}
                     >
                       {places.cities?.includes(c.id) && <Check />}
-                      <span lang="hi">{c.hi}</span>
+                      <span lang={lang}>{label(c, lang)}</span>
                     </button>
                   ))}
                 </div>
@@ -391,8 +443,12 @@ export function PlacesScreen() {
           <Btn
             block
             kind={ready ? 'primary' : 'secondary'}
-            hi="नौकरियाँ देखें"
-            en={ready ? 'See jobs' : 'Pick at least one'}
+            hi={
+              ready
+                ? t(`नौकरियाँ देखें · ${picked} चुनीं`, `નોકરીઓ જુઓ · ${picked} પસંદ`, `See jobs · ${picked} picked`)
+                : t('कोई जगह चुनिए', 'કોઈ જગ્યા પસંદ કરો', 'Pick at least one')
+            }
+            en={ready ? `See jobs · ${picked} picked` : 'Pick at least one'}
             onClick={next}
             disabled={!ready}
           />

@@ -1,8 +1,9 @@
-// Listening, through the browser's speech recognition in Hindi (hi-IN). Chrome
-// on Android supports it. Where it isn't available, or the mic is refused,
+// Listening, through the browser's speech recognition in the person's language
+// (hi-IN or gu-IN). Chrome on Android supports both. Where it isn't available, or the mic is refused,
 // every screen falls back to tapping and typing (APP_HANDOFF section 9).
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SPEECH_LANG, type Lang } from './i18n'
 import { hush } from './voice'
 
 type Rec = {
@@ -34,6 +35,12 @@ export type ListenState = 'idle' | 'listening' | 'thinking'
 export type Miss = 'nothing' | 'denied' | 'error'
 
 let micDenied = false
+let speechLang = SPEECH_LANG.hi
+
+/** Called when the person's language changes. */
+export function setListenLang(lang: Lang) {
+  speechLang = SPEECH_LANG[lang]
+}
 
 export function useListen() {
   const [state, setState] = useState<ListenState>('idle')
@@ -61,7 +68,7 @@ export function useListen() {
     rec.current?.abort()
     const r = new Ctor()
     rec.current = r
-    r.lang = 'hi-IN'
+    r.lang = speechLang
     r.interimResults = true
     r.maxAlternatives = 3
     r.continuous = false

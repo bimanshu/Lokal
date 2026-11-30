@@ -2,11 +2,36 @@
 
 This is the build log for the Saathi seeker app. [`APP_HANDOFF.md`](APP_HANDOFF.md) is the spec; this file says what has been built from it, how, why, and what's left, so another session (or another Claude) can carry on without this conversation.
 
-**Status (30 Nov 2026):** the whole seeker flow is built, voiced and working in `app/`. It isn't deployed yet: the owner chose not to give a Netlify token, so deploying is a few clicks in the Netlify or Vercel dashboard (see "Deploy it").
+**Status (30 Nov 2026, end of day):** the whole seeker flow is built and working in `app/`, in Hindi, Gujarati and English, one language on screen at a time. Five design iterations from a product review are built on top, and two more are planned (see "Iterations after the product review" and `case-study/ITERATIONS.md`). New and changed lines aren't recorded yet, so they show as text and stay silent. **Committed and pushed** on 30 Nov to `claude/gifted-meitner-0xorx1`; not deployed. The GitHub repo is public, and the interview prep notes stay local through `.gitignore` (see `START_HERE.md`, rule 5).
+
+**Next up:** the first pass of iteration 08 (visual polish, after Duolingo) is built. Next, the owner's Agentation notes on it (see "What's left").
 
 **Prompt to carry on in a new session:**
 
-> Read `APP_HANDOFF.md` (the spec) and then `APP_HANDOFF_2.md` (what's built) in this repo. The app is in `app/`. Carry on from "What's left" in `APP_HANDOFF_2.md`. Keep the rules in APP_HANDOFF section 0, and use the /better-* and /emil-* skills for any interface work.
+> Read `START_HERE.md`, then `APP_HANDOFF.md` (the spec), then `APP_HANDOFF_2.md` (what's built) and `case-study/ITERATIONS.md` (the design iterations). The app is in `app/`. Carry on from "What's left" in `APP_HANDOFF_2.md`, starting with iteration 08 (visual polish). Keep the rules in `START_HERE.md`, and use the /better-* and /emil-* skills for any interface work.
+
+---
+
+## Iterations after the product review (30 Nov 2026)
+
+The owner went through a product review of the built app and decided five changes. Each is logged, with before/after screenshots and reasons, in [`case-study/ITERATIONS.md`](case-study/ITERATIONS.md), because the project is shown as a design case study and the iterations are part of the story. Five are built (01, 03, 04, 05, 07):
+
+- **01 · Haan is the whole application.** Haan, plus the phone number the first time, goes straight to the congratulations. "How to reach you" comes next (first time only), then proof of skill, which is optional and skippable on every path. Then back to the shelf. Code: `screens/Apply.tsx`, store actions `apply` and `proof`.
+- **03 · Pick more than one.** The skills and places questions say "pick all", a hint line stays on screen, and the button counts the picks. Code: `screens/Profile.tsx`, the `skills_*` and `places_*` lines (now version 2).
+- **04 · A shelf, then cards.** A new shelf screen (`jobs`) lists matching jobs as picture rows. Tapping one opens the card (`job`). Swipe up and down moves between jobs, Na hides a job and opens the next, and back returns to the shelf. Haan'd jobs stay on the shelf, marked. Code: `screens/Jobs.tsx` (`ShelfScreen`, `CardScreen`), `lib/recommend.ts`, `backTo()` in `App.tsx`.
+- **05 · Language in one tap.** Hindi and Gujarati, with a language chip in every bottom bar and in settings. Code: `lib/i18n.ts`; `useLang`, `useT` and `useLine` in `lib/app.ts`; Gujarati job words in `data/jobs-gu.ts`; `gu` fields in `data/script.ts` and `data/choices.ts`; the mic language in `lib/listen.ts`; Gujarati numbers in `lib/hindi.ts`; the Hind Vadodara font.
+- **07 · One language at a time.** The English second line is gone everywhere, and English is a third language (हिंदी | ગુજરાતી | English, a three-way switch in every bottom bar). Text comes from `t(hi, gu, en)` (`useT`); `Btn` shows `hi` or `en` by language. This replaces APP_HANDOFF rule 2.
+- **08 · Visual polish, after Duolingo.** Chunky controls, picked states in the guide's colour, the guide on her own tile, a progress bar and a celebrating congratulations screen. Visual changes only. Code: mostly `styles/app.css`.
+- **09 · Two columns of tall cards instead of the shelf's rows.** The owner discarded the list of rows because it also felt a little overwhelming. The shelf is now a Pinterest-like grid: a 3:4 workplace photo, then pay, work and distance, with the two cards in each row lined up (the owner preferred this to a staggered right column). The hours moved to the full card. Code: `ShelfCard` in `screens/Jobs.tsx`, `.pins` and `.pin` in `app.css`.
+- **Android phone frame (presentation only, not a design iteration).** On a laptop or projector (a wide window with a mouse or trackpad), the app sits inside an Android phone: status bar with a live clock, punch-hole camera, gesture bar and side keys, scaled to fit the window. The settings sheet opens inside the phone's screen. On a phone, the wrappers are `display: contents` and the app is full screen as before. Code: `components/Device.tsx` and the "Device frame" section at the end of `app.css`. Viewport values in the CSS are now `--app-h`, `--safe-t` and `--safe-b`, so the frame can set them.
+- **06 · Change any detail later** is planned, not built.
+- **02 · The guide says your name** is planned, not built. It needs speech generated on the spot (cost, delay, an offline fallback, pronunciation).
+
+**How the language works:** `say(id, guide, lang)` returns the line's text in that language, the English and the recording path. Recordings live in `public/audio/{guide}/` for Hindi, `public/audio/{guide}/gu/` for Gujarati and `public/audio/{guide}/en/` for English. A line whose words change gets `v: 2`, which plays `{id}.v2.mp3`, so the old recording is kept as the case study's "before" and never plays under new words.
+
+**Still to record:** run `node scripts/voice-batches.ts --missing > batches.json`. On 30 Nov this listed 254 lines, about 17,800 characters: the version-2 skills and places lines, `shelf_intro` and `proof_offer` for both guides, and all the Gujarati and English. The owner also wants Lakshmi re-voiced with the ElevenLabs voice **Anika** (`jUjRbhZWoMK4aDciW36V`), which means re-recording all her lines with `node scripts/voice-batches.ts`. `split-voice.ts` needs `ffmpeg` and `ffprobe`, which weren't installed on the owner's Mac.
+
+**Checked:** `tsc` and `npm run build` pass. A click-through at 375×812 covered the welcome screen in both languages, switching language mid-flow, gender, name, age, picking two skills and two places, the shelf, opening a card, swiping up and down, Haan, phone, congratulations, contact, the proof "No" path with skip, back to the shelf, Na, settings and delete. No new console errors. Not checked: anything on a real phone, and Gujarati speech recognition.
 
 ---
 
@@ -44,6 +69,8 @@ If a later session gets a Netlify token, a zip deploy works too: build, zip `app
 ---
 
 ## What's built
+
+This section describes the first build. Where a later iteration changed something (for example, iteration 07 replaced the English captions with one language at a time), `case-study/ITERATIONS.md` and "Iterations after the product review" above win.
 
 ### Decisions made for this build
 
@@ -181,14 +208,30 @@ As APP_HANDOFF section 10: verified only, skill match, place fit, not yet answer
 
 ## What's left
 
-1. **Deploy** (above) and test on a real low-end Android phone on mobile data.
-2. **A native Hindi speaker reviews** `src/data/script.ts`, `choices.ts` and the job lines, and listens to the recordings. Re-record any that change.
-3. **Guide states.** The concept doc's "system sheet": talking, listening and happy poses. The app uses the one namaste pose with a gentle breathing animation while talking. Drop new art in `public/illustrations/` and switch it in `components/Stage.tsx`.
-4. **Real job videos** from employers (or AI videos with an "AI-made" label) in place of the photo reel.
-5. **Speech-to-text vendor** (open decision 7). Test the browser's recognition against a server STT on real voices.
-6. **Back end:** applications currently stay on the phone. The employer side (APP_HANDOFF section 13) needs somewhere for each Haan to land.
-7. **Open decisions** above, if the owner wants different answers. Also decide whether to update deck slides 11 and 12 to this flow (open decision 9).
-8. **Metrics** (APP_HANDOFF section 14): nothing is tracked yet. Add events for each step, Haan rate, proof sent, guide switches and reports.
+In order:
+
+1. **Iteration 08: visual polish, after Duolingo.** First pass built on 30 Nov, visual changes only. See `case-study/ITERATIONS.md`, 08.
+   - **What changed:** chunky controls with a 4px lip, picked states in the guide's colour, white screens, the guide on her own tile beside a bordered bubble, a thick progress bar, a wide "बोलिए" mic button, tick and cross on Haan and Na, and a celebrating congratulations screen.
+   - **Where:** almost all of it is in `src/styles/app.css`, rewritten with the same class names. Small markup changes are in `Bits.tsx` (the progress bar), `Mic.tsx` (the wide and square mic), `Ask.tsx` (dock layout), `Jobs.tsx` (Haan and Na icons), `Apply.tsx` (the congratulations tiles), `Stage.tsx` and `Icons.tsx` (`Sparkle`).
+   - **Still to do:** the owner's **Agentation** notes. Agentation is a dev-only feedback toolbar: the round button at the bottom right on `npm run dev`, in `src/main.tsx`, not in production builds. Ask for the notes, then fix what they raise and log it under 08.
+   - **Screenshots:** to retake all 17 screens at 375×812, the session used a Playwright script driving Brave headless. It isn't in the repo.
+2. **Commit and push, when the owner asks.** Everything up to iteration 09 and the deck images was pushed on 30 Nov. Use `claude/gifted-meitner-0xorx1`; the interview prep notes stay out (`.gitignore`). Don't deploy until the owner says so.
+3. **Voices.**
+   - Re-voice Lakshmi with the ElevenLabs voice **Anika** (`jUjRbhZWoMK4aDciW36V`). That's a full re-record of her lines.
+   - Record what's missing: `node scripts/voice-batches.ts --missing` lists 254 lines, about 17,800 characters, covering the version-2 Hindi lines, `shelf_intro` and `proof_offer`, and all the Gujarati and English, for both guides.
+   - **Blockers on the owner's Mac:** the ElevenLabs connector isn't connected in local sessions, and `ffmpeg` and `ffprobe` (needed by `split-voice.ts`) aren't installed, with no Homebrew either. The proposed fix was ffmpeg from npm into a temporary folder. Ask first.
+   - Record once the words are final, all in one session.
+4. **Native-speaker review** of the Hindi and the Gujarati: `src/data/script.ts`, `choices.ts`, `jobs.ts`, `jobs-gu.ts`, the Gujarati number words in `lib/hindi.ts`, and every `t('…', '…', '…')` in `src/screens/`. Then listen to the recordings, and re-record any line that changes.
+5. **Deploy** (above) and test on a real low-end Android phone on mobile data, including Hindi, Gujarati and English speech recognition.
+6. **Iterations 02 and 06** (planned in `case-study/ITERATIONS.md`): the guide saying the person's name, and changing any detail later from settings.
+7. **Screen-reader labels** (`aria-label`s) are still English in every language.
+8. **The deck** still shows the first flow: slides 11 and 14 have the 15-second voice intro and "Voice intros sent". Update it, or say in the interview that the prototype is where the flow went after review.
+9. **Guide states.** The concept doc's "system sheet": talking, listening and happy poses. The app uses the one namaste pose with a gentle breathing animation while talking. Drop new art in `public/illustrations/` and switch it in `components/Stage.tsx`.
+10. **Real job videos** from employers (or AI videos with an "AI-made" label) in place of the photo reel.
+11. **Speech-to-text vendor** (open decision 7). Test the browser's recognition against a server STT on real voices.
+12. **Back end:** applications currently stay on the phone. The employer side (APP_HANDOFF section 13) needs somewhere for each Haan to land.
+13. **Open decisions** above, if the owner wants different answers. Also decide whether to update deck slides 11 and 12 to this flow (open decision 9).
+14. **Metrics** (APP_HANDOFF section 14): nothing is tracked yet. Add events for each step, Haan rate, proof sent, guide switches and reports.
 
 ## Where things are
 
@@ -196,7 +239,8 @@ As APP_HANDOFF section 10: verified only, skill match, place fit, not yet answer
 app/
   index.html                 meta for phones, Fontshare link, preloads
   public/
-    audio/{lakshmi,gopal}/   recorded lines, {lineId}.mp3, {skill|place|contact}_{id}.mp3, job_{id}.mp3
+    audio/{lakshmi,gopal}/   Hindi recordings: {lineId}[.v2].mp3, {skill|place|contact}_{id}.mp3, job_{id}.mp3
+    audio/{guide}/gu/, en/   Gujarati and English recordings (none yet)
     illustrations/           lakshmi.webp, gopal.webp (420px, from the deck's PNGs)
     media/jobs/              {jobId}.webp sample photos
     icons/, manifest.webmanifest, sw.js
@@ -204,18 +248,27 @@ app/
     voice-batches.ts         prints the recording batches from the script
     split-voice.ts           cuts a recorded batch into one file per line
   src/
-    data/script.ts           every guide line, Hindi and English, with Gopal variants
-    data/choices.ts          genders, skills, places, cities, contact ways, with speech keywords
-    data/jobs.ts             the 12 sample jobs and photo focus points
+    data/script.ts           every guide line in Hindi, Gujarati and English, with Gopal variants and versions
+    data/choices.ts          genders, skills, places, cities, contact ways, with speech keywords in all three
+    data/jobs.ts             the 12 sample jobs (Hindi and English words) and photo focus points
+    data/jobs-gu.ts          the jobs' Gujarati words, and jobWords() for any language
+    lib/i18n.ts              languages, names, speech codes, default language, pick()
     lib/voice.ts             playback, captions, prefetch
     lib/listen.ts            speech recognition hook
     lib/hindi.ts             folding, number words, phone and name parsing, ₹ formatting
     lib/store.ts             state, persistence, actions
     lib/recommend.ts         card rules
-    lib/app.ts               app context, useLine, useIntro
-    components/              Stage (guide and bubble), Mic, Bits (buttons, top bar, dock), Icons, Pictures
-    screens/                 Welcome, Intro, Profile, Ask, Jobs, Apply, Menu
+    lib/app.ts               app context, useLang, useT (t(hi, gu, en)), useLine, useIntro, backTo
+    components/              Stage (guide and bubble), Mic, Bits (buttons, top bar, dock, language switch), Icons, Pictures, Device (the Android frame on desktop)
+    screens/                 Welcome, Intro, Profile, Ask, Jobs (shelf and card), Apply, Menu
+    main.tsx                 entry; fonts; Agentation in development only
     styles/app.css           tokens and all styles
+case-study/
+  ITERATIONS.md              every design iteration: before, after, why, status
+  deck-images/               slide-ready before/after images per iteration (1920×1080, transparent) and the user flow
+  iterations/<nn>-<name>/    before/ and after/ screenshots for each
+  INTERVIEW_PREP.md, .pdf    interview coaching notes (the PDF adds what changed after the coaching)
+START_HERE.md                read first: what this is, where things are, rules
 netlify.toml                 Netlify config (base app)
 app/vercel.json              Vercel config (set Root Directory to app)
 ```

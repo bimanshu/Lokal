@@ -1,11 +1,17 @@
 import type { ReactNode } from 'react'
 import type { GuideId } from '../data/script'
 import { replay, useVoice } from '../lib/voice'
-import { Replay } from './Icons'
+import { Speaker } from './Icons'
 
 export const GUIDE_NAME = {
-  lakshmi: { hi: 'लक्ष्मी', en: 'Lakshmi' },
-  gopal: { hi: 'गोपाल', en: 'Gopal' },
+  lakshmi: { hi: 'लक्ष्मी', gu: 'લક્ષ્મી', en: 'Lakshmi' },
+  gopal: { hi: 'गोपाल', gu: 'ગોપાલ', en: 'Gopal' },
+} as const
+
+/** Lakshmi is a sakhi (a female friend), Gopal a mitra (a friend). */
+export const GUIDE_ROLE = {
+  lakshmi: { hi: 'सखी', gu: 'સખી', en: 'Your sakhi' },
+  gopal: { hi: 'मित्र', gu: 'મિત્ર', en: 'Your mitra' },
 } as const
 
 export function GuideArt({
@@ -23,7 +29,7 @@ export function GuideArt({
   decorative?: boolean
 }) {
   return (
-    <div className={`guide${size ? ` guide--${size}` : ''}`} data-speaking={speaking} data-dim={dim}>
+    <div className={`guide${size ? ` guide--${size}` : ''}`} data-guide={id} data-speaking={speaking} data-dim={dim}>
       <img
         src={`/illustrations/${id}.webp`}
         width={420}
@@ -51,8 +57,8 @@ export function Bubble() {
       <div role="status" aria-live="polite">
         {caption ? (
           <>
-            <p className="bubble__hi" lang="hi">
-              {caption.hi}
+            <p className="bubble__hi" lang={caption.lang}>
+              {caption.text}
               {speaking && (
                 <span className="speaking-bars" aria-hidden="true">
                   <span />
@@ -61,14 +67,11 @@ export function Bubble() {
                 </span>
               )}
             </p>
-            <p className="bubble__en" lang="en">
-              {caption.en}
-            </p>
           </>
         ) : null}
       </div>
       <button type="button" className="icon-btn bubble__replay" onClick={replay} aria-label="Say it again">
-        <Replay />
+        <Speaker />
       </button>
     </div>
   )

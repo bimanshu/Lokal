@@ -1,6 +1,8 @@
-// Which cards to show, per APP_HANDOFF section 10's rules for version one:
-// verified employers only, a matching skill, a place that fits, nothing already
-// answered, nearest first.
+// Which jobs go on the shelf, per APP_HANDOFF section 10's rules for version
+// one: verified employers only, a matching skill, a place that fits, nearest
+// first. Jobs the person said Na to stay hidden. Jobs they said Haan to stay on
+// the shelf, marked, so the shelf is one place for all their options
+// (iteration 04).
 
 import { JOBS, type Job } from '../data/jobs'
 import type { Places, Seeker } from './store'
@@ -23,7 +25,7 @@ export function recommend(seeker: Seeker, decisions: Record<string, string>): Jo
   return JOBS.filter((j) => j.badges.includes('verified'))
     .filter((j) => seeker.skills.includes(j.skill))
     .filter((j) => fits(j, seeker.places))
-    .filter((j) => !decisions[j.id])
+    .filter((j) => decisions[j.id] !== 'na')
     .sort((a, b) => (a.distanceKm ?? 1000) - (b.distanceKm ?? 1000))
 }
 

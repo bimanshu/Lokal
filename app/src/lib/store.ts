@@ -4,6 +4,7 @@
 import { useEffect, useReducer } from 'react'
 import type { ContactId, SkillId } from '../data/choices'
 import type { Gender, GuideId } from '../data/script'
+import { defaultLang, type Lang } from './i18n'
 
 export type Screen =
   | 'welcome'
@@ -14,7 +15,10 @@ export type Screen =
   | 'under18'
   | 'skills'
   | 'places'
+  /** The shelf of matching jobs (iteration 04). */
   | 'jobs'
+  /** One job, full screen, opened from the shelf. */
+  | 'job'
   | 'phone'
   | 'proof'
   | 'congrats'
@@ -39,6 +43,8 @@ export type Proof = {
 export type Application = { jobId: string; proof: Proof | null; at: number }
 
 export type Seeker = {
+  /** The language the guide speaks and the screens show (iteration 05). */
+  lang: Lang
   gender: Gender | null
   guide: GuideId
   guideChosenBy: 'default' | 'person'
@@ -56,10 +62,12 @@ export type AppState = {
   seeker: Seeker
   decisions: Record<string, 'haan' | 'na'>
   applications: Application[]
-  /** The job being applied for, between Haan and congratulations. */
+  /** The job being applied for, from Haan until the optional proof is done. */
   applyingFor: string | null
-  /** The cards for this round, fixed when the round starts so "1 of 3" holds. */
+  /** The jobs on the shelf for this round, fixed when the round starts. */
   round: string[]
+  /** The job open as a full-screen card. */
+  openJob: string | null
   /** Where a returning person left off; the welcome screen offers to carry on. */
   resume: Screen | null
   reports: string[]
@@ -68,6 +76,7 @@ export type AppState = {
 export const EMPTY: AppState = {
   screen: 'welcome',
   seeker: {
+    lang: defaultLang(),
     gender: null,
     guide: 'lakshmi',
     guideChosenBy: 'default',
@@ -83,6 +92,7 @@ export const EMPTY: AppState = {
   applications: [],
   applyingFor: null,
   round: [],
+  openJob: null,
   resume: null,
   reports: [],
 }
@@ -91,8 +101,12 @@ export type Action =
   | { type: 'go'; screen: Screen }
   | { type: 'seeker'; patch: Partial<Seeker> }
   | { type: 'round'; jobs: string[] }
+  | { type: 'open'; jobId: string | null }
   | { type: 'decide'; jobId: string; answer: 'haan' | 'na' }
-  | { type: 'apply'; proof: Proof | null }
+  /** Haan plus a phone number: the application is complete (iteration 01). */
+  | { type: 'apply' }
+  /** Optional proof of skill, added to the application afterwards. */
+  | { type: 'proof'; proof: Proof }
   | { type: 'report'; jobId: string }
   | { type: 'reset' }
 
@@ -104,6 +118,8 @@ function reducer(s: AppState, a: Action): AppState {
       return { ...s, seeker: { ...s.seeker, ...a.patch } }
     case 'round':
       return { ...s, round: a.jobs }
+    case 'open':
+      return { ...s, openJob: a.jobId }
     case 'decide':
       return {
         ...s,
@@ -111,10 +127,15 @@ function reducer(s: AppState, a: Action): AppState {
         applyingFor: a.answer === 'haan' ? a.jobId : s.applyingFor,
       }
     case 'apply':
-      if (!s.applyingFor) return s
+      if (!s.applyingFor || s.applications.some((x) => x.jobId === s.applyingFor)) return s
       return {
         ...s,
-        applications: [...s.applications, { jobId: s.applyingFor, proof: a.proof, at: Date.now() }],
+        applications: [...s.applications, { jobId: s.applyingFor, proof: null, at: Date.now() }],
+      }
+    case 'proof':
+      return {
+        ...s,
+        applications: s.applications.map((x) => (x.jobId === s.applyingFor ? { ...x, proof: a.proof } : x)),
       }
     case 'report':
       return {
@@ -123,7 +144,8 @@ function reducer(s: AppState, a: Action): AppState {
         decisions: { ...s.decisions, [a.jobId]: 'na' },
       }
     case 'reset':
-      return EMPTY
+      // The language is a preference, not personal data, so it stays.
+      return { ...EMPTY, seeker: { ...EMPTY.seeker, lang: s.seeker.lang } }
   }
 }
 

@@ -1,0 +1,365 @@
+# Saathi: iterations for the case study
+
+Each change to the seeker flow is logged here with what it was before, what it became, and why, so the case study can show how the design moved. Screenshots are kept in `iterations/<nn>-<name>/before/` and `after/`.
+
+**Recordings:** every line whose words changed got a new file name (`{id}.v2.mp3`), so the old recording is kept as the "before" and never plays under new words. Until the new lines and the Gujarati are recorded, those lines show as captions and stay silent. `node app/scripts/voice-batches.ts --missing` lists exactly what to record: 135 lines, about 10,200 characters, on 30 Nov 2026.
+
+The baseline is the build in commit `85c6d2c` (branch `claude/gifted-meitner-0xorx1`, 30 Nov 2026). Checking out that commit and running the app recreates any "before" screen at full resolution.
+
+---
+
+## 01 · Haan is the whole application
+
+**Status:** built on 30 Nov 2026. Screenshots in `iterations/01-haan-flow/after/`.
+
+**Before** (commit `85c6d2c`, screenshots in `iterations/01-haan-flow/before/`):
+
+1. Job card → **हाँ Haan**
+2. Phone number (first Haan only)
+3. "Have you done this work before?"
+   - **Yes:** photo, short video, or say where you worked. "Not now, continue" skips it.
+   - **No:** "How did you learn this work?" **No way to skip:** the person has to speak or type an answer.
+4. Congratulations
+5. How should the employer reach you? (first time only)
+6. Next card
+
+So after Haan there were up to four more steps before the congratulations.
+
+**After (proposed):**
+
+1. Job card → **हाँ Haan**
+2. Phone number (first Haan only)
+3. **Congratulations:** the application is complete here.
+4. How should the employer reach you? (first time only)
+5. **Make your Haan stronger (optional):** proof of skill, which can be skipped on every path, including "I haven't done this before".
+6. Next card
+
+**Why:**
+
+- The deck promises that "saying Haan is the whole application". The old flow broke that promise.
+- Proof of skill mostly serves the employer, by giving them stronger candidates to choose from. The seeker should never have to get past a step the employer put there, so it becomes optional and comes after the application is done.
+- On the "No" path someone who prefers voice, on a phone with no speech recognition, had to type before they could carry on. That's a dead end for the people Saathi is built for.
+- Proof of skill doesn't reduce no-shows: having the skill and turning up are different things. No-shows go down with a confirmed time, reminders and short distances, which belong to "how to reach you" and what comes after (open decision 6).
+- "Adding proof increases your chances" is only shown to the seeker once the employer side actually puts Haans with proof at the top of the list.
+
+**Where it came from:** a product review of the built flow on 30 Nov 2026, plus a walk-through of the running app that found the missing skip on the "No" path.
+
+**As built:**
+
+- Haan, plus the phone number the first time, completes the application and goes straight to the congratulations. Later Haans skip the phone step.
+- The proof screen is marked **"ज़रूरी नहीं · Optional"** and has **"अभी नहीं, आगे बढ़ें · Skip for now"** on every path, including "No, I haven't".
+- The guide introduces it with a new line: "चाहें तो काम देने वाले को अपने काम के बारे में थोड़ा और बताइए।" ("If you like, tell the employer a little more about your work.") It deliberately doesn't promise better chances (see Why).
+- After proof, or a skip, the person returns to the jobs shelf (04), where the guide asks "अब अगली नौकरी देखें?" and the job they applied for is marked "हाँ कहा".
+
+---
+
+## 02 · Lakshmi says your name
+
+**Status:** planned by the owner, not built yet.
+
+**Before:** every spoken line is pre-recorded, so the guide never says the person's name. The name only appears on screen ("बधाई हो, Sunita जी!").
+
+**After:** the guide addresses the person by name, as a friend would.
+
+**Trade-offs to settle while building it:**
+
+- Saying a name out loud needs speech generated on the spot, so it costs money per person, adds a delay, needs a data connection, and has to fall back to the recorded line when there's no connection.
+- The voice has to say real names correctly, such as Phoolmati and Bhagwanti, not only Sunita. A friend who gets your name wrong feels less like a friend than one who never says it. Check pronunciation before shipping.
+- The generated name has to sound like the same voice as the recorded lines around it.
+
+---
+
+## 03 · Tell people they can pick more than one
+
+**Status:** built on 30 Nov 2026. The new spoken lines still need recording. Screenshots in `iterations/03-choose-more-than-one/after/`.
+
+**Found by:** the owner, while testing the app on 30 Nov 2026.
+
+**Before** (commit `85c6d2c`, screenshots in `iterations/03-choose-more-than-one/before/`):
+
+The skill tiles and place options already allow several picks, but nothing tells the person so, and the words point the other way:
+
+- **Skills:** "आप कौन-सा काम जानती हैं? … नीचे तस्वीर चुनिए।" ("Which work do you know? … pick *a* picture below.") Both "कौन-सा" and "तस्वीर" are singular.
+- **Places:** "घर के पास, अपने शहर में, **या** किसी दूसरे शहर में?" ("Near home, in your town, **or** in another city?") The "or" reads as "choose one".
+- The only hint is "Pick at least one" on the disabled button, which is in English only and disappears after the first pick. Someone who prefers voice and Hindi gets no hint at all.
+
+So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and never learns they could have picked both.
+
+**After (proposed):**
+
+- **Spoken and shown:** the guide's question says it, in listener-neutral Hindi so it works for any listener. For example:
+  - Skills: "जो-जो काम आता है, सब चुनिए।" ("Pick all the work you know.")
+  - Places: "जहाँ-जहाँ काम करना ठीक लगे, सब चुनिए।" ("Pick every place that works for you.")
+  - A native speaker reviews the wording before it's recorded.
+- **A short line under the question,** shown the whole time the screen is open, not only before the first pick: "एक से ज़्यादा चुन सकते हैं · You can pick more than one" (wording to be reviewed).
+- **The button counts the picks,** for example "आगे बढ़ें · 2 चुने" / "Continue · 2 picked", so each extra tap visibly adds up.
+
+**Cost:** the spoken skills and places lines change, so `skills_n/w/m` and `places_n/w/m` have to be re-recorded for both guides: 6 lines each. Do Lakshmi's together with her move to the new voice, and record Gopal's 6 in his existing voice.
+
+**Why:** rule 1 says every step works by speaking or tapping, and a choice nobody knows about only works for people who stumble on it. Fewer skills picked means fewer jobs shown, which lowers the Haan rate in the first session, the main metric.
+
+**As built:**
+
+- **Spoken:** the questions use the plural that Hindi speakers use naturally. "आप कौन-कौन से काम जानती हैं? … नीचे की तस्वीरों में से सब चुनिए।" ("Which kinds of work… pick all"), and "आप कहाँ-कहाँ काम करना चाहेंगी? … जितनी जगहें ठीक लगें, सब चुनिए।" The "or" between the places is gone.
+- **Shown:** a line under the question the whole time, with two overlapping "picked" checks: **"जितने चाहें, उतने चुनिए · Pick as many as you like"**.
+- **Counted:** the button reads "आगे बढ़ें · 2 चुने / Continue · 2 picked" and "नौकरियाँ देखें · 2 चुनीं / See jobs · 2 picked". Before the first pick it says "कोई काम चुनिए" / "कोई जगह चुनिए" in Hindi as well, not only in English.
+
+---
+
+## 04 · A shelf of jobs first, then one card at a time
+
+**Status:** built on 30 Nov 2026. The shelf's spoken line still needs recording. Screenshots in `iterations/04-shelf-then-cards/after/`.
+
+**Later:** the shelf's list of rows was discarded in **09**: to the owner it also felt a little overwhelming. The idea stays (all the matching jobs in one place, then one full card to decide on); only the layout changed, to two columns of tall cards.
+
+**Before** (commit `85c6d2c`, screenshots in `iterations/04-shelf-then-cards/before/`):
+
+- After the places step, the person goes straight into **one full-screen job card at a time** ("1 / 3").
+- **Na removes the job for good.** Swiping up on the video does the same as Na. There's no way back to a job they passed.
+- There's no overview of the jobs that matched. The only list appears at the very end and shows just the jobs they said Haan to.
+
+**After (decided):**
+
+1. **The shelf:** all the jobs that match their work and places, in one scrollable list. The guide says how many she found.
+2. **Tap a job** to open it as a full-screen **card**: the video, details, Haan and Na, as before.
+3. **Swipe up / down on the card** goes to the next / previous job. Swiping becomes moving around, not deciding.
+4. **Back** returns to the shelf, to the same place in the list.
+
+**Why:**
+
+- One job at a time takes too long when someone wants to see everything on offer.
+- Every Na in a one-way stream is a likely drop-off point: if the next card doesn't appeal, the person leaves. A shelf always shows what's left, so a Na isn't a dead end. This is a hypothesis; the Na and exit rates per card will show whether it holds.
+- It matches why Saathi is an app and not a WhatsApp chat: one place to explore all the options. The old design moved in one direction only, like a chat.
+- Opening a job still gives the single full-screen card, so the decision itself stays one job at a time, which keeps it easy.
+
+**How the shelf avoids overload (decided):** overload was the reason for choosing a stream in the first place, so the shelf is designed to be read without reading.
+
+- **Each row** has a photo of the workplace, a picture icon for the type of work, the pay in big digits, distance and hours as icons, and a Verified mark.
+- **At most five or six rows** when the shelf opens.
+- **The guide introduces the shelf** with one line. The owner's draft: "ये रहे कुछ कार्ड आपके स्किल्स और लोकेशन के बेसिस पे। कोई भी चुनिए, और मैं अधिक जानकारी दे सकती हूँ।" ("Here are some jobs based on your skills and location. Pick any one and I can tell you more.")
+  - It needs a Gopal version ("दे सकता हूँ").
+  - "अधिक जानकारी" is formal, written Hindi. A friend would say something like "उसके बारे में पूरा बताऊँगी". A native speaker should review it.
+  - How many jobs there are, and which is nearest, are shown on screen rather than spoken, because the recorded lines contain no numbers (see 02 for what spoken numbers and names would cost).
+- **No reading aloud on the shelf itself.** Tapping a row opens the full card, and the guide reads that job there.
+
+**To settle while building it:**
+
+- **What Na means now.** Proposed: Na means "not for me". It hides the job from the shelf and opens the next card, so the decision signal is kept. Swiping only moves between jobs and records nothing.
+- **Metrics change meaning.** "Haan rate per card shown" turns into how many jobs are opened from the shelf, and Haans per opened job. The main metric, at least one Haan in the first session, stays the same.
+- **The new shelf line** has to be recorded for both guides, so batch it with the other re-recordings (03 and Lakshmi's new voice).
+
+**As built:**
+
+- **The shelf** shows "3 नौकरियाँ मिलीं · 3 jobs found" and one row per job: photo, the work as a picture in the photo's corner, pay in big digits, distance and hours as icons, and the Verified mark. The nearest job is tagged "सबसे पास". Six rows show at first, then "See n more".
+- **Jobs the person said Haan to stay on the shelf,** marked "✓ हाँ कहा", so the shelf really is one place for all their options. Jobs they said Na to leave it. This changes recommendation rule 4 in APP_HANDOFF section 10, which used to hide every answered job.
+- **"Change places / Add work" moved from the bottom bar to the end of the list.** The shelf's main action is opening a job, so its bottom bar holds only the language chip. With the buttons in the bar, only two rows fitted on a 375×812 phone; now three fit.
+- **The card:** swipe up for the next job and down for the previous one, with resistance at either end. The card rises in from the side it came from. "2 / 3" shows its place on the shelf. Back returns to the shelf.
+- **Na means "not for me":** the job leaves the shelf, the next one opens, and the guide says "कोई बात नहीं। यह रही अगली नौकरी।". A job already applied for shows "आपने हाँ कहा · You said Haan" and a "Next job" button instead of Haan and Na.
+- **The deck's "Up-down swipe needs no teaching"** still applies, but swiping is now for moving between jobs, not for saying no.
+
+---
+
+## 05 · Change language in one tap, from any screen
+
+**Status:** built on 30 Nov 2026 with Hindi and Gujarati. The Gujarati is silent until it's recorded, and needs a native speaker's review. Screenshots in `iterations/05-language-button/after/`.
+
+**Before** (commit `85c6d2c`, screenshots in `iterations/05-language-button/before/`):
+
+- The language is fixed: the guide speaks Hindi, an English caption sits under it, and speech recognition listens for Hindi.
+- There's no way to change it anywhere, not even in the settings sheet.
+
+**After (decided):**
+
+- **One language button, on every screen,** in the bottom bar alongside the main buttons. It isn't hidden in a menu.
+- **One tap** changes the guide's voice, the captions and the language the mic listens for.
+
+**Why:**
+
+- Saathi is for people who aren't comfortable with apps, whether or not they can read. For them, the wrong language is the first wall, and a setting tucked inside a menu might as well not exist.
+- It follows the same rule as the mic and the picture choices: everything a person needs is on the screen, one tap away.
+
+**To settle while building it:**
+
+- **Mis-taps in the bottom bar.** That bar holds each screen's one main action (the mic, Haan, Continue), right under the thumb. A stray tap on the language button mid-flow would switch everything, for exactly the people least able to find their way back. Keep the button small and to the side, away from the main action, and make switching easy to undo: for example, after a tap the guide asks in the new language, with one tap to go back.
+- **Languages: Hindi and Gujarati** (decided 30 Nov 2026). Gujarati fits the sample jobs and cities already in the app (Ahmedabad, Surat) and the owner's own city (Vadodara). Nothing about the jobs needs to move. Adding it means:
+  - **Every line in Gujarati:** the guide's script, the skill, place and contact labels, and each job's spoken line, all reviewed by a native Gujarati speaker before recording.
+  - **Both guides' voices in Gujarati,** about 7,700 characters per take. Decide whether Lakshmi and Gopal keep the same voice, speaking Gujarati through ElevenLabs' multilingual model so the character stays the same person, or get a native Gujarati voice each. Try a few lines in the same voice first, and only switch if it sounds non-native.
+  - **The mic listens in Gujarati** (`gu-IN` in Chrome), and the number reading handles Gujarati number words for age, phone and distance, as it already does for Hindi.
+  - **A font for Gujarati script.** Hind covers only Devanagari. Hind Vadodara is the same family's Gujarati cut (ITF), so both scripts would look like one family. That's a new font package to add.
+  - **Money stays in 0–9 digits** (₹9,000), not Gujarati digits, as Gujarati apps and papers mostly do for prices. This keeps rule 3 the same in both languages.
+- **The second line under each caption.** Today it's Hindi large with English small underneath. With another language chosen, what goes underneath: Hindi, English, or nothing?
+- **The default.** Start in the phone's own language when there's a recording for it, and remember the choice between visits.
+
+---
+
+**As built:**
+
+- **The chip** names the other language in its own script ("ગુજરાતી" / "हिंदी") next to a round glyph (ગ / अ). One tap switches everything: words, the guide's voice, the mic (`gu-IN`) and number reading. Tapping it again switches back.
+- **Where it sits:** on every screen it has its own row at the top of the bottom bar, at the left, away from the main button. The welcome screen has it just above Start. Settings also has a "भाषा · Language" choice.
+- **First version, and why it changed:** the chip first floated just above the bottom bar. On the gender screen it then sat on top of "Prefer not to say", which is exactly the mis-tap risk noted above. It moved into the bar. The bar got taller as a result, so the job photo was shortened (52% → 45% of the screen height) to keep pay, distance and hours visible. On phones under 880px tall, the two guides and the gender answers also got a little smaller, so all three answers stay in view.
+- **Switching mid-screen** repeats the current question, or the job being read, in the new language, so the switch is heard straight away.
+- **English stayed as the second line** in both languages (removed in 07). Money stays in 0–9 digits.
+- **Gujarati forms of address:** the congratulations say "અભિનંદન, Sunita બેન!" (or ભાઈ), the way people speak in Gujarat, instead of Hindi's "जी".
+- **Defaults:** the app starts in Gujarati when the phone's language is Gujarati, otherwise Hindi. "Delete my details" keeps the language, because it's a preference, not personal data.
+- **Font:** Hind Vadodara for Gujarati, the same family as Hind (added as `@fontsource/hind-vadodara`, OFL).
+
+---
+
+## 06 · Change any detail you've given, at any time
+
+**Status:** planned by the owner on 30 Nov 2026 (raised during interview prep), not built yet.
+
+**Before** (current build, screenshots in `iterations/06-change-your-details/before/`):
+
+- **The settings sheet** ("आपकी जानकारी · Your details") shows name, age, phone and skills as read-only text. Nothing there can be changed. Places, gender and how to be reached aren't shown at all.
+- **Where things can be changed today:**
+  - **Name, age, phone:** only through the readback chip ("बदलें") while the question is being asked. After that, the only way back is pressing Back repeatedly through the screens, which nobody would find.
+  - **Skills and places:** "Add work" and "Change places", under the job list (iteration 04) and on the "no more jobs" screen.
+  - **Age:** also "Change my age" on the under-18 screen.
+  - **Gender:** can't be changed. Switching the guide in settings doesn't change it, so the listener forms (जानती/जानते) stay as first answered.
+  - **How to be reached:** can't be changed.
+
+**After (proposed):**
+
+- **Each detail in the settings sheet becomes a row** (name, age, phone, gender, skills, places, how to be reached), each with a **"बदलें · Change"** button.
+- **Change reopens just that one question,** on the same speak-or-tap screen, then **returns the person to where they were** (the shelf, a card, wherever they opened settings from), not through the rest of onboarding.
+- **Changing skills or places refreshes the job list** (iteration 04), and the guide says what changed, for example how many jobs fit now.
+
+**Why:**
+
+- People make mistakes and change their minds: a misheard name, a new phone, a new skill, being ready to move to a city. A friend lets you correct what you said. A form that locks your answers doesn't.
+- It lowers the cost of asking before showing any jobs: six answers and about 32 seconds before the first job weigh less if any answer can be fixed later in one tap.
+- Settings already change the guide and the language in one tap. The person's own answers deserve the same.
+
+**To settle while building it:**
+
+- **Phone:** Haans already sent carry the old number. Do employers get the new one for past Haans, or only for future ones? Tell the person which, in the guide's words.
+- **Age:** editing it is an easy way past the under-18 gate. Age is self-reported anyway, so it's no weaker than asking up front, but the case study should say so plainly instead of implying the gate is a safeguard.
+- **Gender:** changing it changes the listener forms and could re-suggest a guide. Don't switch the guide automatically: the person may have chosen theirs.
+- **Places in the sheet:** show them as the same pictures (home, auto, train) with the radius or cities, not as text.
+- **Haans already sent:** changing skills or places doesn't withdraw them. They stay marked on the job list.
+
+---
+
+## 07 · One language on screen at a time, and English as a choice
+
+**Status:** built on 30 Nov 2026. English is silent until it's recorded. Screenshots in `iterations/07-one-language/`.
+
+**Before** (screenshots in `before/`):
+
+- Every line came in two languages: the chosen one large, and English small underneath (APP_HANDOFF rule 2: "Hindi first, English under it"). That applied to buttons, the guide's bubble, every picture label, hints, facts on the job card, badges and settings.
+- The language chip switched between Hindi and Gujarati only.
+
+**After:**
+
+- **Only the chosen language is on screen.** The English second line is gone everywhere. Buttons, labels, hints, the job card, badges, the "sample data" notes and settings all speak one language.
+- **English is now one of the languages,** alongside हिंदी and ગુજરાતી, with its own words throughout: the guide's lines, the labels, the jobs, and the "unofficial concept, not affiliated with Lokal, sample data" note.
+- **The chip became a three-way switch,** "हिंदी | ગુજરાતી | English", each written in its own script and each one tap away. It's the same switch in every bottom bar, on the welcome screen and in settings.
+- **Words that only existed in English now exist in every language,** for example the place hints ("पैदल / बस या ऑटो से / शहर बदलने को तैयार"), "AI से बनी फ़ोटो", "शिकायत करें", and the delete warning.
+- **Type:** in English the page uses Author, the Latin face, and the big labels are about 10% smaller than in Hindi or Gujarati (APP_HANDOFF section 11's "Hindi runs about 10% larger"). That lets "Yes, that's right" fit on one line.
+- **The default** stays Gujarati on a Gujarati phone and Hindi otherwise, never English. Most phones in India ship set to English whatever their owner reads.
+
+**Why:**
+
+- The owner's call: two languages at once is noise. People pick their language, and everything should then be in it.
+- With one line per label, every button, tile and row is shorter and calmer, and more of the screen goes to the content: more skill tiles fit, and job cards read in one line per fact.
+- English as a choice keeps the prototype readable by anyone who doesn't read Hindi or Gujarati, including an interview panel, and keeps the disclaimer readable for them.
+
+**Cost:** every guide line, label and job now needs recording in English too, in both voices. `voice-batches.ts --missing` now lists 254 lines, about 17,800 characters, across the changed Hindi lines, Gujarati and English.
+
+**Not done yet:** labels read by screen readers (`aria-label`s) are still in English in every language.
+
+---
+
+## 08 · Visual polish, after Duolingo
+
+**Status:** built on 30 Nov 2026. Visual changes only: the flow, the behaviour and every word stay the same. Screenshots of all 17 screens are in `iterations/08-visual-polish/before/` and `after/` (Hindi), plus `after/english/` and two screens in `after/gujarati/`.
+
+**Found by:** the owner, looking at the built app: "our app looks too mid." The owner picked Duolingo as the reference, because it does what Saathi needs: a friendly guide character who asks one thing at a time, for people who aren't experts.
+
+**References (Mobbin, Duolingo iOS):** the [onboarding flow](https://mobbin.com/flows/b0b4f93f-5637-46ec-9d77-49ecda6b991d) (guide plus speech bubble, outlined answers, one big button), [picture choices](https://mobbin.com/screens/e7b65408-549c-4369-8c6d-6f7c97b2bfc8), the [lesson-complete celebration](https://mobbin.com/screens/fe966528-929c-475b-b917-9b342e3868a5) and the [correct-answer banner](https://mobbin.com/screens/ef9d6413-1e91-4f2c-8317-25d63ceee5bf). Saathi borrows Duolingo's patterns, not its look. It keeps Lokal's colours and its own guides, and copies no Duolingo art, colours or type.
+
+**Before** (`before/`):
+
+- Flat, pill-shaped buttons and soft-shadowed white cards on grey, so nothing looked pressable or picked with any confidence.
+- A large peach panel at the top of every screen, with the guide small inside it.
+- Progress as four small dots.
+- The mic as a round button with its word underneath, so it read as an icon, not the main action.
+- A congratulations screen that was the same peach panel with a tick.
+- On the job card, the guide's face in the top bar was cropped to just her hair.
+
+**After** (`after/`):
+
+- **Chunky controls.** Every button, card and tile has a 2px edge and a solid 4px lip underneath, and pressing pushes it down into the lip. The primary button is Lokal yellow with a darker yellow lip. Corners are 16px instead of pills.
+- **Picked means the guide's colour.** A picked tile, place, chip or readback takes the guide's tint, edge and text colour, with a check that pops in: orange for Lakshmi, purple for Gopal. Colour is never the only cue, because the check stays.
+- **White screens.** #F4F4F4 is now the well colour: the progress track, the language switch and disabled buttons.
+- **The guide on their own tile, beside a bordered bubble** with a tail, in place of the full-width panel. The replay button is a speaker in the guide's colour. With both guides on screen, the bubble's tail points at whoever is talking.
+- **A thick progress bar** with a light streak along the top, in place of the dots. The newest part grows in when a question opens, and the bar is never full while a question is still open.
+- **The mic is a wide "बोलिए" button** with the mic icon inside, like Duolingo's "Tap to speak". "लिखें" sits beside it as a chunky button. Where picking is the main way to answer (skills, places, proof), the mic is a square button beside Continue. While listening, it turns the guide's colour and a ring breathes out from it.
+- **Haan and Na carry a tick and a cross**, so the choice reads without the word.
+- **Congratulations celebrate.** The guide is on a big tile with sparkles and the green seal on its corner, and the title is in the guide's colour. The job they said Haan to shows as three tiles in Lokal's spectrum: pay (yellow), where (magenta) and hours (purple). The tiles are labelled by icons, so no new words were needed. The guide, the words and the tiles enter 100ms apart, and the sparkles twinkle three times and stop.
+- **Welcome** is full-bleed Lokal yellow, like a splash screen, with a bolder wordmark and bigger guides.
+- **Type is bolder:** buttons, labels and titles are at 700. The font files are the bold cuts of Hind and Hind Vadodara (already installed) and Author's bold, from the same Fontshare link.
+
+**Why:**
+
+- Saathi is for people who aren't comfortable with apps. A button that looks pressable and a card that looks picked carry meaning without reading, which is the same job the pictures and the voice do.
+- The guide is the product's warmth, and the peach panel had made her small. On her own tile beside the bubble she's the clear speaker, and the question gets more room.
+- Saying Haan is the moment Saathi exists for, and the old congratulations didn't feel like one. The tiles also show, in pictures and numbers, what the person just said yes to.
+
+**Accessibility and motion, checked:**
+
+- **Contrast**, measured:
+
+  | Pair | Ratio |
+  |---|---|
+  | Picked text on Lakshmi's tint, `#B23E00` on `#FFEDE2` | 5.2:1 |
+  | Picked text on Gopal's tint, `#6500AA` on `#F3E9FA` | 8.4:1 |
+  | The title in Lakshmi's colour, `#D64B00` on white | 4.3:1 (it's large text) |
+  | White on the magenta tile band | 5.7:1 |
+  | White on the purple tile band | 9.8:1 |
+  | A disabled button's words, `#6B6B6B` on the well | 4.9:1, so "Pick at least one" still reads |
+
+  Text fields keep their darker 3.4:1 edge.
+- **Reduced motion:** the press, the check pop, the progress growth, the celebration entrance and the sparkles all sit behind `prefers-reduced-motion`.
+- **Screen readers:** the progress bar is a `progressbar` with its value, and the recap tiles are one labelled image.
+
+**Not verified:**
+
+- The listening state, which can't be triggered in a headless browser.
+- Everything on a real phone.
+- Gujarati beyond two screens (skills and the job card).
+- The owner's Agentation notes, which haven't arrived yet. This pass was done without them.
+
+---
+
+## 09 · Two columns of tall cards instead of the shelf's rows
+
+**Status:** built on 30 Nov 2026. Visual change only: the same jobs, in the same order, still open the same full card. Screenshots in `iterations/09-two-column-cards/before/` and `after/` (Hindi, plus one in English).
+
+**Discarded:** the shelf as a list of rows (04, restyled in 08). In the owner's words, it "also felt a little overwhelming". The one-card-at-a-time stream it replaced was overwhelming in its own way, and so was a list where each row packed a small photo, the pay, the work, the distance and the hours side by side.
+
+**Before** (`before/`): one job per row, with a small square photo on the left. Beside it were the pay, the work, the distance, the hours, the Verified mark and the Nearest tag: seven things to read per row, at three rows a screen.
+
+**After** (`after/`), a Pinterest-like grid:
+
+- **Two columns of tall cards.** Each is a 3:4 photo of the workplace with three lines under it: the pay in big digits, the work, and how far. The photo carries the type-of-work picture, the Verified mark and the Nearest or Applied tag. The first screen shows two whole cards, and the next one peeks in below to show there's more.
+- **The two cards in a row line up** and share a height, so the photos sit side by side. A first version had the right column sitting lower, like a Pinterest wall; the owner asked for the rows aligned instead. The order doesn't change (left, right, left, right), so a screen reader still hears the nearest job first.
+- **The hours moved to the full card.** It shows them, and the guide reads them out when the job opens.
+
+**Why:**
+
+- The photo is what someone who prefers pictures can read at a glance, so it gets most of the card, as on Pinterest and in reels.
+- Fewer things per card, and fewer cards a screen, means less to take in at once. Each tap still opens one full card to decide on, so deciding stays one job at a time.
+
+**To watch:** how many jobs people open from the shelf, against the list it replaced. Two cards a screen means more scrolling to reach the sixth job.
+
+---
+
+## Decisions reviewed and kept
+
+These were questioned in the same review and kept, with the reason, so the case study can show they were deliberate.
+
+- **Who Saathi is for:** people who aren't comfortable with apps, whether or not they read. That includes people who can read but find apps hard, as well as people with low literacy. Voice, pictures and one-tap language are for all of them, not only for people who can't read.
+- **Age is asked before any job is shown.** It sets expectations from the start: a 15-year-old is never shown a driving job and then told later they can't have it. Jobs can have age limits beyond 18 (security guard roles are often 21+), so the actual number is needed, not only "18 or older?".
+- **Name is asked before any job is shown.** The guide uses it to address the person, which is part of feeling like a friend rather than a form (see 02).

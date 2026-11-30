@@ -1,7 +1,12 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { useApp, useLang } from '../lib/app'
+import { LANG_NAME, LANG_NAME_EN, LANGS } from '../lib/i18n'
 import { Back, Person } from './Icons'
 
-/** A button with the Hindi word large and the English under it (rule 2). */
+/**
+ * A button in the person's language (iteration 07: one language at a time).
+ * `hi` is the Hindi or Gujarati words (callers pass t(…)), `en` the English.
+ */
 export function Btn({
   hi,
   en,
@@ -23,6 +28,7 @@ export function Btn({
   icon?: ReactNode
   form?: string
 }) {
+  const lang = useLang()
   return (
     <button
       type={type}
@@ -30,14 +36,10 @@ export function Btn({
       className={`btn btn--${kind}${block ? ' btn--block' : ''}`}
       onClick={onClick}
       disabled={disabled}
-      aria-label={`${en} · ${hi}`}
     >
-      <span className="btn__hi" lang="hi" aria-hidden="true">
+      <span className="btn__hi" lang={lang}>
         {icon}
-        {hi}
-      </span>
-      <span className="btn__en" aria-hidden="true">
-        {en}
+        {lang === 'en' ? en : hi}
       </span>
     </button>
   )
@@ -48,12 +50,21 @@ export function TopBar({
   step,
   steps = 4,
   onMenu,
+  children,
 }: {
   onBack?: () => void
   step?: number
   steps?: number
   onMenu?: () => void
+  children?: ReactNode
 }) {
+  // Iteration 08: a thick bar, as in Duolingo, instead of four small dots. It
+  // never reads full while a question is still open (step / (steps + 1)), and
+  // the newest part grows in when the screen opens (--grow, of the fill's width).
+  const fill =
+    step !== undefined
+      ? ({ width: `${(step / (steps + 1)) * 100}%`, '--grow': `${100 / step}%` } as CSSProperties)
+      : undefined
   return (
     <header className="topbar">
       {onBack ? (
@@ -61,32 +72,77 @@ export function TopBar({
           <Back />
         </button>
       ) : (
-        <span style={{ width: 44 }} />
+        <span className="topbar__gap" />
       )}
-      <div className="topbar__spacer" />
-      {step !== undefined && (
-        <div className="progress" role="img" aria-label={`Step ${step} of ${steps}`}>
-          {Array.from({ length: steps }, (_, i) => (
-            <span
-              key={i}
-              className="progress__dot"
-              data-state={i + 1 < step ? 'done' : i + 1 === step ? 'now' : 'todo'}
-            />
-          ))}
+      {step !== undefined ? (
+        <div
+          className="progress"
+          role="progressbar"
+          aria-label="Your progress"
+          aria-valuemin={0}
+          aria-valuemax={steps}
+          aria-valuenow={step}
+          aria-valuetext={`Step ${step} of ${steps}`}
+        >
+          <span className="progress__fill" style={fill} />
         </div>
+      ) : (
+        <div className="topbar__spacer" />
       )}
-      <div className="topbar__spacer" />
+      {children}
       {onMenu ? (
         <button type="button" className="icon-btn" onClick={onMenu} aria-label="Your details and settings">
           <Person />
         </button>
       ) : (
-        <span style={{ width: 44 }} />
+        <span className="topbar__gap" />
       )}
     </header>
   )
 }
 
-export function Dock({ children, split = false }: { children: ReactNode; split?: boolean }) {
-  return <div className={`dock${split ? ' dock--split' : ''}`}>{children}</div>
+/**
+ * The language switch (iterations 05 and 07): on every screen, at the bottom
+ * with the main buttons, never inside a menu. All three languages are always
+ * in view, each written in its own script, so the person who needs one can
+ * read it, and any of them is one tap away. It has its own row, off to the
+ * side, so it's never mistaken for the main action.
+ */
+export function LangSwitch({ className = '' }: { className?: string }) {
+  const { state, dispatch } = useApp()
+  const lang = state.seeker.lang
+  return (
+    <div className={`lang-switch ${className}`} role="radiogroup" aria-label="Language · भाषा · ભાષા">
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          type="button"
+          role="radio"
+          className="lang-switch__opt"
+          lang={l}
+          aria-checked={l === lang}
+          aria-label={l === 'en' ? 'English' : `${LANG_NAME[l]} · ${LANG_NAME_EN[l]}`}
+          onClick={() => l !== lang && dispatch({ type: 'seeker', patch: { lang: l } })}
+        >
+          {LANG_NAME[l]}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * The bottom action area. Every dock carries the language switch. A slim dock
+ * holds only the switch, for screens whose main action is in the content (the
+ * shelf); its screen uses `.screen--slimdock`.
+ */
+export function Dock({ children, split = false, slim = false }: { children?: ReactNode; split?: boolean; slim?: boolean }) {
+  return (
+    <div className={`dock${split ? ' dock--split' : ''}${slim ? ' dock--slim' : ''}`}>
+      <div className="dock__langrow">
+        <LangSwitch />
+      </div>
+      {children}
+    </div>
+  )
 }

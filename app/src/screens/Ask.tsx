@@ -8,7 +8,7 @@ import { Keyboard, Mic as MicIcon, Pencil } from '../components/Icons'
 import { MicButton, SideButton } from '../components/Mic'
 import { Stage } from '../components/Stage'
 import type { LineId, Said } from '../data/script'
-import { useApp, useIntro, useLine } from '../lib/app'
+import { useApp, useIntro, useLang, useLine, useT } from '../lib/app'
 import { useListen, type Miss } from '../lib/listen'
 import { speak } from '../lib/voice'
 
@@ -19,7 +19,7 @@ export type AskProps<V> = {
   parse: (text: string) => V | null
   /** Shown on the chip and in the field. */
   show: (value: V) => string
-  /** Checks a typed value. Returns an error in Hindi and English, or null. */
+  /** Checks a typed value. Returns an error (`hi`: Hindi or Gujarati, `en`: English), or null. */
   check?: (value: V | null) => { hi: string; en: string } | null
   confirmLine: LineId
   field: {
@@ -41,6 +41,8 @@ export type AskProps<V> = {
 export function Ask<V>(p: AskProps<V>) {
   const { state, openMenu } = useApp()
   const line = useLine()
+  const t = useT()
+  const lang = useLang()
   const guide = state.seeker.guide
   const listen = useListen()
   const [value, setValue] = useState<V | null>(p.initial ?? null)
@@ -93,9 +95,10 @@ export function Ask<V>(p: AskProps<V>) {
   function submitTyped(e: FormEvent) {
     e.preventDefault()
     const v = p.parse(text)
-    const err = p.check ? p.check(v) : v === null ? { hi: 'यहाँ लिखिए', en: 'Type your answer here' } : null
+    const empty = { hi: t('यहाँ लिखिए', 'અહીં લખો', 'Type your answer here'), en: 'Type your answer here' }
+    const err = p.check ? p.check(v) : v === null ? empty : null
     if (err || v === null) {
-      setError(err ?? { hi: 'यहाँ लिखिए', en: 'Type your answer here' })
+      setError(err ?? empty)
       inputRef.current?.focus()
       return
     }
@@ -115,8 +118,7 @@ export function Ask<V>(p: AskProps<V>) {
             <span className="answer__value">{p.show(value)}</span>
             <span className="answer__edit">
               <Pencil />
-              <span lang="hi">बदलें</span>
-              <span>Change</span>
+              <span lang={lang}>{t('बदलें', 'બદલો', 'Change')}</span>
             </span>
           </button>
         )}
@@ -130,10 +132,9 @@ export function Ask<V>(p: AskProps<V>) {
         {mode === 'type' && !listening && (
           <form className="field" onSubmit={submitTyped} noValidate id="ask-form">
             <label className="field__label" htmlFor="ask-input">
-              <span className="hi" lang="hi">
-                {p.field.hi}
-              </span>{' '}
-              · {p.field.en}
+              <span className="hi" lang={lang}>
+                {lang === 'en' ? p.field.en : p.field.hi}
+              </span>
             </label>
             <input
               ref={inputRef}
@@ -155,7 +156,7 @@ export function Ask<V>(p: AskProps<V>) {
             />
             {error && (
               <p className="field__error" id="ask-error">
-                <span lang="hi">{error.hi}</span> · {error.en}
+                <span lang={lang}>{lang === 'en' ? error.en : error.hi}</span>
               </p>
             )}
           </form>
@@ -163,9 +164,9 @@ export function Ask<V>(p: AskProps<V>) {
 
         {mode === 'ask' && !listening && (
           <p className="hint">
-            <span lang="hi">माइक दबाकर बोलिए, या लिखिए।</span>
-            <br />
-            Tap the mic and speak, or type.
+            <span lang={lang}>
+              {t('माइक दबाकर बोलिए, या लिखिए।', 'માઇક દબાવીને બોલો, અથવા લખો.', 'Tap the mic and speak, or type.')}
+            </span>
           </p>
         )}
         {p.below}
@@ -173,15 +174,15 @@ export function Ask<V>(p: AskProps<V>) {
 
       {mode === 'confirm' && !listening ? (
         <Dock split>
-          <Btn kind="secondary" hi="फिर से बोलें" en="Say it again" onClick={pressMic} icon={null} />
-          <Btn hi="हाँ, सही है" en="Yes, that’s right" onClick={() => value !== null && p.onDone(value)} />
+          <Btn kind="secondary" hi={t('फिर से बोलें', 'ફરી બોલો', 'Say it again')} en="Say it again" onClick={pressMic} icon={null} />
+          <Btn hi={t('हाँ, सही है', 'હા, બરાબર છે', 'Yes, that’s right')} en="Yes, that’s right" onClick={() => value !== null && p.onDone(value)} />
         </Dock>
       ) : mode === 'type' && !listening ? (
         <Dock>
           {listen.supported && (
             <SideButton
               icon={<MicIcon />}
-              hi="बोलें"
+              hi={t('बोलें', 'બોલો', 'Speak')}
               en="Speak"
               label="Speak instead"
               onClick={() => {
@@ -191,26 +192,25 @@ export function Ask<V>(p: AskProps<V>) {
             />
           )}
           <div style={{ flex: 1 }}>
-            <Btn block hi="आगे बढ़ें" en="Continue" type="submit" form="ask-form" />
+            <Btn block hi={t('आगे बढ़ें', 'આગળ વધો', 'Continue')} en="Continue" type="submit" form="ask-form" />
           </div>
         </Dock>
       ) : (
         <Dock>
-          <div className="dock__side">
-            <SideButton
-              icon={<Keyboard />}
-              hi="लिखें"
-              en="Type"
-              label="Type instead"
-              onClick={() => openKeyboard(value !== null ? p.show(value) : '')}
-            />
-          </div>
+          <SideButton
+            icon={<Keyboard />}
+            hi={t('लिखें', 'લખો', 'Type')}
+            en="Type"
+            label="Type instead"
+            onClick={() => openKeyboard(value !== null ? p.show(value) : '')}
+          />
           {listen.supported ? (
             <MicButton state={listen.state} guide={guide} onPress={pressMic} />
           ) : (
-            <Btn hi="लिखकर बताएँ" en="Type your answer" onClick={() => openKeyboard()} />
+            <div style={{ flex: 1 }}>
+              <Btn block hi={t('लिखकर बताएँ', 'લખીને કહો', 'Type your answer')} en="Type your answer" onClick={() => openKeyboard()} />
+            </div>
           )}
-          <div className="dock__side" />
         </Dock>
       )}
     </main>

@@ -3,6 +3,9 @@
 //
 //   node scripts/split-voice.ts <batch.mp3> <guide> <batch-name> <batches.json>
 //
+// Gujarati batches are named "gu-onboarding" and so on, and land in
+// public/audio/{guide}/gu.
+//
 // It refuses to write anything when the number of pieces doesn't match the
 // number of lines, so a batch never ends up with lines shifted by one.
 
@@ -16,7 +19,13 @@ if (!input || !guide || !name || !batchesPath) {
   process.exit(1)
 }
 
-const batches = JSON.parse(readFileSync(batchesPath, 'utf8')) as { guide: string; name: string; files: string[] }[]
+const batches = JSON.parse(readFileSync(batchesPath, 'utf8')) as {
+  guide: string
+  name: string
+  /** Folder under public/audio, e.g. "lakshmi" or "lakshmi/gu". */
+  dir?: string
+  files: string[]
+}[]
 const batch = batches.find((b) => b.guide === guide && b.name === name)
 if (!batch) throw new Error(`No batch ${guide}/${name}`)
 
@@ -91,7 +100,7 @@ if (pieces.length !== batch.files.length) {
   process.exit(2)
 }
 
-const outDir = join(import.meta.dirname, '..', 'public', 'audio', guide)
+const outDir = join(import.meta.dirname, '..', 'public', 'audio', batch.dir ?? guide)
 mkdirSync(outDir, { recursive: true })
 
 pieces.forEach(([a, b], i) => {
