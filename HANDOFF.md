@@ -2,7 +2,9 @@
 
 Read this file first. It has everything another session needs to pick up the work: what the deck is, where the code is, how it was built, every decision made so far, what's unfinished, and the original brief (Appendix A).
 
-Last updated: Sat 28 Nov 2026. The interview is **Tue 1 Dec**.
+Last updated: Mon 30 Nov 2026. The interview is **Tue 1 Dec**.
+
+**Building the app?** Start with [`APP_HANDOFF.md`](APP_HANDOFF.md): the seeker app's flow, scripts, data and open decisions. This file covers the deck.
 
 ---
 

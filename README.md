@@ -2,6 +2,8 @@
 
 A 15-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
 
+For the app itself, see [`APP_HANDOFF.md`](APP_HANDOFF.md).
+
 Built with Vite, React and TypeScript on a 1920×1080 stage that scales to fit any window. The look follows Lokal's brand language from lokalapps.com: Author type, black on light-grey rounded panels over near-black, and the yellow, orange, magenta and purple spectrum. It uses no Lokal logo.
 
 **Fonts:** Author (by Indian Type Foundry) loads from Fontshare, so the deck needs an internet connection to show it. Its licence doesn't allow committing the font files. Hindi uses Hind, installed with npm.
