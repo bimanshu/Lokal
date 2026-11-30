@@ -17,7 +17,11 @@ It sits next to the deck. The deck's own handoff is [`HANDOFF.md`](HANDOFF.md), 
 1. **Voice first, never voice only.** Every step can be done by speaking *or* by tapping and typing. The owner's flow says "tells or enters" at every step.
 2. **Hindi first, English under it.** Everything the guide says is spoken, and also shown as text, with an English line under the Hindi.
 3. **Pictures, not forms; ₹ in digits.** Skills and places are picture choices. Money is always shown as digits (₹9,000), never as words.
-4. **People choose their guide.** Lakshmi or Gopal is never assigned by gender. Both are clearly illustrated, so nobody mistakes them for a real person.
+4. **The guide matches the person, who can always switch.** The first screen asks gender: woman, man, or prefer not to say.
+   - Women get Lakshmi and men get Gopal by default.
+   - One tap switches to the other guide.
+   - "Prefer not to say" lets the person pick.
+   - Both guides are clearly illustrated, so nobody mistakes them for a real person.
 5. **Phone owners only.** Version one is for people who own their phone. Shared family phones are out of scope.
 6. **Words we use:** "low literacy" or "prefers voice". Never "illiterate".
 7. **Saathi is an unofficial concept.** It isn't affiliated with Lokal, and it uses no Lokal logo. Nothing should suggest Lokal endorses it.
@@ -124,16 +128,19 @@ Each row says whether it was checked against the original source.
 - **The art:** both images were cut from the owner's illustration. They're transparent PNGs, 584 × about 834 px, with the bust cut flat at the bottom so they sit on a tile, step or card edge.
   - **Style:** flat and sticker-like, with thick navy outlines (`#1F1446`).
   - **Still needed:** expressions (talking, listening, happy) and voice states (listening, thinking, speaking). The concept doc's "system sheet" lists these (section 12).
-- **Choice:** the person picks the guide (rule 4). The guide stays the same for the whole app and can be changed in settings (Proposed).
+- **Choice (Decided):** the gender question on the first screen pre-picks the guide: woman → Lakshmi, man → Gopal.
+  - A "Talk to Gopal instead" or "Talk to Lakshmi instead" link on the first guide screen switches with one tap. Settings can switch it later too.
+  - "Prefer not to say" shows both guides, and the person taps one.
+  - The app never locks the guide.
 - **Voice:**
   - **Fixed lines:** use pre-recorded lines in one consistent voice per guide. The deck's clips were planned in ElevenLabs (`lakshmi-01.mp3` and so on).
   - **Dynamic parts** (names, numbers, job details): use text-to-speech in the closest matching voice, or design the line so it needs no dynamic part (Proposed).
 - **Hindi and gender:**
   - Hindi verbs change with the *speaker's* gender and the *listener's* gender.
     - **The speaker is known:** Lakshmi says "सकती हूँ" and Gopal says "सकता हूँ", so every script has a Lakshmi and a Gopal version.
-    - **The listener is not known:** the app must not guess gender from a name.
-  - Every question to the person is written in **listener-neutral Hindi**, using imperatives and forms like "आपको … आता है", which don't change with gender.
-  - The deck's demo line "आप कौन-सा काम जानती हैं?" is feminine and only fits Sunita, so the app uses "आपको कौन-सा काम आता है?" instead.
+    - **The listener's gender is known only when they tell us:** the first screen asks. Never guess gender from a name.
+  - Most questions are written in **listener-neutral Hindi**, using imperatives and forms like "आपको … आता है". These work for everyone, including "prefer not to say".
+  - Where natural Hindi changes with the listener, section 8 gives woman and man versions. One example is the deck's "आप कौन-सा काम जानती हैं?" for a woman. With "prefer not to say", the neutral line is used.
 
 ---
 
@@ -147,14 +154,21 @@ Each row says whether it was checked against the original source.
 >
 > **If they tap Na:** the next card comes.
 
+**Added by the owner later (Decided):** the app asks gender, and the guide is set from it (woman → Lakshmi, man → Gopal), with a one-tap switch. "Prefer not to say" lets the person pick.
+
 ### As a diagram
 
 Steps marked "proposed" are additions for the owner to confirm.
 
 ```mermaid
 flowchart TD
-  open["Open app"] --> guide["Pick a guide: Lakshmi or Gopal (proposed)"]
-  guide --> name["Name: say it or type it"]
+  open["Open app"] --> gender["Gender: woman, man, or prefer not to say"]
+  gender -->|woman| lak["Lakshmi is picked, one tap to switch"]
+  gender -->|man| gop["Gopal is picked, one tap to switch"]
+  gender -->|prefer not to say| pick["Person picks Lakshmi or Gopal"]
+  lak --> name["Name: say it or type it"]
+  gop --> name
+  pick --> name
   name --> age["Age: say it or type it"]
   age --> skills["Skills: say them or pick pictures"]
   skills --> places["Places: say them or pick"]
@@ -181,7 +195,8 @@ flowchart TD
 
 | # | Screen | The person can | What it saves | Notes |
 |---|---|---|---|---|
-| 0 | **Open + pick a guide** (Proposed) | Tap Lakshmi or Gopal. Each says hello when tapped. | `guide` | Rule 4. The owner's flow starts at "opens app" and doesn't say how the guide is chosen (open decision 1). |
+| 0 | **Gender** (Decided) | Tap a picture: महिला / Woman, पुरुष / Man, or नहीं बताना / Prefer not to say. Each picture speaks its label when tapped. | `gender` | Both guides are on screen and greet together. The answer pre-picks the guide and sets the Hindi forms (section 8). |
+| 0b | **Your guide** (Decided) | Meet the pre-picked guide, or switch with one tap ("Talk to Gopal instead"). With "prefer not to say", tap Lakshmi or Gopal. | `guide`, `guideChosenBy` | Rule 4. The guide stays for the whole app; settings can switch it later. |
 | 1 | **Name** (Decided) | Say it, or type it | `name` | Guide-led conversation with a big yellow mic. A keyboard icon swaps to typing. |
 | 2 | **Age** (Decided) | Say it, or type it on a number pad | `age` | Used to filter jobs. Under-18s need a decision (open decision 4). |
 | 3 | **Skills** (Decided) | Say them, or pick from a picture grid (several allowed) | `skills[]` | The grid is listed below. "Something else" lets them say it. |
@@ -255,14 +270,17 @@ One card fills the screen. People move through cards one at a time.
 ## 8. What the guide says
 
 Hindi drafted by Claude. **Have a native speaker review every line before recording.**
-- **Listener-neutral:** every line works for any listener.
+- **Listener-neutral by default:** every line in the main table works for any listener, including "prefer not to say". Where a woman or man version reads more naturally, it's in the second table.
 - **Speaker variants:** where the guide's gender changes a word, both versions are given (Lakshmi / Gopal).
 - **Placeholders:** `{name}`, `{age}`, `{n}`, `{skill}` and `{digits}` are filled in at runtime.
 
 | Step | Hindi | English line shown under it |
 |---|---|---|
-| 0 Pick | किससे बात करनी है? किसी एक को चुनिए। | Who would you like to talk to? Pick one. |
-| 0 Hello | **Lakshmi:** नमस्ते! मैं लक्ष्मी हूँ। · **Gopal:** नमस्ते! मैं गोपाल हूँ। | Namaste! I'm Lakshmi. / I'm Gopal. |
+| 0 Welcome (both guides) | **Lakshmi:** नमस्ते! मैं लक्ष्मी हूँ। · **Gopal:** और मैं गोपाल। | Namaste! I'm Lakshmi. / And I'm Gopal. |
+| 0 Gender (Lakshmi asks, Proposed) | शुरू करने से पहले बताइए, आप महिला हैं या पुरुष? | Before we start, tell us: are you a woman or a man? |
+| 0 Gender buttons | महिला · पुरुष · नहीं बताना | Woman · Man · Prefer not to say |
+| 0b Prefer not to say | किससे बात करनी है? किसी एक को चुनिए। | Who would you like to talk to? Pick one. |
+| 0b Switch link | गोपाल से बात करें · लक्ष्मी से बात करें | Talk to Gopal instead · Talk to Lakshmi instead |
 | 1 Name | **Lakshmi:** मैं आपकी अगली नौकरी ढूँढने में आपकी मदद करने वाली हूँ। क्या मैं आपका नाम जान सकती हूँ? · **Gopal:** …मदद करने वाला हूँ। क्या मैं आपका नाम जान सकता हूँ? | I'm here to help you find your next job. May I know your name? |
 | Readback | {name} जी, क्या मैंने सही सुना? | {Name} ji, did I hear that right? |
 | 2 Age | आपकी उम्र कितनी है? | How old are you? |
@@ -282,7 +300,14 @@ Hindi drafted by Claude. **Have a native speaker review every line before record
 | Didn't catch it | **Lakshmi:** माफ़ कीजिए, मैं ठीक से सुन नहीं पाई। एक बार फिर बोलिए? · **Gopal:** …सुन नहीं पाया। एक बार फिर बोलिए? | Sorry, I didn't catch that. Could you say it again? |
 | Mic label | बोलिए | Speak |
 
-The deck's demo conversation (slide 10) used Sunita-specific lines such as "आप कौन-सा काम जानती हैं?". In the app, use the neutral versions above.
+**Woman and man versions:** use these when the person has told us their gender. Either guide can say them; only the listener's form changes.
+
+| Step | To a woman | To a man | English line |
+|---|---|---|---|
+| 3 Skills | {name} जी, आप कौन-सा काम जानती हैं? | {name} जी, आप कौन-सा काम जानते हैं? | {Name} ji, what work do you know? |
+| 4 Places | आप कहाँ काम करना चाहेंगी? घर के पास, अपने शहर में, या किसी दूसरे शहर में? | आप कहाँ काम करना चाहेंगे? घर के पास, अपने शहर में, या किसी दूसरे शहर में? | Where would you like to work? Near home, in your town, or in another city? |
+
+The other lines don't change with the listener. The deck's demo conversation on slide 10 is Lakshmi talking to Sunita, so it uses the woman versions.
 
 ---
 
@@ -309,7 +334,9 @@ The deck's demo conversation (slide 10) used Sunita-specific lines such as "आ�
 ```text
 Seeker
   id
+  gender          "woman" | "man" | "unsaid"
   guide           "lakshmi" | "gopal"
+  guideChosenBy   "default" | "person"   kept the pre-picked guide, or switched / picked
   language        "hi"            (version one)
   name            text
   age             number
@@ -429,6 +456,7 @@ The metric list is from the deck, adapted to this flow.
   - drop-off at each step, especially the first screen and the phone number step
   - "Haan" rate per card shown
   - proofs of skill sent
+  - how many switch away from the pre-picked guide, which tells us whether matching by gender helps
 - **Employers:**
   - leads called within 24 hours
   - interview show-up
@@ -452,7 +480,7 @@ The deck's flow (slide 11) and seeker screens (slide 12) follow the concept doc.
 
 | Deck / concept doc | Owner's app flow |
 |---|---|
-| Meet your guide (pick Lakshmi or Gopal) | Not mentioned. Kept as step 0 (Proposed). |
+| Meet your guide (pick Lakshmi or Gopal) | A gender question first; the matching guide is pre-picked, with one tap to switch (Decided). |
 | About you (work, distance, timings) + Lakshmi's summary | Separate **name**, **age**, **skills**, **places** steps. Readback replaces the summary screen. Timings are dropped. |
 | Job reels → share with family → Haan / Nahi | Job cards with **Haan / Na**. Share with family is an optional button (Proposed). |
 | Voice intro (15 seconds) | **Phone number**, then **proof of skill**. |
@@ -466,7 +494,8 @@ The deck's flow (slide 11) and seeker screens (slide 12) follow the concept doc.
 
 Each comes with a recommendation.
 
-1. **How is the guide chosen?** Recommend a pick screen at the very start, where tapping each guide plays their hello, plus a way to switch later. Never assign by gender.
+1. **How is the guide chosen?** Decided: ask gender first, then woman → Lakshmi and man → Gopal by default, with one tap to switch. "Prefer not to say" lets the person pick.
+   - Still open: the exact pictures and words for the three gender options. Test them with the first 5 people.
 2. **Languages in version one?** Recommend Hindi with English captions, and plan the scripts so other languages slot in.
    - The deck lists "Regional language alone isn't enough" as something to test, so voice and pictures matter more than translation.
 3. **Ask for timings (morning, afternoon, full day)?** Recommend not in version one, to match the owner's flow. Add if employers need it.
@@ -490,7 +519,7 @@ Each comes with a recommendation.
    - patchy data, so keep videos short, compressed and cached
 9. **Update the deck?** See section 15.
 10. **Phone number verification (OTP)?** Recommend reading the number from the phone where the platform allows it, plus a voice or SMS OTP only if needed. Keep it to one step.
-11. **Privacy:** name, age, phone, photos and videos are personal data.
+11. **Privacy:** name, age, gender, phone, photos and videos are personal data. "Prefer not to say" must always be there for gender.
     - Ask consent in plain words, spoken and shown, before saving.
     - Follow India's Digital Personal Data Protection Act.
     - Let people delete their data.

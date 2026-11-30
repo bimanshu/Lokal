@@ -224,7 +224,7 @@ const deck: Deck = {
       ],
       chips: ['Speaks first', 'Pictures, not forms', '₹ in digits'],
       notes:
-        "People choose their guide; it's never assigned by gender. Both are clearly illustrated, so nobody mistakes them for a real person.\n\nWhy voice and video: a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video rather than a website or a text result in an Indian language.",
+        "The guide matches the person: the app asks gender first, so women meet Lakshmi and men meet Gopal, and anyone can switch with one tap. Both are clearly illustrated, so nobody mistakes them for a real person.\n\nWhy voice and video: a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video rather than a website or a text result in an Indian language.",
     },
 
     {

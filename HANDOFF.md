@@ -76,9 +76,12 @@ Rounds of work so far (see `git log`):
 16. **v15, "Meet the guides on slide 9":** the owner didn't want Lakshmi and Gopal named before slide 9, where their pictures first appear.
    - Slides 5–6 answers: "A voice guide says it out loud." · "Verified employers, real photos, share with family." · "The guide becomes that friend." · "The guide knows far more."
    - The notes for slides 6 and 7 say "the guide" instead of the names, and slide 6's note ends "You'll meet the guides in a moment."
-17. **v16, the current state, "Lakshmi and Gopal's art":** the owner shared the guides' illustration (both in a namaste pose).
+17. **v16, "Lakshmi and Gopal's art":** the owner shared the guides' illustration (both in a namaste pose).
    - `public/illustrations/lakshmi.png` and `gopal.png` now exist, so the guides show on slides 9 (tiles), 10 (the call screen and the job reel), 13 (the avatar picker) and 15 (on the steps). Section 7 says how they were cut.
    - The other illustrations (Sunita, Ramesh, the owner, barber, electrician, plumber) are still placeholders.
+18. **v17, the current state, "The app handoff":** the owner moved on to the app.
+   - `APP_HANDOFF.md` now holds the seeker app's flow, scripts, data and open decisions.
+   - The owner decided the app asks gender and pre-picks the matching guide (women get Lakshmi, men get Gopal), with a one-tap switch. Slide 9's speaker note now says so; the brief had said the guide is never assigned by gender.
 
 ---
 
@@ -87,7 +90,7 @@ Rounds of work so far (see `git log`):
 - **What:** a 15-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
 - **Who presents:** Bimanshu Vatsa, product and interaction designer, about 1.5 years in, mostly B2B tools at a cybersecurity company. Grew up in Bihar, lives in Vadodara. Interviewing for a 6-month contract Product Designer role that owns Lokal's new Jobs Recruiter app from 0 to 1.
 - **The concept:**
-  - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. People pick their own guide; it's never assigned by gender.
+  - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. The app asks gender first and pre-picks the matching guide (women get Lakshmi, men get Gopal); anyone can switch with one tap.
   - Seekers swipe up and down through job reels, say **"Haan"** by voice or with a big tap, and apply with a 15-second voice intro instead of a form.
   - Every "Haan" becomes a ready-to-call lead in the recruiter app.
   - Employers record their own job reel or have AI make one fronted by an avatar they pick.
