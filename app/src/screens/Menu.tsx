@@ -114,7 +114,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
                   </span>
                 )}
               <span className="guide-card__art" style={{ background: 'var(--guide-tint)' }}>
-                  <GuideArt id={id} size="sm" />
+                  <GuideArt id={id} size="sm" decorative />
                 </span>
                 <span className="guide-card__name" style={{ background: 'var(--guide)', color: 'var(--guide-ink)' }}>
                   <span className="hi" lang="hi">

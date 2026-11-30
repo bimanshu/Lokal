@@ -65,6 +65,13 @@
   --dock-h: 128px;
 }
 
+/* Both guides set their colours, so a nested card never inherits the other's */
+[data-guide='lakshmi'] {
+  --guide: var(--c-orange);
+  --guide-tint: #f5dcce;
+  --guide-ink: var(--c-ink);
+}
+
 [data-guide='gopal'] {
   --guide: var(--c-purple);
   --guide-tint: #e3d7eb;

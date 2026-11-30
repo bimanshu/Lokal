@@ -13,11 +13,14 @@ export function GuideArt({
   size,
   speaking = false,
   dim = false,
+  decorative = false,
 }: {
   id: GuideId
   size?: 'sm' | 'lg'
   speaking?: boolean
   dim?: boolean
+  /** Inside a control that already names the guide. */
+  decorative?: boolean
 }) {
   return (
     <div className={`guide${size ? ` guide--${size}` : ''}`} data-speaking={speaking} data-dim={dim}>
@@ -25,7 +28,7 @@ export function GuideArt({
         src={`/illustrations/${id}.webp`}
         width={420}
         height={600}
-        alt={`${GUIDE_NAME[id].en}, your guide, an illustrated character`}
+        alt={decorative ? '' : `${GUIDE_NAME[id].en}, your guide, an illustrated character`}
         draggable={false}
       />
     </div>

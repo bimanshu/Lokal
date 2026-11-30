@@ -146,7 +146,7 @@ export function PickGuideScreen() {
                 </span>
               )}
               <span className="guide-card__art" style={{ background: 'var(--guide-tint)' }}>
-                <GuideArt id={id} />
+                <GuideArt id={id} decorative />
               </span>
               <span className="guide-card__name" style={{ background: 'var(--guide)', color: 'var(--guide-ink)' }}>
                 <span className="hi" lang="hi">
