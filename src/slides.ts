@@ -280,7 +280,7 @@ const deck: Deck = {
           { label: 'Women-run', tone: 'lakshmi' },
         ],
         yes: { hi: 'हाँ', en: 'Yes' },
-        no: { hi: 'नहीं', en: 'No' },
+        no: { hi: 'ना', en: 'No' },
         counter: '1 of 3',
       },
       jobSource: 'Sample data · not a real listing',
@@ -297,7 +297,7 @@ const deck: Deck = {
         label: 'Employer (recruiter app)',
         steps: [
           { title: 'Make a job reel', sub: 'Yourself or with an AI avatar', column: 3 },
-          { title: 'Ready-to-call lead', sub: 'Haan plus a voice intro', column: 5 },
+          { title: 'Ready-to-call lead', sub: 'Haan plus a phone number', column: 5 },
           { title: 'Book a slot', column: 7 },
         ],
       },
@@ -305,12 +305,12 @@ const deck: Deck = {
         label: 'Seeker',
         steps: [
           { title: 'Meet your guide', sub: 'Lakshmi or Gopal' },
-          { title: 'About you', sub: 'Work, distance and timings, by voice' },
-          { title: 'Job reels', sub: 'Share with family in one tap' },
+          { title: 'About you', sub: 'Name, age, work and places, by voice' },
+          { title: 'Job shelf', sub: 'Photo cards, share with family' },
           { title: 'Haan', hi: { hi: 'हाँ', en: 'Yes' }, accent: true },
-          { title: 'Voice intro', sub: '15 seconds' },
-          { title: 'How to reach you', sub: 'WhatsApp, call or SMS' },
-          { title: 'Interview invite', sub: 'And a reminder, the same way' },
+          { title: 'Phone number', sub: 'First Haan only' },
+          { title: 'How to reach you', sub: 'Then optional proof of skill' },
+          { title: 'Interview invite', sub: 'Next phase, with a reminder' },
         ],
       },
       links: [
@@ -319,7 +319,7 @@ const deck: Deck = {
         { column: 7, direction: 'down' },
       ],
       notes:
-        "Two lanes, three hand-offs.\n\nThe employer makes a job reel, themselves or with an AI avatar, and that reel is what the seeker swipes through. The seeker meets their guide, tells Lakshmi about themselves by voice, and watches the reels. A Haan plus a 15-second voice intro lands in the recruiter app as a lead that's ready to call.\n\nThen Lakshmi asks how to reach them: WhatsApp, a phone call or SMS. Asking here, when it matters, beats asking at sign-up. When the employer books a slot, the invite and the reminder go out that way.",
+        "Two lanes, three hand-offs. This is the flow as I built it.\n\nThe employer makes a job reel, themselves or with an AI avatar, and it shows up on the seeker's job shelf. The seeker meets their guide, answers four questions by voice or by tapping pictures, and opens any job from the shelf. Saying Haan, plus a phone number the first time, is the whole application: it lands in the recruiter app as a lead that's ready to call.\n\nThen the guide asks how to reach them: WhatsApp, a phone call or SMS. Proof of skill comes after that, and it's optional, so it never stands between a person and their Haan. When the employer books a slot, the invite and the reminder go out the way they chose. That last part is the next phase.",
     },
 
     {
@@ -328,20 +328,59 @@ const deck: Deck = {
       title: 'The app: seeker side',
       headline: 'Built to be *heard,* not read.',
       screens: [
-        { file: 'screens/s01.png', caption: 'Meet your guide' },
-        { file: 'screens/s02.png', caption: 'About you' },
-        { file: 'screens/s03.png', caption: "Lakshmi's summary" },
-        { file: 'screens/s04.png', caption: 'Job reels' },
-        { file: 'screens/s05.png', caption: 'Ramesh with Gopal' },
-        { file: 'screens/s06.png', caption: 'Share with family' },
-        { file: 'screens/s07.png', caption: 'Say “Haan”' },
-        { file: 'screens/s08.png', caption: 'Voice intro' },
-        { file: 'screens/s09.png', caption: 'How to reach you' },
-        { file: 'screens/s10.png', caption: 'Interview invite' },
+        { file: 'screens/s01.jpg', caption: 'Welcome' },
+        { file: 'screens/s02.jpg', caption: 'Gender picks the guide' },
+        { file: 'screens/s03.jpg', caption: 'Name, read back' },
+        { file: 'screens/s04.jpg', caption: 'Pick all your work' },
+        { file: 'screens/s05.jpg', caption: 'Where to work' },
+        { file: 'screens/s06.jpg', caption: 'Job shelf' },
+        { file: 'screens/s07.jpg', caption: 'Say “Haan”' },
+        { file: 'screens/s08.jpg', caption: 'Phone, first time only' },
+        { file: 'screens/s09.jpg', caption: 'Application sent' },
+        { file: 'screens/s10.jpg', caption: 'Proof, optional' },
       ],
-      highlight: [4, 7],
+      highlight: [6, 7],
       notes:
-        "Ten screens on the seeker side, in the order she meets them. Everything can be heard; reading is optional.\n\nSunita picks her guide, answers by voice or by tapping pictures, and hears a summary she can change. Screen 5 is the same reel screen for Ramesh with Gopal, to show the guide changing with the person.\n\nThe two that matter most are the job reels and the decision screen, where one tap or one word says Haan. Applying is a 15-second voice intro instead of a form.",
+        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan plus her phone number is the whole application. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
+    },
+
+    {
+      kind: 'iterations',
+      act: 3,
+      title: 'What changed',
+      headline: 'What changed after I *built it.*',
+      items: [
+        {
+          num: '01',
+          title: 'Haan is the whole application',
+          before: 'iterations/01-before.jpg',
+          after: 'iterations/01-after.jpg',
+          why: 'Proof of skill moved after it, and can be skipped.',
+        },
+        {
+          num: '04 · 09',
+          title: 'A shelf of photo cards',
+          before: 'iterations/04-before.jpg',
+          after: 'iterations/04-after.jpg',
+          why: 'Browse every match, then decide on one card.',
+        },
+        {
+          num: '07',
+          title: 'One language at a time',
+          before: 'iterations/07-before.jpg',
+          after: 'iterations/07-after.jpg',
+          why: 'Two languages at once was noise.',
+        },
+        {
+          num: '08',
+          title: 'Warmer, chunkier, clearer',
+          before: 'iterations/08-before.jpg',
+          after: 'iterations/08-after.jpg',
+          why: "Buttons look pressable; picks take the guide's colour.",
+        },
+      ],
+      notes:
+        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.",
     },
 
     {
@@ -365,7 +404,7 @@ const deck: Deck = {
         { file: 'screens/s13.png', caption: 'Ready-to-call lead' },
       ],
       notes:
-        "Employers either record their own job reel, or let AI make one, fronted by an avatar they pick: Sakhis and Mitras, plus barber, electrician and plumber characters.\n\nLokal's own recruiter job posts target 10 interview lineups for every 1 joining a day, so most effort is lost between 'interested' and 'joined'. A lead who has already said Haan and sent a voice intro is warmer.",
+        "Employers either record their own job reel, or let AI make one, fronted by an avatar they pick: Sakhis and Mitras, plus barber, electrician and plumber characters.\n\nLokal's own recruiter job posts target 10 interview lineups for every 1 joining a day, so most effort is lost between 'interested' and 'joined'. A lead who has already said Haan and given a phone number is warmer.",
     },
 
     {
@@ -377,7 +416,7 @@ const deck: Deck = {
       columns: [
         {
           label: 'Seekers',
-          items: ['Finish meeting their guide', '“Haan” rate', 'Voice intros sent'],
+          items: ['Finish meeting their guide', '“Haan” in the first session', 'Proof of skill added'],
         },
         {
           label: 'Employers',
@@ -391,7 +430,7 @@ const deck: Deck = {
       ],
       support: '*First test:* 5 people, 3 screens, 5 minutes.',
       notes:
-        "Seekers: do they finish meeting their guide, how often do they say Haan, and do they send a voice intro?\n\nEmployers: are leads called within 24 hours, do people show up, and how many joinings does each posting get?\n\nGuardrails: reports of fake or unsafe jobs, and drop-off on the very first screen.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
+        "Seekers: do they finish meeting their guide, do they say Haan at least once in their first session, and how many add proof of skill? The first-session Haan is the one number I'd watch, paired with how many Haans employers actually call.\n\nEmployers: are leads called within 24 hours, do people show up, and how many joinings does each posting get?\n\nGuardrails: reports of fake or unsafe jobs, and drop-off on the very first screen.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
     },
 
     {

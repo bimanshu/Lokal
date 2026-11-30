@@ -468,14 +468,16 @@
   height: 100%;
 }
 
+/* Saathi is an Android app: a punch-hole camera, not an island. It sits in the
+   status bar the screen images carry. */
 .phone__island {
   position: absolute;
-  top: calc(var(--bezel) + var(--phone-w) * 0.03);
+  top: calc(var(--bezel) + var(--phone-w) * 0.022);
   left: 50%;
   translate: -50% 0;
-  width: 26%;
-  height: calc(var(--phone-w) * 0.06);
-  border-radius: 999px;
+  width: calc(var(--phone-w) * 0.042);
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: var(--ink);
 }
 
@@ -1827,4 +1829,69 @@
   .close__guide img {
     animation: none;
   }
+}
+
+/* ── What changed after building it (before → after pairs) ─────────────── */
+
+.iterations {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+
+.iterations__items {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-self: end;
+}
+
+.iteration {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.iteration__title {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.iteration__pair {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.iteration__shot {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.iteration__arrow {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--muted, currentColor);
+}
+
+.iteration__after {
+  color: var(--ink);
+}
+
+.iteration__why {
+  margin: 0;
+  font-size: var(--text-label);
+  line-height: 1.35;
+  text-wrap: pretty;
 }

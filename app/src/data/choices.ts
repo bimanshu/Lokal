@@ -28,7 +28,8 @@ export const GENDERS: (Choice<Gender> & { guide: GuideId | null })[] = [
     hi: 'महिला',
     gu: 'મહિલા',
     en: 'Woman',
-    words: ['महिला', 'औरत', 'स्त्री', 'लड़की', 'મહિલા', 'સ્ત્રી', 'બહેન', 'છોકરી', 'woman', 'female', 'lady'],
+    // Latin spellings too, for phones that write Hindi speech in English letters
+    words: ['महिला', 'औरत', 'स्त्री', 'लड़की', 'મહિલા', 'સ્ત્રી', 'બહેન', 'છોકરી', 'woman', 'female', 'lady', 'mahila', 'aurat', 'stri', 'ladki'],
     guide: 'lakshmi',
   },
   {
@@ -36,7 +37,7 @@ export const GENDERS: (Choice<Gender> & { guide: GuideId | null })[] = [
     hi: 'पुरुष',
     gu: 'પુરુષ',
     en: 'Man',
-    words: ['पुरुष', 'आदमी', 'मर्द', 'लड़का', 'પુરુષ', 'ભાઈ', 'માણસ', 'છોકરો', 'man', 'male'],
+    words: ['पुरुष', 'आदमी', 'मर्द', 'लड़का', 'પુરુષ', 'ભાઈ', 'માણસ', 'છોકરો', 'man', 'male', 'purush', 'purus', 'aadmi', 'admi', 'mard', 'ladka'],
     guide: 'gopal',
   },
   {

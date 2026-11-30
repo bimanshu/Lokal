@@ -35,6 +35,8 @@ export type ListenState = 'idle' | 'listening' | 'thinking'
 export type Miss = 'nothing' | 'denied' | 'error'
 
 let micDenied = false
+/** Network errors in a row. Brave, for one, has the API but blocks the speech service, so every try fails this way. */
+let networkFails = 0
 let speechLang = SPEECH_LANG.hi
 
 /** Called when the person's language changes. */
@@ -74,6 +76,10 @@ export function useListen() {
     r.continuous = false
 
     let finals: string[] = []
+    // What was heard most recently, final or not. Safari on iPhone often ends
+    // without marking anything final, and Chrome does too when the person taps
+    // to stop, so this is used when no final result came.
+    let lastHeard = ''
     let failed: Miss | null = null
 
     r.onresult = (e) => {
@@ -87,12 +93,22 @@ export function useListen() {
           live += res[0].transcript
         }
       }
+      if (live.trim()) lastHeard = live.trim()
       setInterim(live)
     }
     r.onerror = (e) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      // Speech can't work here at all: the mic is refused, the browser blocks
+      // the service, or it can't hear this language. Hide the mic and let the
+      // screen fall back to tapping and typing, instead of "say it again".
+      if (['not-allowed', 'service-not-allowed', 'language-not-supported', 'audio-capture'].includes(e.error)) {
         micDenied = true
         failed = 'denied'
+      } else if (e.error === 'network') {
+        // Patchy data gets one retry; a second network failure in a row means
+        // the service is blocked (as in Brave), so stop offering the mic.
+        networkFails += 1
+        if (networkFails >= 2) micDenied = true
+        failed = micDenied ? 'denied' : 'error'
       } else if (e.error === 'no-speech' || e.error === 'aborted') {
         failed = 'nothing'
       } else {
@@ -101,6 +117,8 @@ export function useListen() {
     }
     r.onend = () => {
       rec.current = null
+      if (!finals.length && lastHeard && !failed) finals = [lastHeard]
+      if (finals.length) networkFails = 0
       if (finals.length) {
         setState('thinking')
         // A short pause so the person sees what was heard before the guide answers.

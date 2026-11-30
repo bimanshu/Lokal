@@ -84,7 +84,7 @@
   /* Spacing */
   --gutter: 16px;
   --dock-h: 92px; /* one row of 60px buttons plus the lip */
-  --lang-h: 50px; /* the language switch's row at the top of the dock (iteration 05) */
+  --lang-h: 56px; /* room for the language switch floating above the dock (iterations 05, 10) */
 }
 
 /* English chosen (iteration 07): everything set in the Indian-script stack
@@ -851,7 +851,7 @@ img {
   align-content: flex-end;
   justify-content: center;
   gap: 10px 12px;
-  min-height: calc(var(--dock-h) + var(--lang-h));
+  min-height: var(--dock-h);
 }
 
 .dock--split > .btn {
@@ -1251,7 +1251,7 @@ img {
 }
 
 .welcome__lang {
-  align-self: flex-start;
+  align-self: center;
 }
 
 /* ── Job card ─────────────────────────────────────────────────────────── */
@@ -2048,20 +2048,37 @@ img {
   color: #fff;
 }
 
+/* Iteration 10: the switch floats in the middle, just above the bottom bar
+   and its main button, outside the bar itself. The screen's padding keeps
+   room for it, so it never covers the last answer once scrolled. */
+.dock__langrow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + 12px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock__langrow .lang-switch,
+.welcome__lang {
+  pointer-events: auto;
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--line), 0 6px 18px oklch(0 0 0 / 0.12);
+}
+
+/* The shelf has no main button, so there's no bar: the switch floats near the
+   bottom of the screen, over the cards. */
 .dock--slim {
   min-height: 0;
+  padding: 0 0 calc(4px + var(--safe-b));
+  background: none;
+  border-top: 0;
+  pointer-events: none;
 }
 
 .screen--slimdock {
-  padding-bottom: calc(var(--lang-h) + 32px + var(--safe-b));
-}
-
-/* Its own row at the top of the dock, inside the dock's band, so it never sits
-   over the screen's content or beside an answer someone means to tap. */
-.dock__langrow {
-  flex-basis: 100%;
-  display: flex;
-  justify-content: flex-start;
+  padding-bottom: calc(var(--lang-h) + 16px + var(--safe-b));
 }
 
 /* ── Iteration 03: "pick as many as you like" ────────────────────────── */

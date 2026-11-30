@@ -79,15 +79,25 @@ Rounds of work so far (see `git log`):
 17. **v16, "Lakshmi and Gopal's art":** the owner shared the guides' illustration (both in a namaste pose).
    - `public/illustrations/lakshmi.png` and `gopal.png` now exist, so the guides show on slides 9 (tiles), 10 (the call screen and the job reel), 13 (the avatar picker) and 15 (on the steps). Section 7 says how they were cut.
    - The other illustrations (Sunita, Ramesh, the owner, barber, electrician, plumber) are still placeholders.
-18. **v17, the current state, "The app handoff":** the owner moved on to the app.
+18. **v17, "The app handoff":** the owner moved on to the app.
    - `APP_HANDOFF.md` now holds the seeker app's flow, scripts, data and open decisions.
    - The owner decided the app asks gender and pre-picks the matching guide (women get Lakshmi, men get Gopal), with a one-tap switch. Slide 9's speaker note now says so; the brief had said the guide is never assigned by gender.
+19. **v18, the current state, "The deck matches the app as built" (30 Nov, night before the interview):**
+   - **Slide 11, the flow:** the seeker lane is the built flow. Meet your guide → About you (name, age, work, places) → Job shelf → Haan → Phone number (first Haan only) → How to reach you (then optional proof of skill) → Interview invite (next phase). The employer's ready-to-call lead is "Haan plus a phone number". The 15-second voice intro is gone from every slide and note.
+   - **Slide 12, seeker screens:** ten real screenshots of the live app in Hindi, from welcome to optional proof, in `public/screens/s01–s10.jpg`. The build step highlights the job shelf and the job card.
+   - **Slide 13, new: "What changed after I built it."** Four before → after pairs from `case-study/iterations/`: 01 (Haan is the whole application), 04 and 09 (a shelf of photo cards), 07 (one language at a time) and 08 (visual polish). It's a new slide kind, `iterations` (`types.ts`, `Iterations` in `layouts/Act3.tsx`). The images are in `public/iterations/`, and 07's "after" has the dev-only Agentation button covered. The notes tell each story and list the other iterations.
+   - **Slide 15, metrics:** "Haan in the first session" and "Proof of skill added" replace "Haan rate" and "Voice intros sent".
+   - **Smaller fixes:**
+     - Slide 10's job card says "ना", as the app does.
+     - Slide 14's note says "given a phone number" instead of "sent a voice intro".
+     - The phone frame has an Android punch-hole camera instead of an island.
+   - The deck is now 16 slides, and `npm run check` passes.
 
 ---
 
 ## 2. The project in one page
 
-- **What:** a 15-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
+- **What:** a 16-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
 - **Who presents:** Bimanshu Vatsa, product and interaction designer, about 1.5 years in, mostly B2B tools at a cybersecurity company. Grew up in Bihar, lives in Vadodara. Interviewing for a 6-month contract Product Designer role that owns Lokal's new Jobs Recruiter app from 0 to 1.
 - **The concept:**
   - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. The app asks gender first and pre-picks the matching guide (women get Lakshmi, men get Gopal); anyone can switch with one tap.
@@ -380,7 +390,7 @@ Drop the files into `public/`. Anything missing shows a soft placeholder with it
 
 - **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
   - **Done:** `lakshmi.png` and `gopal.png` (v16). They were cut from the owner's side-by-side namaste image: transparent background, edge pixels recoloured to the outline navy (#1F1446) so there's no white halo on coloured tiles, the enclosed white gaps (by Lakshmi's neck, the earrings) cleared, and the dark ground line under both figures cropped off so the busts sit flat on a tile or step. Each is 584×~834 px. To replace them, drop new PNGs with the same names; transparent busts cut flat at the bottom work best.
-- **`public/screens/`:** `s01.png`–`s10.png` (seeker), `s11.png` and `s13.png` (employer). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
+- **`public/screens/`:** `s01.jpg`–`s10.jpg` (seeker, real screens from the built app since v18), `s11.png` and `s13.png` (employer, still placeholders). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
 - **`public/audio/`** (made in ElevenLabs): `lakshmi-hello.mp3` and `gopal-hello.mp3` (slide 9), and `lakshmi-01.mp3`–`lakshmi-05.mp3` (slide 10)
 
 How detection works:
@@ -422,7 +432,7 @@ How the pieces work:
 - **Stage:** a 1920×1080 `.stage`, scaled with `transform` to fit the window. Layouts use fixed stage pixels, so text wraps the same at every window size.
 - **Build steps:** `maxStep(slide)` gives each slide's last step. Elements wrapped in `<Build step at>` show from that step onward.
 - **Static mode:** used by print and the grid. It renders every slide at its last step and turns off all animation (`.slide[data-mode='static']`).
-- **Print:** a hidden `.print-deck` always renders all 15 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
+- **Print:** a hidden `.print-deck` always renders all 16 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
 
 ---
 

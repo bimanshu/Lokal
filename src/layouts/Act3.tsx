@@ -10,6 +10,7 @@ import type {
   CloseSlide,
   FlowSlide,
   FlowStep,
+  IterationsSlide,
   MetricsSlide,
   Screen,
   ScreensSlide,
@@ -191,6 +192,48 @@ export function Screens({ slide, step }: LayoutProps<ScreensSlide>) {
             <p className="frame__caption">
               <span className="num">{pad(i + 1)}</span>
               {s.caption}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** What changed after building it: each change as a before → after pair of phones. */
+export function Iterations({ slide }: LayoutProps<IterationsSlide>) {
+  return (
+    <div className="iterations">
+      {slide.eyebrow && <Eyebrow>{slide.eyebrow}</Eyebrow>}
+      <h1 className="headline rise" style={rise(0)}>
+        <Rich text={slide.headline} />
+      </h1>
+      <ol className="iterations__items">
+        {slide.items.map((it, i) => (
+          <li className="iteration rise" style={rise(1 + i * 0.6)} key={it.num}>
+            <p className="iteration__title">
+              <span className="num">{it.num}</span>
+              {it.title}
+            </p>
+            <div className="iteration__pair">
+              <figure className="iteration__shot">
+                <PhoneFrame width={180}>
+                  <Asset src={it.before} alt={`${it.title}: before`} fit="cover" shape="screen" />
+                </PhoneFrame>
+                <figcaption className="label">Before</figcaption>
+              </figure>
+              <span className="iteration__arrow" aria-hidden>
+                →
+              </span>
+              <figure className="iteration__shot">
+                <PhoneFrame width={180}>
+                  <Asset src={it.after} alt={`${it.title}: after`} fit="cover" shape="screen" />
+                </PhoneFrame>
+                <figcaption className="label iteration__after">After</figcaption>
+              </figure>
+            </div>
+            <p className="iteration__why">
+              <Rich text={it.why} />
             </p>
           </li>
         ))}

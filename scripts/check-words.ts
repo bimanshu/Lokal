@@ -68,6 +68,8 @@ function parts(s: Slide): Parts {
       };
     case 'screens':
       return { ...none, headline: s.headline, items: s.screens.map((x) => x.caption), itemsLabel: 'captions' };
+    case 'iterations':
+      return { ...none, headline: s.headline, items: s.items.flatMap((x) => [x.title, x.why]), itemsLabel: 'iterations' };
     case 'metrics':
       return { headline: s.headline, support: [s.support], items: s.columns.flatMap((c) => c.items), itemsLabel: 'metrics' };
     case 'close':

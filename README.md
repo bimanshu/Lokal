@@ -1,6 +1,6 @@
 # Saathi deck
 
-A 15-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
+A 16-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
 
 For the app itself, see [`APP_HANDOFF.md`](APP_HANDOFF.md).
 
@@ -61,7 +61,8 @@ The type scale and page grid are in the same file. `--text-display` sets the siz
 Drop files into `public/`. Anything missing shows a soft placeholder with its filename, and a play button hides if its clip is missing.
 
 - `public/illustrations/`: `lakshmi.png` and `gopal.png` (added), `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
-- `public/screens/`: `s01.png` to `s13.png` (seeker side `s01`–`s10`, employer side `s11` and `s13`; `s12` is replaced by the avatar grid)
+- `public/screens/`: `s01.jpg` to `s10.jpg` are real screens from the built app (seeker side, Hindi, each with an Android status bar). The employer side, `s11.png` and `s13.png`, is still a placeholder; `s12` is replaced by the avatar grid.
+- `public/iterations/`: the before and after screens on slide 13, from `case-study/iterations/`
 - `public/audio/`: `lakshmi-hello.mp3`, `gopal-hello.mp3`, and `lakshmi-01.mp3` to `lakshmi-05.mp3` for Lakshmi's five lines on slide 10, in order
 
 To change any filename, edit its path in `src/slides.ts`.

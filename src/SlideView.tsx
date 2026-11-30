@@ -1,6 +1,6 @@
 import { Cover, Personas, Proof, Statement } from './layouts/Act1';
 import { Assumptions, Needs, Solving } from './layouts/Act2';
-import { Approach, Close, Flow, Metrics, Screens } from './layouts/Act3';
+import { Approach, Close, Flow, Iterations, Metrics, Screens } from './layouts/Act3';
 import { Climax } from './layouts/Climax';
 import type { Mode } from './layouts/shared';
 import type { Deck, Slide } from './types';
@@ -29,6 +29,8 @@ function Layout({ slide, step, mode }: { slide: Slide; step: number; mode: Mode 
       return <Flow slide={slide} step={step} mode={mode} />;
     case 'screens':
       return <Screens slide={slide} step={step} mode={mode} />;
+    case 'iterations':
+      return <Iterations slide={slide} step={step} mode={mode} />;
     case 'metrics':
       return <Metrics slide={slide} step={step} mode={mode} />;
     case 'close':

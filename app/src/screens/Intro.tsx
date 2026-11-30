@@ -50,9 +50,9 @@ export function GenderScreen() {
         }
         void speak(say('retry', 'lakshmi', lang))
       },
-      () => {
+      (why) => {
         misses.n += 1
-        void speak(say(misses.n >= 2 ? 'fallback_pick' : 'retry', 'lakshmi', lang))
+        void speak(say(why === 'denied' || misses.n >= 2 ? 'fallback_pick' : 'retry', 'lakshmi', lang))
       },
     )
   }

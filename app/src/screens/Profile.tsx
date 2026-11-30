@@ -201,9 +201,9 @@ export function SkillsScreen() {
           void playClip(choiceAudio('skill', 'other', guide, lang))
         }
       },
-      () => {
+      (why) => {
         misses.current += 1
-        void speak(line(misses.current >= 2 ? 'fallback_pick' : 'retry'))
+        void speak(line(why === 'denied' || misses.current >= 2 ? 'fallback_pick' : 'retry'))
       },
     )
   }
@@ -351,9 +351,9 @@ export function PlacesScreen() {
           setPlaces((p) => ({ ...p, near: { radiusKm: nearest } }))
         }
       },
-      () => {
+      (why) => {
         misses.current += 1
-        void speak(line(misses.current >= 2 ? 'fallback_pick' : 'retry'))
+        void speak(line(why === 'denied' || misses.current >= 2 ? 'fallback_pick' : 'retry'))
       },
     )
   }

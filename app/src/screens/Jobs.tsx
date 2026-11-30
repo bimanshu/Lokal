@@ -74,7 +74,7 @@ export function ShelfScreen() {
   }
 
   return (
-    <main className="screen screen--slimdock" data-guide={guide}>
+    <main className="screen" data-guide={guide}>
       <TopBar onBack={back} onMenu={openMenu} />
       <Stage guide={guide} size="sm" />
       <div className="body">
@@ -102,20 +102,17 @@ export function ShelfScreen() {
             onClick={() => setAll(true)}
           />
         )}
-        <div className="shelf__more">
-          <p className="hint">
-            <span lang={lang}>{t('और नौकरियों के लिए', 'વધુ નોકરીઓ માટે', 'For more jobs')}</span>
-          </p>
-          <div className="btn-row">
-            <Btn kind="secondary" hi={t('जगह बदलें', 'જગ્યા બદલો', 'Change places')} en="Change places" onClick={() => go('places')} />
-            <Btn kind="secondary" hi={t('काम जोड़ें', 'કામ ઉમેરો', 'Add work')} en="Add work" onClick={() => go('skills')} />
-          </div>
-        </div>
         <p className="sample-note" lang={lang}>
           {t('नमूना नौकरियाँ, असली नहीं', 'નમૂનાની નોકરીઓ, સાચી નથી', 'Sample data · not real listings')}
         </p>
       </div>
-      <Dock slim />
+      {/* Iteration 11: widening the search sits in the bottom bar, sticky, as
+          every other screen's buttons do. With two columns of cards, both
+          first cards still fit above it. */}
+      <Dock split>
+        <Btn kind="secondary" hi={t('जगह बदलें', 'જગ્યા બદલો', 'Change places')} en="Change places" onClick={() => go('places')} />
+        <Btn kind="secondary" hi={t('काम जोड़ें', 'કામ ઉમેરો', 'Add work')} en="Add work" onClick={() => go('skills')} />
+      </Dock>
     </main>
   )
 }

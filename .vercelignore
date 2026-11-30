@@ -1,0 +1,4 @@
+# Deploying the deck from the repo root: leave out the app (its own Vercel project)
+# and the case study, which holds private interview notes.
+app
+case-study

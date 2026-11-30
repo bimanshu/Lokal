@@ -282,7 +282,7 @@ export function ProofScreen() {
         if (yes_) return yes()
         void speak(line('retry'))
       },
-      () => void speak(line('retry')),
+      (why) => void speak(line(why === 'denied' ? 'fallback_pick' : 'retry')),
     )
   }
 

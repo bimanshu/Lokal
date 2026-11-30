@@ -356,6 +356,48 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 
 ---
 
+## 10 · The language switch floats in the middle, above the main button
+
+**Status:** built on 30 Nov 2026. Visual change only. Screenshots in `iterations/10-language-switch-floats/before/` and `after/`.
+
+**Asked for by:** the owner: "keep the language chooser in the middle, floating above the button but outside the card, just above it."
+
+**Before** (`before/`): the switch had its own row inside the bottom bar, pushed to the left, sharing the bar's white band with the main button.
+
+**After** (`after/`):
+
+- **Centred** and floating 12px above the bottom bar, as a white pill with a soft shadow and a 2px edge. It's outside the bar, directly above the main button.
+- **On the shelf,** which has no main button, there's no bar at all: the switch floats near the bottom of the screen, over the cards.
+- **On welcome,** it's centred above Start.
+- **Space:** every screen keeps room below its content for the switch, so the last answer can always be scrolled clear of it.
+
+**Why:** in the middle, it reads as part of the screen's controls rather than a stray chip in a corner, and it's in reach of either thumb.
+
+**Kept in mind from 05:** 05's first version floated above the bar and sat on top of "Prefer not to say". This time the switch sits above the bar's edge, not over the answers, and the gender screen's three answers stay clear of it on a 375×812 phone. The gap above the main button is 12px. Each option's tap area reaches 5px beyond it, which leaves 7px between the switch and the button. Watch for mis-taps between them in the first tests.
+
+---
+
+## 11 · "Change places" and "Add work" in the sticky bottom bar
+
+**Status:** built on 30 Nov 2026. Visual change only. Screenshots in `iterations/11-sticky-shelf-buttons/before/` and `after/`, each with the first screen and the whole page.
+
+**Asked for by:** the owner: "why are these not sticky buttons like the rest of the screens?"
+
+**Before** (`before/`):
+- **Placement:** "Change places" and "Add work" sat at the end of the shelf, under "For more jobs", and scrolled away with the cards.
+- **Where it came from:** iteration 04 put them there. The shelf was a list of rows then, and with the buttons in the bar only two rows fitted on a 375×812 phone.
+
+**After** (`after/`):
+- **Placement:** both buttons are in the bottom bar, sticky, side by side, as every other screen's buttons are.
+- **Language switch:** it floats above them (10).
+- **The "For more jobs" label is gone.** The two buttons say what they do.
+
+**Why:**
+- **One pattern everywhere:** every screen keeps its actions in the same place, at the bottom, so nobody has to scroll to find them.
+- **The space problem is gone:** two columns of cards (09) leave room for the bar. Both cards in the first row are still fully in view above it.
+
+---
+
 ## Decisions reviewed and kept
 
 These were questioned in the same review and kept, with the reason, so the case study can show they were deliberate.

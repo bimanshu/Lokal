@@ -21,9 +21,19 @@ export function fold(s: string): string {
     .replace(/[૦-૯]/g, (d) => String(GUJARATI_DIGITS.indexOf(d)))
 }
 
+/** Does the folded text contain this word? Words in Latin letters must match a
+ * whole word, since "woman" contains "man" and "female" contains "male". JS word
+ * boundaries don't work on Indian scripts, so those match anywhere. */
+function hasWord(t: string, word: string): boolean {
+  const w = fold(word)
+  if (!w) return false
+  if (/^[\x20-\x7e]+$/.test(w)) return new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(t)
+  return t.includes(w)
+}
+
 export function matchChoices<Id extends string>(text: string, choices: Choice<Id>[]): Id[] {
   const t = fold(text)
-  return choices.filter((c) => c.words.some((w) => w && t.includes(fold(w)))).map((c) => c.id)
+  return choices.filter((c) => c.words.some((w) => hasWord(t, w))).map((c) => c.id)
 }
 
 // 1–100, because Hindi number words don't follow a pattern.

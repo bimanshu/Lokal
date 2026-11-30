@@ -12,10 +12,15 @@ This repo holds the interview deck (repo root), the working prototype of the see
 4. [`case-study/ITERATIONS.md`](case-study/ITERATIONS.md): every design change, with before and after screenshots in `case-study/iterations/`.
 5. [`case-study/INTERVIEW_PREP.pdf`](case-study/INTERVIEW_PREP.pdf): interview coaching notes. Read this one only if you're helping with the interview.
 
-## Where it stands (30 Nov 2026, end of day)
+## Where it stands (30 Nov 2026, late night, before the interview)
 
 - **Branch:** `claude/gifted-meitner-0xorx1` (the default branch has only the deck). Repo: `github.com/bimanshu/Lokal`.
-- **Everything from 30 Nov is committed and pushed** to `claude/gifted-meitner-0xorx1`, except the interview prep notes, which `.gitignore` keeps on the owner's Mac (rule 5). Not deployed yet.
+- **Everything from 30 Nov is committed and pushed** to `claude/gifted-meitner-0xorx1`, except the interview prep notes, which `.gitignore` keeps on the owner's Mac (rule 5).
+- **Live app:** https://saathi-three-flax.vercel.app (Vercel project `saathi`). It doesn't deploy on push; to redeploy, run `npx vercel deploy --prod` in `app/`.
+- **Live deck:** Vercel project `saathi-deck`, deployed from the repo root with `npx vercel deploy --prod`. `.vercelignore` leaves out `app/` and `case-study/`, so the private prep notes are never uploaded. Its URL is in `HANDOFF.md`, v18.
+- **Deck (v18, `HANDOFF.md`):** it matches the app as built. Slide 11 shows the real flow with no voice intro, slide 12 has ten real screenshots, the new slide 13 shows four before → after iterations, and slide 15 has the new metrics. 16 slides; `npm run check` passes.
+- **Mic fixes:** heard words now count without a final mark (Safari), blocked or refused speech falls back to tapping, and "mahila"/"purush" in English letters match. Tested with a fake recogniser (`tools/mictest.cjs`); not yet confirmed on a real phone.
+- **Tools:** the scripts behind the screenshots, recordings and checks are in `tools/` (see `tools/README.md`).
 - **Built:** the full seeker flow, plus these iterations:
   - 01: Haan plus a phone number is the whole application, and proof of skill is optional, afterwards.
   - 03: people are told they can pick more than one skill or place.
@@ -24,10 +29,16 @@ This repo holds the interview deck (repo root), the working prototype of the see
   - 07: one language on screen at a time, with English added as a third.
   - 08, first pass: visual polish after Duolingo. Chunky controls, picked states in the guide's colour, the guide on her own tile, a progress bar, a celebrating congratulations screen. Visual changes only.
   - 09: the shelf is two columns of tall photo cards (Pinterest-like). The list of rows was discarded because it also felt a little overwhelming.
+  - 10: the language switch floats in the middle, just above the main button.
+  - 11: "Change places" and "Add work" sit in the shelf's sticky bottom bar.
   - On a laptop, the app shows inside an Android phone frame, for presenting. On a phone it's full screen.
 - **Planned, not built:** 02 (the guide says the person's name aloud) and 06 (change any detail later from settings).
-- **Next:** the owner's notes on iteration 08, possibly through **Agentation**, a dev-only toolbar at the bottom right when running `npm run dev`. Then see "What's left" in `APP_HANDOFF_2.md`.
-- **Voices:** Hindi is recorded. The changed Hindi lines and all the Gujarati and English are silent until recorded: run `node app/scripts/voice-batches.ts --missing`. The owner also wants Lakshmi re-voiced with the ElevenLabs voice Anika (`jUjRbhZWoMK4aDciW36V`).
+- **Next, in order:**
+  1. The owner tries the live app on their phone in Safari or Chrome, and reports the mic and narration.
+  2. The owner's design notes, possibly through **Agentation**, a dev-only toolbar at the bottom right when running `npm run dev`.
+  3. A small fix the owner was offered: on the skills screen, the greyed "कोई काम चुनिए" button wraps onto two lines beside the wide बोलिए button.
+  4. Then "What's left" in `APP_HANDOFF_2.md`: Gujarati recordings after a native speaker's review, iterations 02 and 06, and testing on a real low-end phone.
+- **Voices:** Hindi and English are fully recorded, in both guides' voices (the last 135 lines on 30 Nov). Gujarati (119 lines) is silent until it's recorded and reviewed: run `node app/scripts/voice-batches.ts --missing`. The owner also wants Lakshmi re-voiced with the ElevenLabs voice Anika (`jUjRbhZWoMK4aDciW36V`).
 
 ## Run it
 

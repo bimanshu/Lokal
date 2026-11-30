@@ -25,3 +25,5 @@ dist-ssr
 
 # Private interview coaching notes: kept on the owner's Mac, never pushed (the repo is public)
 case-study/INTERVIEW_PREP.*
+.vercel
+.env*

@@ -2,9 +2,9 @@
 
 This is the build log for the Saathi seeker app. [`APP_HANDOFF.md`](APP_HANDOFF.md) is the spec; this file says what has been built from it, how, why, and what's left, so another session (or another Claude) can carry on without this conversation.
 
-**Status (30 Nov 2026, end of day):** the whole seeker flow is built and working in `app/`, in Hindi, Gujarati and English, one language on screen at a time. Five design iterations from a product review are built on top, and two more are planned (see "Iterations after the product review" and `case-study/ITERATIONS.md`). New and changed lines aren't recorded yet, so they show as text and stay silent. **Committed and pushed** on 30 Nov to `claude/gifted-meitner-0xorx1`; not deployed. The GitHub repo is public, and the interview prep notes stay local through `.gitignore` (see `START_HERE.md`, rule 5).
+**Status (30 Nov 2026, end of day):** the whole seeker flow is built and working in `app/`, in Hindi, Gujarati and English, one language on screen at a time. Five design iterations from a product review are built on top, and two more are planned (see "Iterations after the product review" and `case-study/ITERATIONS.md`). New and changed lines aren't recorded yet, so they show as text and stay silent. **Committed and pushed** on 30 Nov to `claude/gifted-meitner-0xorx1`, and **live** at https://saathi-three-flax.vercel.app. The GitHub repo is public, and the interview prep notes stay local through `.gitignore` (see `START_HERE.md`, rule 5).
 
-**Next up:** the first pass of iteration 08 (visual polish, after Duolingo) is built. Next, the owner's Agentation notes on it (see "What's left").
+**Next up (30 Nov, late night):** iterations 01, 03–05 and 07–11 are built and live, Hindi and English are fully voiced, the mic fixes are live, and the deck (v18) matches the app. Next: the owner's report from their phone, their design notes, then "What's left". `START_HERE.md` has the ordered list.
 
 **Prompt to carry on in a new session:**
 
@@ -24,12 +24,26 @@ The owner went through a product review of the built app and decided five change
 - **08 · Visual polish, after Duolingo.** Chunky controls, picked states in the guide's colour, the guide on her own tile, a progress bar and a celebrating congratulations screen. Visual changes only. Code: mostly `styles/app.css`.
 - **09 · Two columns of tall cards instead of the shelf's rows.** The owner discarded the list of rows because it also felt a little overwhelming. The shelf is now a Pinterest-like grid: a 3:4 workplace photo, then pay, work and distance, with the two cards in each row lined up (the owner preferred this to a staggered right column). The hours moved to the full card. Code: `ShelfCard` in `screens/Jobs.tsx`, `.pins` and `.pin` in `app.css`.
 - **Android phone frame (presentation only, not a design iteration).** On a laptop or projector (a wide window with a mouse or trackpad), the app sits inside an Android phone: status bar with a live clock, punch-hole camera, gesture bar and side keys, scaled to fit the window. The settings sheet opens inside the phone's screen. On a phone, the wrappers are `display: contents` and the app is full screen as before. Code: `components/Device.tsx` and the "Device frame" section at the end of `app.css`. Viewport values in the CSS are now `--app-h`, `--safe-t` and `--safe-b`, so the frame can set them.
+- **11 · "Change places" and "Add work" in the shelf's sticky bottom bar,** like every other screen's buttons; the "For more jobs" label went with them. Code: `ShelfScreen` in `screens/Jobs.tsx`.
+- **10 · The language switch floats in the middle,** just above the main button and outside the bottom bar. On the shelf, which has no button, it floats over the cards. Code: `.dock__langrow` in `app.css`.
+- **Mic fixes (30 Nov, after the owner tried the live app on a phone):**
+  - A heard word now counts even when the browser never marks it final, as Safari on iPhone often doesn't, and Chrome doesn't when you tap to stop.
+  - When speech can't work at all, the mic hides and the guide asks the person to tap instead. That's a refused mic, a language the phone can't hear, or a speech service that's blocked (Brave fails with "network" every time; two in a row count as blocked).
+  - Gender words now include Latin spellings ("mahila", "purush"), and Latin words match whole words only, because "woman" used to match "man" too.
+  - Code: `lib/listen.ts`, `matchChoices` in `lib/hindi.ts`, `data/choices.ts`.
+  - Tested in a browser with a simulated mic. The same tests fail on the old code. Not yet re-tested on a real phone.
 - **06 · Change any detail later** is planned, not built.
 - **02 · The guide says your name** is planned, not built. It needs speech generated on the spot (cost, delay, an offline fallback, pronunciation).
 
 **How the language works:** `say(id, guide, lang)` returns the line's text in that language, the English and the recording path. Recordings live in `public/audio/{guide}/` for Hindi, `public/audio/{guide}/gu/` for Gujarati and `public/audio/{guide}/en/` for English. A line whose words change gets `v: 2`, which plays `{id}.v2.mp3`, so the old recording is kept as the case study's "before" and never plays under new words.
 
-**Still to record:** run `node scripts/voice-batches.ts --missing > batches.json`. On 30 Nov this listed 254 lines, about 17,800 characters: the version-2 skills and places lines, `shelf_intro` and `proof_offer` for both guides, and all the Gujarati and English. The owner also wants Lakshmi re-voiced with the ElevenLabs voice **Anika** (`jUjRbhZWoMK4aDciW36V`), which means re-recording all her lines with `node scripts/voice-batches.ts`. `split-voice.ts` needs `ffmpeg` and `ffprobe`, which weren't installed on the owner's Mac.
+**Recorded on 30 Nov (evening): every Hindi gap and all of English, 135 files.**
+- **How:** in the guides' existing voices, one take per batch, 8,327 credits, on the ElevenLabs flow "Saathi guide voices: Hindi gaps + English (30 Nov)".
+- **No ffmpeg needed:** each take was split in a headless browser. It finds the pauses with Web Audio, then cuts the MP3 at frame boundaries without re-encoding. Where pause lengths were ambiguous, it matched each line's expected length; Gopal's commas in "Cleaning, house help" were the one case.
+- **Checked:** all 135 files decode (0.7–10.2s long), and a walk through every screen, in Hindi and in English, plays a recording on each.
+- **Difference from the older recordings:** these files are 128 kbps and not loudness-normalised (the old ones are 64 kbps at −16 LUFS), so they're about twice the size and may sit slightly louder or quieter.
+
+**Still to record:** only Gujarati, 119 lines (`node scripts/voice-batches.ts --missing`), after a native speaker's review. The owner also wants Lakshmi re-voiced with the ElevenLabs voice **Anika** (`jUjRbhZWoMK4aDciW36V`), which means re-recording all her lines with `node scripts/voice-batches.ts`. `split-voice.ts` needs `ffmpeg` and `ffprobe`, which weren't installed on the owner's Mac.
 
 **Checked:** `tsc` and `npm run build` pass. A click-through at 375×812 covered the welcome screen in both languages, switching language mid-flow, gender, name, age, picking two skills and two places, the shelf, opening a card, swiping up and down, Haan, phone, congratulations, contact, the proof "No" path with skip, back to the shelf, Na, settings and delete. No new console errors. Not checked: anything on a real phone, and Gujarati speech recognition.
 
@@ -57,7 +71,11 @@ Voice input needs Chrome on Android (or desktop Chrome). It needs the page on `h
 
 ## Deploy it
 
-Both configs are committed. Pick one:
+**Deployed on 30 Nov 2026** to Vercel, project `saathi`: https://saathi-three-flax.vercel.app.
+- **Redeploy:** `cd app && npx vercel deploy --prod`. The Vercel CLI is signed in on the owner's Mac, and `app/.vercel/` links the folder to the project. Both `.vercel` and `.env*` are git-ignored.
+- **No deploys on push:** Git deploys are switched off for this project on purpose. Vercel had picked the repo root (the deck) and the deck branch as production, so a push could have replaced the app with the deck. To deploy on push, reconnect the repo in Vercel's settings, with Root Directory `app` and production branch `claude/gifted-meitner-0xorx1`.
+
+Other ways, if needed. Both configs are committed:
 
 - **Netlify:** Add new site → Import an existing project → GitHub → `bimanshu/Lokal` → pick the branch. `netlify.toml` at the repo root already sets base `app`, build `npm run build`, publish `dist`. Deploy.
 - **Vercel:** Add New → Project → import `bimanshu/Lokal` → set **Root Directory** to `app`. `app/vercel.json` sets the rest (Vite, `dist`). Deploy.
@@ -222,7 +240,7 @@ In order:
    - **Blockers on the owner's Mac:** the ElevenLabs connector isn't connected in local sessions, and `ffmpeg` and `ffprobe` (needed by `split-voice.ts`) aren't installed, with no Homebrew either. The proposed fix was ffmpeg from npm into a temporary folder. Ask first.
    - Record once the words are final, all in one session.
 4. **Native-speaker review** of the Hindi and the Gujarati: `src/data/script.ts`, `choices.ts`, `jobs.ts`, `jobs-gu.ts`, the Gujarati number words in `lib/hindi.ts`, and every `t('…', '…', '…')` in `src/screens/`. Then listen to the recordings, and re-record any line that changes.
-5. **Deploy** (above) and test on a real low-end Android phone on mobile data, including Hindi, Gujarati and English speech recognition.
+5. **Test the live app** (https://saathi-three-flax.vercel.app) on a real low-end Android phone on mobile data, including Hindi, Gujarati and English speech recognition.
 6. **Iterations 02 and 06** (planned in `case-study/ITERATIONS.md`): the guide saying the person's name, and changing any detail later from settings.
 7. **Screen-reader labels** (`aria-label`s) are still English in every language.
 8. **The deck** still shows the first flow: slides 11 and 14 have the 15-second voice intro and "Voice intros sent". Update it, or say in the interview that the prototype is where the flow went after review.

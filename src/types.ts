@@ -169,6 +169,23 @@ export type ScreensSlide = Base & {
   highlight?: number[];
 };
 
+/** One design change, shown as a before and after pair of phone screens. */
+export type Iteration = {
+  /** The iteration's number in case-study/ITERATIONS.md, e.g. "01" or "04 · 09". */
+  num: string;
+  title: string;
+  before: AssetPath;
+  after: AssetPath;
+  /** One short line: why it changed. */
+  why: string;
+};
+
+export type IterationsSlide = Base & {
+  kind: 'iterations';
+  headline: string;
+  items: Iteration[];
+};
+
 export type MetricsSlide = Base & {
   kind: 'metrics';
   headline: string;
@@ -197,6 +214,7 @@ export type Slide =
   | ClimaxSlide
   | FlowSlide
   | ScreensSlide
+  | IterationsSlide
   | MetricsSlide
   | CloseSlide;
 
