@@ -71,9 +71,12 @@ Rounds of work so far (see `git log`):
    - "What I'm solving" is now two slides, 5 and 6, with the same content. On slide 5 the answers are blurred; on slide 6 they come into focus, row by row, while the rest of the slide stays still.
    - Slide 5's speaker note is new (set the context, ask the room); slide 6 keeps the original note.
    - The deck is 15 slides; every slide after 5 moved up by one. The history entries above keep the numbers they had at the time.
-16. **v15, the current state, "Meet the guides on slide 9":** the owner didn't want Lakshmi and Gopal named before slide 9, where their pictures first appear.
+16. **v15, "Meet the guides on slide 9":** the owner didn't want Lakshmi and Gopal named before slide 9, where their pictures first appear.
    - Slides 5–6 answers: "A voice guide says it out loud." · "Verified employers, real photos, share with family." · "The guide becomes that friend." · "The guide knows far more."
    - The notes for slides 6 and 7 say "the guide" instead of the names, and slide 6's note ends "You'll meet the guides in a moment."
+17. **v16, the current state, "Lakshmi and Gopal's art":** the owner shared the guides' illustration (both in a namaste pose).
+   - `public/illustrations/lakshmi.png` and `gopal.png` now exist, so the guides show on slides 9 (tiles), 10 (the call screen and the job reel), 13 (the avatar picker) and 15 (on the steps). Section 7 says how they were cut.
+   - The other illustrations (Sunita, Ramesh, the owner, barber, electrician, plumber) are still placeholders.
 
 ---
 
@@ -370,7 +373,8 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 
 Drop the files into `public/`. Anything missing shows a soft placeholder with its filename. Play buttons and voice clips hide or skip themselves if a file is missing.
 
-- **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `lakshmi.png`, `gopal.png`, `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+- **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+  - **Done:** `lakshmi.png` and `gopal.png` (v16). They were cut from the owner's side-by-side namaste image: transparent background, edge pixels recoloured to the outline navy (#1F1446) so there's no white halo on coloured tiles, the enclosed white gaps (by Lakshmi's neck, the earrings) cleared, and the dark ground line under both figures cropped off so the busts sit flat on a tile or step. Each is 584×~834 px. To replace them, drop new PNGs with the same names; transparent busts cut flat at the bottom work best.
 - **`public/screens/`:** `s01.png`–`s10.png` (seeker), `s11.png` and `s13.png` (employer). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
 - **`public/audio/`** (made in ElevenLabs): `lakshmi-hello.mp3` and `gopal-hello.mp3` (slide 9), and `lakshmi-01.mp3`–`lakshmi-05.mp3` (slide 10)
 

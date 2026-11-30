@@ -58,7 +58,7 @@ The type scale and page grid are in the same file. `--text-display` sets the siz
 
 Drop files into `public/`. Anything missing shows a soft placeholder with its filename, and a play button hides if its clip is missing.
 
-- `public/illustrations/`: `lakshmi.png`, `gopal.png`, `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+- `public/illustrations/`: `lakshmi.png` and `gopal.png` (added), `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
 - `public/screens/`: `s01.png` to `s13.png` (seeker side `s01`–`s10`, employer side `s11` and `s13`; `s12` is replaced by the avatar grid)
 - `public/audio/`: `lakshmi-hello.mp3`, `gopal-hello.mp3`, and `lakshmi-01.mp3` to `lakshmi-05.mp3` for Lakshmi's five lines on slide 10, in order
 
