@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AppContext, type App as AppApi } from './lib/app'
 import { setListenLang } from './lib/listen'
 import { useStore, type Screen } from './lib/store'
-import { hush } from './lib/voice'
+import { hush, setAway } from './lib/voice'
 import { scrollToTop } from './components/Device'
 import { CongratsScreen, ContactScreen, DoneScreen, PhoneScreen, ProofScreen } from './screens/Apply'
 import { GenderScreen, PickGuideScreen } from './screens/Intro'
@@ -77,6 +77,11 @@ export function App() {
   useEffect(() => {
     if (state.screen === 'welcome') stack.current = ['welcome']
   }, [state.screen])
+
+  // The guide off (iteration 13). A layout effect, so it's set before any
+  // screen's opening lines would play.
+  const off = state.seeker.guideOff
+  useLayoutEffect(() => setAway(off), [off])
 
   // The mic listens in, and the page declares, the person's language.
   const lang = state.seeker.lang

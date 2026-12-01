@@ -221,6 +221,14 @@ export const LINES = {
     gu: 'કોઈ વાંધો નહીં. બોલીને કહો, તમે આ કામ કેવી રીતે શીખ્યા?',
   },
   next_job: { hi: 'अब अगली नौकरी देखें?', en: 'Shall we look at the next job?', gu: 'હવે આગલી નોકરી જોઈએ?' },
+
+  // Iteration 13: said once, as the person turns the guide off and she moves
+  // up to the top bar.
+  guide_off: {
+    hi: 'मैं यहाँ ऊपर हूँ। जब भी ज़रूरत हो, मुझे बुला लीजिए।',
+    en: 'I’ll be up here. Tap me whenever you need me.',
+    gu: 'હું અહીં ઉપર છું. જરૂર પડે ત્યારે મને બોલાવી લેજો.',
+  },
 } satisfies Record<string, Entry>
 
 export type LineId = keyof typeof LINES
@@ -241,13 +249,21 @@ export const ONBOARDING_LINES: LineId[] = [
   'fallback_type',
   'fallback_pick',
   'under18',
+  'guide_off',
 ]
 export const APPLY_LINES: LineId[] = [
   'shelf_intro',
   'jobs_found',
   'job_na',
+  'job_nav',
   'jobs_none',
   'phone_ask',
+  'pin_create',
+  'pin_confirm',
+  'pin_mismatch',
+  'pin_enter',
+  'pin_wrong',
+  'pin_forgot',
   'congrats',
   'contact_ask',
   'proof_offer',

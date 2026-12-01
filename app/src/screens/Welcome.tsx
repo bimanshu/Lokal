@@ -2,7 +2,7 @@ import { Btn, LangSwitch } from '../components/Bits'
 import { GuideArt } from '../components/Stage'
 import { say } from '../data/script'
 import { useApp, useT } from '../lib/app'
-import { speak } from '../lib/voice'
+import { setAway, speak } from '../lib/voice'
 
 export function Welcome() {
   const { state, go, dispatch } = useApp()
@@ -64,6 +64,8 @@ export function Welcome() {
                 en="Start again"
                 onClick={() => {
                   dispatch({ type: 'reset' })
+                  // Starting again brings the guide back (iteration 13), in time for her greeting.
+                  setAway(false)
                   start()
                 }}
               />

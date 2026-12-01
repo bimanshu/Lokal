@@ -92,6 +92,14 @@ export const SpeakerOff = (p: P) => (
   </Svg>
 )
 
+/** A speech bubble, struck through: the guide turned off (iteration 13). */
+export const BubbleOff = (p: P) => (
+  <Svg {...p}>
+    <path d="M7.5 5.5H18a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-1.6 2.3M14.5 17.5H10l-4.5 3.5v-3.5h-1A2.5 2.5 0 0 1 2 15V8a2.5 2.5 0 0 1 1.4-2.2" />
+    <path d="M3 3l18 18" />
+  </Svg>
+)
+
 export const Check = (p: P) => (
   <Svg strokeWidth={3} {...p}>
     <path d="M5 12.5l4.5 4.5L19 7.5" />

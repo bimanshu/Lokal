@@ -35,7 +35,8 @@ This repo holds the interview deck (repo root), the working prototype of the see
   - On a laptop, the app shows inside an Android phone frame, for presenting. On a phone it's full screen.
 - **Built 1 Dec:** 12 and 14, sign in or create an account after the first Haan, with a phone number and a 4-digit PIN (`app/src/screens/SignIn.tsx`; accounts stay in the browser, as there's no server yet).
 - **Built 1 Dec:** 17, subtitles fill from grey to black as the guide speaks (`app/src/components/Spoken.tsx`).
-- **Planned, not built:** 02 (the guide says the person's name aloud), 06 (change any detail later from settings) and 13 (turn the guide off, and back on from her face in the top bar). 12–14 are on the deck's user-flow slide (12).
+- **Built 1 Dec:** 13, turn the guide off with "मैं खुद कर लूँगी · I'll do it myself" under her bubble (from the age question on) or "Off" in settings; her face waits in the top bar and one tap brings her back (`app/src/lib/guide.ts`, `GuideAvatar` in `app/src/components/Stage.tsx`). Its new line, `guide_off`, isn't recorded yet.
+- **Planned, not built:** 02 (the guide says the person's name aloud) and 06 (change any detail later from settings). 12–14 are on the deck's user-flow slide (11).
 - **Next, in order:**
   1. The owner tries the live app on their phone in Safari or Chrome, and reports the mic and narration.
   2. The owner's design notes, possibly through **Agentation**, a dev-only toolbar at the bottom right when running `npm run dev`.

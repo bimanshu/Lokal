@@ -330,14 +330,14 @@ const deck: Deck = {
         backToShelf: 'Back to the shelf, marked हाँ कहा',
       },
       notes:
-        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work.\n\nThe first Haan asks them to sign in or make an account, then the application is sent. Every Haan lands in the recruiter app as a lead who has already said yes, ready to call. That matters: Lokal's own recruiter job posts aim for 10 interview lineups for every 1 joining, so most effort is lost between 'interested' and 'joined'.",
+        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work.\n\nThe first Haan asks them to sign in or make an account, then the application is sent.",
     },
 
     {
       kind: 'screens',
       act: 3,
       title: 'The app: seeker side',
-      headline: 'Built to be *heard,* not read.',
+      headline: 'Built to be *heard* and read.',
       screens: [
         { file: 'screens/s01.jpg', caption: 'Welcome' },
         { file: 'screens/s02.jpg', caption: 'Gender picks the guide' },
@@ -350,9 +350,8 @@ const deck: Deck = {
         { file: 'screens/s09.jpg', caption: 'Application sent' },
         { file: 'screens/s10.jpg', caption: 'Proof, optional' },
       ],
-      highlight: [6, 7],
       notes:
-        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan is the whole application. After screen 8, her phone number, she now signs in or makes an account with a four-digit PIN. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
+        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide and written on screen, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan is the whole application. After screen 8, her phone number, she now signs in or makes an account with a four-digit PIN. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
     },
 
     {
@@ -423,7 +422,7 @@ const deck: Deck = {
         },
       ],
       notes:
-        "Twelve and fourteen came from using it. I realised everything people tell the guide had to be stored somewhere: until then it lived only in one phone's browser. So after the first Haan they now sign in or make an account, with their phone number and a four-digit PIN. It adds friction, one more step, so I'd watch drop-off there. And it's a PIN, not a password, because a password is hard to make, remember and type for someone who prefers voice. Later Haans skip it.\n\nFifteen came from Lokal's own app. When I opened it in Gujarat, it asked for my location and switched to Gujarati. I'm from Bihar; I couldn't read it, and I couldn't find a way back, so I couldn't go on. A worker from Telangana in Gujarat would hit the same wall, and might only be comfortable in Telugu. So in Saathi, Hindi and English are always on screen as a way back, and a ⋯ beside them opens more languages, each written in its own script. The others are marked coming soon for now.\n\nSeventeen: at first the guide only spoke. But someone might be somewhere they can't turn the sound up. So everything she says is also written, and the words fill from grey to black as she speaks, so you can see she's talking and where she's got to. The case I've left for later: someone who can't hear and can't read.\n\nThe rest, if asked: pick more than one skill or place, one language on screen at a time, the language switch on every screen, sticky buttons, and mic fixes after I tried it on my own phone. Thirteen, turning the guide off for people comfortable with apps, is designed but not built.",
+        "Twelve and fourteen came from using it. I realised everything people tell the guide had to be stored somewhere: until then it lived only in one phone's browser. So after the first Haan they now sign in or make an account, with their phone number and a four-digit PIN. It adds friction, one more step, so I'd watch drop-off there. And it's a PIN, not a password, because a password is hard to make, remember and type for someone who prefers voice. Later Haans skip it.\n\nFifteen came from Lokal's own app. When I opened it in Gujarat, it asked for my location and switched to Gujarati. I'm from Bihar; I couldn't read it, and I couldn't find a way back, so I couldn't go on. A worker from Telangana in Gujarat would hit the same wall, and might only be comfortable in Telugu. So in Saathi, Hindi and English are always on screen as a way back, and a ⋯ beside them opens more languages, each written in its own script. The others are marked coming soon for now.\n\nSeventeen: at first the guide only spoke. But someone might be somewhere they can't turn the sound up. So everything she says is also written, and the words fill from grey to black as she speaks, so you can see she's talking and where she's got to. The case I've left for later: someone who can't hear and can't read.\n\nThe rest, if asked: pick more than one skill or place, one language on screen at a time, the language switch on every screen, sticky buttons, and mic fixes after I tried it on my own phone. Thirteen is built too: for people comfortable with apps, “I'll do it myself” under her bubble turns the guide off. She waits as her face in the top bar, and one tap brings her back.",
     },
 
     {
@@ -438,10 +437,6 @@ const deck: Deck = {
           items: ['Finish meeting their guide', '“Haan” in the first session', 'Proof of skill added'],
         },
         {
-          label: 'Employers',
-          items: ['Leads called within 24 hours', 'Interview show-up', 'Joinings per posting'],
-        },
-        {
           label: 'Guardrails',
           items: ['Fake or unsafe job reports', 'Drop-off on the first screen', 'Drop-off at sign in'],
           tone: 'guard',
@@ -449,7 +444,7 @@ const deck: Deck = {
       ],
       support: '*First test:* 5 people, 3 screens, 5 minutes.',
       notes:
-        "Seekers: do they finish meeting their guide, do they say Haan at least once in their first session, and how many add proof of skill? The first-session Haan is the one number I'd watch, paired with how many Haans employers actually call.\n\nEmployers: are leads called within 24 hours, do people show up, and how many joinings does each posting get?\n\nGuardrails: reports of fake or unsafe jobs, drop-off on the very first screen, and drop-off at sign in, the step that adds friction after the first Haan.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
+        "Seekers: do they finish meeting their guide, do they say Haan at least once in their first session, and how many add proof of skill? The first-session Haan is the one number I'd watch.\n\nGuardrails: reports of fake or unsafe jobs, drop-off on the very first screen, and drop-off at sign in, the step that adds friction after the first Haan.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
     },
 
     {

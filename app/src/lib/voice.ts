@@ -10,9 +10,18 @@ type State = {
   caption: Said | null
   speaking: boolean
   muted: boolean
+  /**
+   * The guide is off (iteration 13): she says nothing, but her lines still
+   * change, so the screen can show the question as a plain heading.
+   */
+  away: boolean
+  /** Her one line as she goes up to the top bar, shown by her face there. */
+  parting: Said | null
 }
 
-let state: State = { caption: null, speaking: false, muted: false }
+let state: State = { caption: null, speaking: false, muted: false, away: false, parting: null }
+/** The lines of the latest speak(), so turning her off mid-sentence leaves the question on screen. */
+let queue: Said[] = []
 const listeners = new Set<() => void>()
 const audio = typeof Audio !== 'undefined' ? new Audio() : null
 let token = 0
@@ -22,9 +31,9 @@ function set(next: Partial<State>) {
   listeners.forEach((l) => l())
 }
 
-function playOne(src: string, my: number): Promise<void> {
+function playOne(src: string, my: number, evenIfAway = false): Promise<void> {
   return new Promise((resolve) => {
-    if (!audio || state.muted || my !== token) return resolve()
+    if (!audio || state.muted || (state.away && !evenIfAway) || my !== token) return resolve()
     const done = () => {
       audio.removeEventListener('ended', done)
       audio.removeEventListener('error', done)
@@ -51,6 +60,13 @@ function playOne(src: string, my: number): Promise<void> {
  */
 export async function speak(lines: Said | Said[]): Promise<boolean> {
   const list = Array.isArray(lines) ? lines : [lines]
+  queue = list
+  if (state.away) {
+    // She's off: show where the screen has got to, silently, and leave her
+    // goodbye playing if it still is.
+    if (list.length) set({ caption: list[list.length - 1], speaking: false })
+    return true
+  }
   const my = ++token
   audio?.pause()
   for (const line of list) {
@@ -64,6 +80,7 @@ export async function speak(lines: Said | Said[]): Promise<boolean> {
 
 /** Show a caption without speaking, e.g. when a line was already heard. */
 export function showCaption(line: Said) {
+  queue = [line]
   token++
   audio?.pause()
   set({ caption: line, speaking: false })
@@ -71,6 +88,7 @@ export function showCaption(line: Said) {
 
 /** Play a short clip (a picture's label) without changing the caption. */
 export function playClip(src: string): Promise<void> {
+  if (state.away) return Promise.resolve()
   const my = ++token
   audio?.pause()
   set({ speaking: false })
@@ -90,6 +108,39 @@ export function replay() {
 export function setMuted(muted: boolean) {
   if (muted) hush()
   set({ muted })
+}
+
+/**
+ * Turn the guide off or back on (iteration 13). Off, she stops at once, and
+ * the question she was asking stays on screen. The sound setting is kept for
+ * when she's back.
+ */
+export function setAway(away: boolean) {
+  if (away === state.away) return
+  if (away) {
+    token++
+    audio?.pause()
+    set({ away, speaking: false, caption: queue[queue.length - 1] ?? state.caption })
+  } else {
+    set({ away, parting: null })
+  }
+}
+
+/**
+ * Her one line as she goes (iteration 13): it plays even though she's off, and
+ * shows by her face in the top bar, so the screen's heading keeps the question.
+ * It stays long enough to read whether or not there's a recording yet.
+ */
+export async function goodbye(line: Said) {
+  const my = ++token
+  audio?.pause()
+  set({ speaking: false, parting: line })
+  const started = Date.now()
+  await playOne(line.audio, my, true)
+  const left = Math.max(1500, 5000 - (Date.now() - started))
+  setTimeout(() => {
+    if (state.parting === line) set({ parting: null })
+  }, left)
 }
 
 export function useVoice(): State {

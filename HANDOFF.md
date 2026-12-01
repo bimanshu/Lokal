@@ -95,7 +95,7 @@ Rounds of work so far (see `git log`):
    - **Live:** https://saathi-deck-iota.vercel.app (Vercel project `saathi-deck`, Git deploys off). To redeploy, run `npx vercel deploy --prod` from the repo root.
 20. **v19, the current state, "The user flow, sign in and guide off" (1 Dec, the day of the interview):**
    - **Slide 12, new: "From hello to *Haan.*"** The whole seeker flow in three stops (Meet your guide · Find a job · Say Haan), redrawn in the deck's style from the owner's user-flow image. A new slide kind, `userflow` (`types.ts`, `UserFlow` in `layouts/Act3.tsx`, styles under "12 · The user flow" in `slides.css`). The boxes sit at fixed stage positions and the arrows are drawn in SVG between them; all words are in `slides.ts`.
-   - **Two new boxes:** sign in is built in the app (later on 1 Dec, a prototype with no server); guide off is designed, not built:
+   - **Two new boxes:** sign in is built in the app (later on 1 Dec, a prototype with no server); guide off was designed here and built later the same day (iteration 13):
      - **Sign in or create account** after the first Haan, with a phone number and a 4-digit PIN (iterations 12 and 14; it was a password until 14). It replaces the prototype's phone-number-only step.
      - **Guide off**, from any screen, for people comfortable with apps; her face waits in the top bar and one tap brings her back (iteration 13).
    - **Iteration 14, same day:** sign in asks for a 4-digit PIN instead of a password, because a password is hard for people who prefer voice. Slides 11 and 12 and the notes say PIN; the password versions are kept as 14's "before" in `case-study/iterations/14-pin-not-password/before/`.
@@ -114,6 +114,12 @@ Rounds of work so far (see `git log`):
      - **Slide 7's "To test" chip "Employers will make a job reel"** is removed, and slide 9's note starts "Why voice:" instead of "Why voice and video:".
      - **The user-flow slide has no build steps any more.** The sign-in and guide-off spotlights and their pills are gone, and so are the "New" tags; guide off keeps "Any screen". The owner won't talk about them there. `spotlights` is now optional in the `userflow` type.
      - The deck is 16 slides.
+   - **Last changes on 1 Dec, at the owner's request:**
+     - **Slide 15, "How we'll know", has no Employers column.** It shows Seekers and Guardrails side by side (`metrics__cols` now takes its column count from the slide), and its note no longer covers employer metrics.
+     - **Slide 12's headline is "Built to be *heard* and read."** (was "heard, not read"), because everything the guide says is now written on screen too (iteration 17). Its note says every line is spoken and written.
+     - **Slide 12 has no build step any more.** The Job shelf and Say “Haan” screens no longer scale up while the rest dim; all ten screens show at once.
+     - **Guide off (iteration 13) is built in the app,** so slide 14's note now says thirteen is built, not just designed. The user-flow slide's "Guide off" box was already right.
+     - **The user-flow note no longer mentions the recruiter app** or Lokal's 10 interview lineups per joining, since the recruiter side is out of the talk.
    - **Slide 10 has no illustration of Sunita any more,** at the owner's request: the conversation and the phone are centred as one group, and at the last step the phone moves to the exact centre as the job card. Print centres the transcript and the job card the same way. `sunita-with-phone.png` is no longer needed. The slide's voice is unchanged (no clips yet); the owner chose to leave it for now.
 
 ---
@@ -307,7 +313,7 @@ Headlines are shown with their `*emphasis*` markers.
 | 9 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
 | 10 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
 | 11 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane (Make a job reel · Ready-to-call lead · Book a slot) over the seeker lane (Meet your guide · About you · Job reels · Haan · Voice intro · How to reach you · Interview invite); the Haan node in yellow showing हाँ / Yes; grey hand-off arrows from the reel down to Job reels and from Book a slot down to Interview invite | 0: lanes and grey hand-offs; 1: orange arrow from Voice intro up to the lead, which highlights |
-| 12 | App: seeker side | "Built to be *heard,* not read."; grid of 10 phone frames `s01`–`s10` with numbered captions, in the concept doc's order | 0: all; 1: frames 4 (Job reels) and 7 (Say "Haan") scale up and the others dim |
+| 12 | App: seeker side | "Built to be *heard* and read."; grid of 10 phone frames `s01`–`s10` with numbered captions, in the concept doc's order | none (the owner asked for no highlight on 1 Dec) |
 | 13 | App: employer side | "The recruiter app gets *people who've already said yes.*"; three frames: `s11`, an avatar picker grid, `s13` | none |
 | 14 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
 | 15 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
@@ -718,7 +724,7 @@ Headline: Every "Haan" becomes a warm lead.
 **11. The app: seeker side**
 A grid of phone frames for `s01`–`s10`, each with a short caption under it. On a build step, frames 5 and 7 (the reels and the decision screen) scale up slightly.
 
-Headline: Built to be heard, not read.
+Headline: Built to be heard and read.
 
 **12. The app: employer side**
 Three phone frames for `s11`–`s13`: Make your job reel · Pick the face of your video · Ready-to-call lead.

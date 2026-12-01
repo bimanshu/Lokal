@@ -78,7 +78,7 @@ export function CongratsScreen() {
   const line = useLine()
   const t = useT()
   const lang = useLang()
-  const { guide, name, contact, gender } = state.seeker
+  const { guide, name, contact, gender, guideOff } = state.seeker
   const job = jobById(state.applyingFor)
   useIntro([line('congrats')], `congrats-${state.applyingFor}`)
   const who = honour(name, gender, lang)
@@ -92,12 +92,13 @@ export function CongratsScreen() {
   return (
     <main className="screen screen--celebrate" data-guide={guide}>
       <section className="celebrate" aria-labelledby="congrats-title">
-        <div className="celebrate__art" aria-hidden="true">
+        <div className="celebrate__art" data-plain={guideOff || undefined} aria-hidden="true">
           <Sparkle className="spark spark--1" />
           <Sparkle className="spark spark--2" />
           <Sparkle className="spark spark--3" />
           <Sparkle className="spark spark--4" />
-          <GuideArt id={guide} size="lg" decorative />
+          {/* The guide off (iteration 13): the seal celebrates on its own */}
+          {!guideOff && <GuideArt id={guide} size="lg" decorative />}
           <span className="celebrate__seal">
             <Check />
           </span>

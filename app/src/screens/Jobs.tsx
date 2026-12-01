@@ -33,7 +33,7 @@ import {
 } from '../components/Icons'
 import { Picture } from '../components/Pictures'
 import { Spoken } from '../components/Spoken'
-import { Stage } from '../components/Stage'
+import { GuideAvatar, Stage } from '../components/Stage'
 import { jobWords } from '../data/jobs-gu'
 import { PHOTO_FOCUS, jobAudio, type Job } from '../data/jobs'
 import type { GuideId, Said } from '../data/script'
@@ -207,6 +207,7 @@ export function CardScreen() {
   const t = useT()
   const lang = useLang()
   const guide = state.seeker.guide
+  const off = state.seeker.guideOff
   const voice = useVoice()
   const jobs = shelfJobs(state)
   const index = jobs.findIndex((j) => j.id === state.openJob)
@@ -229,6 +230,13 @@ export function CardScreen() {
     const key = `${job.id}-${lang}`
     if (lastSpoken.current === key) return
     lastSpoken.current = key
+    // The guide off (iteration 13): nothing is read out, but the job is her
+    // current line, so tapping her face brings her back reading it.
+    if (off) {
+      afterNa.current = false
+      void speak(jobSaid(job, guide, lang))
+      return
+    }
     const lead: Said[] = afterNa.current ? [line('job_na')] : []
     afterNa.current = false
     // After the first job, tell them how to see the others.
@@ -285,18 +293,27 @@ export function CardScreen() {
         <button type="button" className="icon-btn" onClick={() => backTo('jobs')} aria-label="Back to all jobs">
           <Back />
         </button>
-        <div className="mini-bubble" role="status" aria-live="polite">
-          <span className="mini-bubble__face" aria-hidden="true">
-            <img src={`/illustrations/${guide}.webp`} alt="" width={420} height={600} />
-          </span>
-          <span className="mini-bubble__text" lang={leadCaption?.lang ?? lang}>
-            {leadCaption ? (
-              <Spoken text={leadCaption.text} src={voice.speaking ? leadCaption.audio : null} />
-            ) : (
-              t('आपके लिए नौकरियाँ', 'તમારા માટે નોકરીઓ', 'Jobs for you')
-            )}
-          </span>
-        </div>
+        {off ? (
+          <>
+            <p className="jobs__title" lang={lang}>
+              {t('आपके लिए नौकरियाँ', 'તમારા માટે નોકરીઓ', 'Jobs for you')}
+            </p>
+            <GuideAvatar />
+          </>
+        ) : (
+          <div className="mini-bubble" role="status" aria-live="polite">
+            <span className="mini-bubble__face" aria-hidden="true">
+              <img src={`/illustrations/${guide}.webp`} alt="" width={420} height={600} />
+            </span>
+            <span className="mini-bubble__text" lang={leadCaption?.lang ?? lang}>
+              {leadCaption ? (
+                <Spoken text={leadCaption.text} src={voice.speaking ? leadCaption.audio : null} />
+              ) : (
+                t('आपके लिए नौकरियाँ', 'તમારા માટે નોકરીઓ', 'Jobs for you')
+              )}
+            </span>
+          </div>
+        )}
         <button type="button" className="icon-btn" onClick={openMenu} aria-label="Your details and settings">
           <Person />
         </button>
@@ -312,11 +329,12 @@ export function CardScreen() {
         leaving={leaving}
         enter={enter}
         applied={applied}
+        off={off}
         subtitles={showSubtitles}
         onReplay={() => void speak(jobSaid(job, guide, lang))}
         onNext={() => move(index + 1, 'next')}
         onPrev={() => move(index - 1, 'prev')}
-        hintNav={voice.caption?.audio === line('job_nav').audio}
+        hintNav={!off && voice.caption?.audio === line('job_nav').audio}
         reported={reported}
         onReport={() => {
           setReported(true)
@@ -360,6 +378,7 @@ function JobCard({
   leaving,
   enter,
   applied,
+  off,
   subtitles,
   onReplay,
   onNext,
@@ -376,6 +395,8 @@ function JobCard({
   leaving: boolean
   enter: 'next' | 'prev' | null
   applied: boolean
+  /** The guide is off (iteration 13), so there's nothing to replay or mute. */
+  off: boolean
   subtitles: boolean
   onReplay: () => void
   onNext: () => void
@@ -434,20 +455,22 @@ function JobCard({
             <Spoken text={w.say} src={voice.speaking ? jobAudio(job.id, guide, lang) : null} />
           </p>
         )}
-        <div className="reel__controls">
-          <button type="button" className="icon-btn" onClick={onReplay} aria-label="Hear this job again">
-            <Replay />
-          </button>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={() => setMuted(!voice.muted)}
-            aria-label={voice.muted ? 'Turn sound on' : 'Turn sound off'}
-            aria-pressed={voice.muted}
-          >
-            {voice.muted ? <SpeakerOff /> : <Speaker />}
-          </button>
-        </div>
+        {!off && (
+          <div className="reel__controls">
+            <button type="button" className="icon-btn" onClick={onReplay} aria-label="Hear this job again">
+              <Replay />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setMuted(!voice.muted)}
+              aria-label={voice.muted ? 'Turn sound on' : 'Turn sound off'}
+              aria-pressed={voice.muted}
+            >
+              {voice.muted ? <SpeakerOff /> : <Speaker />}
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="details">

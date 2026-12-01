@@ -69,19 +69,24 @@ export function NameScreen() {
         prefetch(guideAudio(guide, lang))
         go('age')
       }}
+      // She has only just introduced herself, so turning her off waits for the
+      // next question (iteration 13). Off already, there's no one to switch to.
+      leave={false}
       above={
-        <div className="switch-guide">
-          <Btn
-            kind="quiet"
-            hi={t(
-              `${GUIDE_NAME[other].hi} से बात करें`,
-              `${GUIDE_NAME[other].gu} સાથે વાત કરો`,
-              `Talk to ${GUIDE_NAME[other].en} instead`,
-            )}
-            en={`Talk to ${GUIDE_NAME[other].en} instead`}
-            onClick={switchGuide}
-          />
-        </div>
+        state.seeker.guideOff ? undefined : (
+          <div className="switch-guide">
+            <Btn
+              kind="quiet"
+              hi={t(
+                `${GUIDE_NAME[other].hi} से बात करें`,
+                `${GUIDE_NAME[other].gu} સાથે વાત કરો`,
+                `Talk to ${GUIDE_NAME[other].en} instead`,
+              )}
+              en={`Talk to ${GUIDE_NAME[other].en} instead`}
+              onClick={switchGuide}
+            />
+          </div>
+        )
       }
     />
   )
@@ -91,7 +96,7 @@ export function NameScreen() {
 function guideAudio(guide: GuideId, lang: Lang) {
   const ids: LineId[] = [
     'age_ask', 'is_right', 'skills_n', 'skills_w', 'skills_m', 'places_n', 'places_w', 'places_m',
-    'shelf_intro', 'job_na', 'phone_ask', 'congrats', 'proof_offer', 'proof_ask', 'next_job',
+    'shelf_intro', 'job_na', 'phone_ask', 'congrats', 'proof_offer', 'proof_ask', 'next_job', 'guide_off',
   ]
   return [
     ...ids.map((id) => say(id, guide, lang).audio),

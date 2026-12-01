@@ -3,6 +3,7 @@ import { useApp, useLang } from '../lib/app'
 import { LANG_NAME, LANG_NAME_EN, LANGS } from '../lib/i18n'
 import { Back, More, Person } from './Icons'
 import { MoreLanguages } from './MoreLanguages'
+import { GuideAvatar } from './Stage'
 
 /**
  * A button in the person's language (iteration 07: one language at a time).
@@ -59,6 +60,8 @@ export function TopBar({
   onMenu?: () => void
   children?: ReactNode
 }) {
+  // Iteration 13: with the guide off, her face waits here, beside your details.
+  const off = useApp().state.seeker.guideOff
   // Iteration 08: a thick bar, as in Duolingo, instead of four small dots. It
   // never reads full while a question is still open (step / (steps + 1)), and
   // the newest part grows in when the screen opens (--grow, of the fill's width).
@@ -91,6 +94,7 @@ export function TopBar({
         <div className="topbar__spacer" />
       )}
       {children}
+      {off && <GuideAvatar />}
       {onMenu ? (
         <button type="button" className="icon-btn" onClick={onMenu} aria-label="Your details and settings">
           <Person />

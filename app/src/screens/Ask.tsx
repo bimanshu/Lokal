@@ -36,6 +36,8 @@ export type AskProps<V> = {
   onBack?: () => void
   above?: ReactNode
   below?: ReactNode
+  /** Offer "I'll do it myself" under the guide's bubble (iteration 13). */
+  leave?: boolean
 }
 
 export function Ask<V>(p: AskProps<V>) {
@@ -110,7 +112,7 @@ export function Ask<V>(p: AskProps<V>) {
   return (
     <main className="screen" data-guide={guide}>
       <TopBar onBack={p.onBack} step={p.step} onMenu={openMenu} />
-      <Stage guide={guide} />
+      <Stage guide={guide} leave={p.leave ?? true} />
       {p.above}
       <div className="body">
         {mode === 'confirm' && value !== null && !listening && (

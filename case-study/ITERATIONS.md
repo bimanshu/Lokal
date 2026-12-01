@@ -139,7 +139,7 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 **After (decided):**
 
 1. **The shelf:** all the jobs that match their work and places, in one scrollable list. The guide says how many she found.
-2. **Tap a job** to open it as a full-screen **card**: the video, details, Haan and Na, as before.
+2. **Tap a job** to open it as a full-screen **card**: the photo, details, Haan and Na, as before.
 3. **Next and Previous buttons on the card** go to the next / previous job. Moving between jobs is separate from deciding.
 4. **Back** returns to the shelf, to the same place in the list.
 
@@ -481,7 +481,7 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 ## 13 · Turn the guide off, and back on from the top bar
 
-**Status:** decided by the owner on 1 Dec 2026, not built yet. Edge-case handling for people with high digital literacy. "Before" screenshots of the current build are in `iterations/13-guide-off/before/`.
+**Status:** decided by the owner and built on 1 Dec 2026 (see "As built"). Edge-case handling for people with high digital literacy. Screenshots in `iterations/13-guide-off/before/` and `after/`; the "before" shots were retaken from the build just before this change.
 
 **Asked for by:** the owner: give people with high digital literacy a way to turn Lakshmi off, "as the constant guidance might get annoying". One tap brings her back.
 
@@ -512,6 +512,28 @@ They stay signed in on their own phone, so later Haans skip step 2.
 - **Moments where she still speaks up.** Probably none, but decide this for the under-18 screen, the Haan confirmation and sign-in (12), where a wrong tap costs the most.
 - **Settings.** The sheet's "आपके साथी · Your guide" row gets a third option, off, next to Lakshmi and Gopal, so the choice can also be found there.
 - **New lines** need all three languages and recordings, under new script IDs (rule 3).
+
+**As built** (`after/`, in Hindi):
+
+- **The button:** "मैं खुद कर लूँगी" ("I'll do it myself"), plain underlined words in the muted ink at the end of her speech bubble.
+  - It's in the person's own form: "मैं खुद कर लूँगा" for a man, and "मुझे खुद करना है" for someone who'd rather not say. In Gujarati it's "હું જાતે કરી લઈશ" and in English "I'll do it myself".
+  - Screen readers also hear "लक्ष्मी को बंद करें" ("turn Lakshmi off") after the words, so the button says what it does.
+- **Where it shows:** on every screen with her bubble, from the age question on. Not on the name question: she has only just introduced herself there, and "Talk to Gopal instead" already sits under her. That settles "where the button goes".
+- **Tapping it:** she stops at once, and her tile and bubble go.
+  - Her face moves to the top bar, beside your details, in her colour, and a ring around it pulses three times (it stays still under reduced motion).
+  - A small bubble under her face shows her one line, and she says it: "मैं यहाँ ऊपर हूँ। जब भी ज़रूरत हो, मुझे बुला लीजिए।" ("I'll be up here. Tap me whenever you need me.") It goes after about five seconds. That settles "what she says as she goes".
+- **Off:** the question she was asking stays as a plain heading where she was, in large bold type.
+  - It follows the lines she would have said, so "Did I hear that right?" or "Type it below" still show.
+  - If she's turned off mid-sentence, the heading jumps to the question, not the half-said first line.
+  - The pictures, the mic and typing work exactly as before. Voice input stays.
+  - Nothing plays, not even a picture's label. The job card has a plain title instead of her small bubble, and no replay, mute or subtitles over the photo. Next and Previous still work.
+  - Congratulations celebrates with the green seal on its own.
+- **Tapping her face:** she's back on the same screen, reading its line (on a job card, the job). The sound setting is as it was.
+- **Settings:** "आपके साथी · Your guide" has a third choice, "बंद · Off", next to Lakshmi and Gopal. Picking either guide brings one back, with a hello. While she's off, the sound row is hidden, since there's nothing to hear.
+- **Remembered** until it's changed, across reloads. "Start again" and "Delete my details" bring her back, so a new start always meets her first.
+- **Moments where she still speaks up: none.** Under 18, the Haan and sign in stay quiet too. Their words are all on screen as the heading, so nothing is lost by her silence. That settles the last open point.
+- **Fits:** at 375×812 and 360×740, the PIN pad and the shelf's first two cards still fit above the language switch with the button under her bubble. At 320×640 they already needed a short scroll, and the button adds 34px to it.
+- **New line:** `guide_off`, in all three languages, for both guides. It isn't recorded yet, so it shows silently until it is.
 
 ---
 

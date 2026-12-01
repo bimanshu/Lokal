@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 import type { GuideId } from '../data/script'
+import { useApp } from '../lib/app'
+import { useGuideOff } from '../lib/guide'
+import { pick } from '../lib/i18n'
 import { replay, useVoice } from '../lib/voice'
 import { Speaker } from './Icons'
 import { Spoken } from './Spoken'
@@ -78,22 +81,120 @@ export function Bubble() {
   )
 }
 
-/** One guide on their colour panel, with the speech bubble beside them. */
-export function Stage({ guide, size, children }: { guide: GuideId; size?: 'sm'; children?: ReactNode }) {
+/**
+ * One guide on their colour panel, with the speech bubble beside them. Under
+ * the bubble, "I'll do it myself" turns her off (iteration 13); `leave={false}`
+ * leaves it out, as on the name question, where the person has only just met
+ * her. With the guide off, her words stand alone as the screen's heading.
+ */
+export function Stage({
+  guide,
+  size,
+  leave = true,
+  children,
+}: {
+  guide: GuideId
+  size?: 'sm'
+  leave?: boolean
+  children?: ReactNode
+}) {
   const { speaking, caption } = useVoice()
+  const { off } = useGuideOff()
+  if (off) return <Prompt />
   const talking = speaking && speakerOf(caption?.audio) === guide
   return (
     <section className="stage" data-guide={guide} aria-label="Your guide">
       <GuideArt id={guide} size={size} speaking={talking} />
-      <Bubble />
+      <div className="stage__talk">
+        <Bubble />
+        {leave && <LeaveButton />}
+      </div>
       {children}
     </section>
+  )
+}
+
+/**
+ * Iteration 13: a quiet text button, so nobody who relies on the guide taps it
+ * by accident. It speaks in the person's own words, and their gender's form.
+ */
+function LeaveButton() {
+  const { state } = useApp()
+  const { leave } = useGuideOff()
+  const { lang, gender, guide } = state.seeker
+  const name = GUIDE_NAME[guide][lang]
+  const words = pick(
+    lang,
+    gender === 'woman' ? 'मैं खुद कर लूँगी' : gender === 'man' ? 'मैं खुद कर लूँगा' : 'मुझे खुद करना है',
+    'હું જાતે કરી લઈશ',
+    'I’ll do it myself',
+  )
+  return (
+    <button type="button" className="stage__leave" onClick={leave}>
+      <span lang={lang}>{words}</span>
+      <span className="sr-only" lang={lang}>
+        {pick(lang, `, ${name} को बंद करें`, `, ${name}ને બંધ કરો`, `, turn ${name} off`)}
+      </span>
+    </button>
+  )
+}
+
+/**
+ * The guide off: her latest line as a plain heading in her place, with no face,
+ * no voice and no bubble. It follows the same lines she would have said, so a
+ * question, "Did I hear that right?" or "Type it below" all still show.
+ */
+function Prompt() {
+  const { caption } = useVoice()
+  return (
+    <div className="prompt" role="status" aria-live="polite">
+      {caption && (
+        <p className="prompt__text" lang={caption.lang}>
+          {caption.text}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * With the guide off, she waits in the top bar as her face, in her colour
+ * (iteration 13). Tapping it brings her back. As she arrives there, her one
+ * line shows under her face, and the ring around it pulses so the person sees
+ * where she went.
+ */
+export function GuideAvatar() {
+  const { state } = useApp()
+  const { parting } = useVoice()
+  const { comeBack } = useGuideOff()
+  const { guide, lang } = state.seeker
+  const name = GUIDE_NAME[guide][lang]
+  return (
+    <div className="guide-avatar" data-guide={guide} data-hello={Boolean(parting)}>
+      <button
+        type="button"
+        className="guide-avatar__face"
+        onClick={comeBack}
+        aria-label={pick(lang, `${name} को वापस बुलाएँ`, `${name}ને ફરી બોલાવો`, `Bring ${name} back`)}
+      >
+        <img src={`/illustrations/${guide}.webp`} alt="" width={420} height={600} draggable={false} />
+      </button>
+      <div className="guide-avatar__region" role="status" aria-live="polite">
+        {parting && (
+          <p className="guide-avatar__say" lang={parting.lang}>
+            <Spoken text={parting.text} src={parting.audio} />
+          </p>
+        )}
+      </div>
+    </div>
   )
 }
 
 /** Both guides together, as on the first screens. */
 export function DuoStage() {
   const { speaking, caption } = useVoice()
+  const { off } = useGuideOff()
+  if (off) return <Prompt />
   const who = speakerOf(caption?.audio)
   return (
     <section className="stage stage--duo" data-guide={who ?? 'lakshmi'} aria-label="Lakshmi and Gopal">

@@ -51,6 +51,12 @@ export type Seeker = {
   gender: Gender | null
   guide: GuideId
   guideChosenBy: 'default' | 'person'
+  /**
+   * The person turned the guide off (iteration 13): she waits as a face in the
+   * top bar until they tap it. Remembered until it's changed; starting again
+   * brings her back.
+   */
+  guideOff: boolean
   name: string
   age: number | null
   skills: SkillId[]
@@ -85,6 +91,7 @@ export const EMPTY: AppState = {
     gender: null,
     guide: 'lakshmi',
     guideChosenBy: 'default',
+    guideOff: false,
     name: '',
     age: null,
     skills: [],

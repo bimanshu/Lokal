@@ -566,7 +566,7 @@ export function Metrics({ slide }: LayoutProps<MetricsSlide>) {
       <h1 className="headline rise" style={rise(0)}>
         <Rich text={slide.headline} />
       </h1>
-      <div className="metrics__cols">
+      <div className="metrics__cols" style={{ ['--n' as string]: slide.columns.length }}>
         {slide.columns.map((c, i) => (
           <section
             className={`metric ${c.tone === 'guard' ? 'metric--guard' : ''} rise`}

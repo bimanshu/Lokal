@@ -1,24 +1,27 @@
-// Your details and settings: language, switch guide, sound, and delete
-// everything (APP_HANDOFF rule 4, open decision 11, iteration 05). A native <dialog> handles focus,
-// Escape and the inert background.
+// Your details and settings: language, switch guide or turn the guide off,
+// sound, and delete everything (APP_HANDOFF rule 4, open decision 11,
+// iterations 05 and 13). A native <dialog> handles focus, Escape and the inert
+// background.
 
 import { useEffect, useRef, useState } from 'react'
 import { Btn } from '../components/Bits'
-import { Check, Close } from '../components/Icons'
+import { BubbleOff, Check, Close } from '../components/Icons'
 import { GUIDE_NAME, GuideArt } from '../components/Stage'
 import { SKILLS, label } from '../data/choices'
 import { say, type GuideId } from '../data/script'
 import { useApp } from '../lib/app'
+import { useGuideOff } from '../lib/guide'
 import { formatPhone, years } from '../lib/hindi'
 import { LangSwitch } from '../components/Bits'
 import { pick } from '../lib/i18n'
 import { forget } from '../lib/store'
-import { setMuted, speak, useVoice } from '../lib/voice'
+import { setAway, setMuted, speak, useVoice } from '../lib/voice'
 
 export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const { state, dispatch, go } = useApp()
   const voice = useVoice()
+  const { off, leave } = useGuideOff()
   const [confirming, setConfirming] = useState(false)
   const s = state.seeker
   const lang = s.lang
@@ -33,8 +36,10 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
   }, [open])
 
   function pickGuide(id: GuideId) {
-    if (id === s.guide) return
-    dispatch({ type: 'seeker', patch: { guide: id, guideChosenBy: 'person' } })
+    if (id === s.guide && !off) return
+    // Picking a guide while she's off brings her back (iteration 13), with a hello.
+    setAway(false)
+    dispatch({ type: 'seeker', patch: { guide: id, guideChosenBy: 'person', guideOff: false } })
     void speak(say(id === 'lakshmi' ? 'hello_l' : 'hello_g', id, lang))
   }
 
@@ -104,17 +109,18 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
           <p className="sheet__label">
             <span lang={lang}>{t('आपके साथी', 'તમારા સાથી', 'Your guide')}</span>
           </p>
-          <div className="guide-cards">
+          {/* Iteration 13: a third choice, off, next to Lakshmi and Gopal */}
+          <div className="guide-cards guide-cards--three">
             {(['lakshmi', 'gopal'] as const).map((id) => (
               <button
                 key={id}
                 type="button"
                 className="guide-card"
                 data-guide={id}
-                aria-pressed={s.guide === id}
+                aria-pressed={!off && s.guide === id}
                 onClick={() => pickGuide(id)}
               >
-                {s.guide === id && (
+                {!off && s.guide === id && (
                   <span className="check" aria-hidden="true">
                     <Check />
                   </span>
@@ -129,22 +135,40 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
                 </span>
               </button>
             ))}
+            <button type="button" className="guide-card guide-card--off" aria-pressed={off} onClick={leave}>
+              {off && (
+                <span className="check" aria-hidden="true">
+                  <Check />
+                </span>
+              )}
+              <span className="guide-card__art">
+                <BubbleOff />
+              </span>
+              <span className="guide-card__name">
+                <span className="hi" lang={lang}>
+                  {t('बंद', 'બંધ', 'Off')}
+                </span>
+              </span>
+            </button>
           </div>
         </div>
 
-        <div className="sheet__section">
-          <p className="sheet__label">
-            <span lang={lang}>{t('आवाज़', 'અવાજ', 'Sound')}</span>
-          </p>
-          <div className="btn-row" role="radiogroup" aria-label="Sound">
-            <button type="button" role="radio" className="chip" aria-checked={!voice.muted} onClick={() => setMuted(false)}>
-              <span lang={lang}>{t('चालू', 'ચાલુ', 'On')}</span>
-            </button>
-            <button type="button" role="radio" className="chip" aria-checked={voice.muted} onClick={() => setMuted(true)}>
-              <span lang={lang}>{t('बंद', 'બંધ', 'Off')}</span>
-            </button>
+        {/* With the guide off there's nothing to hear, so the sound row waits for her */}
+        {!off && (
+          <div className="sheet__section">
+            <p className="sheet__label">
+              <span lang={lang}>{t('आवाज़', 'અવાજ', 'Sound')}</span>
+            </p>
+            <div className="btn-row" role="radiogroup" aria-label="Sound">
+              <button type="button" role="radio" className="chip" aria-checked={!voice.muted} onClick={() => setMuted(false)}>
+                <span lang={lang}>{t('चालू', 'ચાલુ', 'On')}</span>
+              </button>
+              <button type="button" role="radio" className="chip" aria-checked={voice.muted} onClick={() => setMuted(true)}>
+                <span lang={lang}>{t('बंद', 'બંધ', 'Off')}</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="sheet__section">
           {confirming ? (

@@ -1963,7 +1963,7 @@
 
 .metrics__cols {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(var(--n, 3), 1fr);
   gap: var(--gutter);
   margin-top: auto;
 }
