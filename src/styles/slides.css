@@ -1018,18 +1018,11 @@
   inset: 0;
 }
 
-.climax__person {
-  position: absolute;
-  left: 40px;
-  top: 64px;
-  width: 820px;
-  height: 840px;
-}
-
-/* chat column between Sunita and the phone */
+/* The conversation and the phone, centred as one group:
+   chat 590 + gap 50 + phone 420 = 1060px on the 1896px slide. */
 .chat {
   position: absolute;
-  left: 760px;
+  left: 418px;
   top: 64px;
   width: 590px;
   height: 880px;
@@ -1098,14 +1091,14 @@
 
 .climax__phone {
   position: absolute;
-  left: 1400px;
+  left: 1058px;
   top: 64px;
   transition: transform 760ms var(--ease);
 }
 
-/* the reveal: the chat clears and the phone steps forward */
+/* the reveal: the chat clears and the phone moves to the centre */
 .climax[data-final='true'] .climax__phone {
-  transform: translateX(-310px) scale(1.04);
+  transform: translateX(-320px) scale(1.04);
 }
 
 .climax__source {
@@ -1413,16 +1406,10 @@
 }
 
 /* print and grid: transcript, phone with the job card */
-.climax--static .climax__person {
-  left: 32px;
-  top: 100px;
-  width: 500px;
-  height: 820px;
-}
-
+/* transcript 900 + gap 48 + phone 400, centred */
 .transcript {
   position: absolute;
-  left: 548px;
+  left: 274px;
   top: 56px;
   width: 900px;
   height: 900px;
@@ -1463,8 +1450,14 @@
 }
 
 .climax--static .climax__phone {
-  left: 1476px;
+  left: 1222px;
   top: 64px;
+}
+
+/* print: centred under the phone */
+.climax--static .climax__source {
+  left: 1422px;
+  translate: -50% 0;
 }
 
 /* ── 10 · The flow ──────────────────────────────────────────────────────── */

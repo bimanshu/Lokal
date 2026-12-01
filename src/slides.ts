@@ -230,7 +230,6 @@ const deck: Deck = {
       kind: 'climax',
       act: 3,
       title: 'Lakshmi meets Sunita',
-      person: { name: 'Sunita', image: 'illustrations/sunita-with-phone.png' },
       guide: { name: 'Lakshmi', image: 'illustrations/lakshmi.png' },
       micLabel: { hi: 'बोलिए', en: 'Speak' },
       lines: [
@@ -289,40 +288,6 @@ const deck: Deck = {
     },
 
     {
-      kind: 'flow',
-      act: 3,
-      title: 'The flow',
-      headline: 'Every “Haan” becomes a *warm lead.*',
-      employer: {
-        label: 'Employer (recruiter app)',
-        steps: [
-          { title: 'Make a job reel', sub: 'Yourself or with an AI avatar', column: 3 },
-          { title: 'Ready-to-call lead', sub: 'Haan plus a phone number', column: 5 },
-          { title: 'Book a slot', column: 7 },
-        ],
-      },
-      seeker: {
-        label: 'Seeker',
-        steps: [
-          { title: 'Meet your guide', sub: 'Lakshmi or Gopal' },
-          { title: 'About you', sub: 'Name, age, work and places, by voice' },
-          { title: 'Job shelf', sub: 'Photo cards, share with family' },
-          { title: 'Haan', hi: { hi: 'हाँ', en: 'Yes' }, accent: true },
-          { title: 'Sign in', sub: 'First Haan: phone and PIN' },
-          { title: 'How to reach you', sub: 'Then optional proof of skill' },
-          { title: 'Interview invite', sub: 'Next phase, with a reminder' },
-        ],
-      },
-      links: [
-        { column: 3, direction: 'down' },
-        { column: 5, direction: 'up', key: true },
-        { column: 7, direction: 'down' },
-      ],
-      notes:
-        "Two lanes, three hand-offs. This is the flow as I built it, including sign in, which I added after the first build.\n\nThe employer makes a job reel, themselves or with an AI avatar, and it shows up on the seeker's job shelf. The seeker meets their guide, answers four questions by voice or by tapping pictures, and opens any job from the shelf. Saying Haan is the application: it lands in the recruiter app as a lead that's ready to call. The first time, they sign in or create an account with their phone number and a four-digit PIN, so what they've told the guide is saved somewhere other than one phone.\n\nThen the guide asks how to reach them: WhatsApp, a phone call or SMS. Proof of skill comes after that, and it's optional, so it never stands between a person and their Haan. When the employer books a slot, the invite and the reminder go out the way they chose. That last part is the next phase.",
-    },
-
-    {
       kind: 'userflow',
       act: 3,
       title: 'The user flow',
@@ -371,7 +336,7 @@ const deck: Deck = {
         { node: 'guideOff', line: '*Guide off* for people comfortable with apps' },
       ],
       notes:
-        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work.\n\nTwo boxes are new since the first build. Sign in is now built in the prototype; guide off isn't yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a four-digit PIN. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, so I'd watch drop-off at that step. I first drew it with a password, then changed it to a PIN: a password is hard to make, remember and type for someone who prefers voice, and a PIN works like the UPI PIN they already use.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
+        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work. Every Haan lands in the recruiter app as a lead who has already said yes, ready to call.\n\nTwo boxes are new since the first build. Sign in is now built in the prototype; guide off isn't yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a four-digit PIN. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, so I'd watch drop-off at that step. I first drew it with a password, then changed it to a PIN: a password is hard to make, remember and type for someone who prefers voice, and a PIN works like the UPI PIN they already use.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
     },
 
     {

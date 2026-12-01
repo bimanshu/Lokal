@@ -104,12 +104,14 @@ Rounds of work so far (see `git log`):
    - **Notes:** slide 13 (seeker screens) says sign in with a PIN follows screen 8; slide 14 (iterations) says 12 and 14 are built and 13 isn't.
    - **Slide 16, metrics:** Guardrails gained "Drop-off at sign in".
    - The deck is now 17 slides; every slide after 11 moved up by one. `npm run build` and `npm run check` pass, and slides 11, 12 (all steps) and 16 fit at 1920×1080 and 1280×720.
+   - **Later on 1 Dec:** slide 11, "Every “Haan” becomes a *warm lead.*" (the two-lane `flow` slide), was removed at the owner's request; the user-flow slide is enough. Its point, that every Haan reaches the recruiter app as a ready-to-call lead, is now in the user-flow slide's notes. The deck is 16 slides; the `flow` layout code is still there, unused.
+   - **Slide 10 has no illustration of Sunita any more,** at the owner's request: the conversation and the phone are centred as one group, and at the last step the phone moves to the exact centre as the job card. Print centres the transcript and the job card the same way. `sunita-with-phone.png` is no longer needed. The slide's voice is unchanged (no clips yet); the owner chose to leave it for now.
 
 ---
 
 ## 2. The project in one page
 
-- **What:** a 17-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
+- **What:** a 16-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
 - **Who presents:** Bimanshu Vatsa, product and interaction designer, about 1.5 years in, mostly B2B tools at a cybersecurity company. Grew up in Bihar, lives in Vadodara. Interviewing for a 6-month contract Product Designer role that owns Lokal's new Jobs Recruiter app from 0 to 1.
 - **The concept:**
   - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. The app asks gender first and pre-picks the matching guide (women get Lakshmi, men get Gopal); anyone can switch with one tap.
@@ -400,7 +402,7 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 
 Drop the files into `public/`. Anything missing shows a soft placeholder with its filename. Play buttons and voice clips hide or skip themselves if a file is missing.
 
-- **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita.png`, `ramesh.png`, `sunita-with-phone.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+- **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita.png`, `ramesh.png`, `sunita-with-phone.png` (no longer used: slide 10 dropped it on 1 Dec), `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
   - **Done:** `lakshmi.png` and `gopal.png` (v16). They were cut from the owner's side-by-side namaste image: transparent background, edge pixels recoloured to the outline navy (#1F1446) so there's no white halo on coloured tiles, the enclosed white gaps (by Lakshmi's neck, the earrings) cleared, and the dark ground line under both figures cropped off so the busts sit flat on a tile or step. Each is 584×~834 px. To replace them, drop new PNGs with the same names; transparent busts cut flat at the bottom work best.
 - **`public/screens/`:** `s01.jpg`–`s10.jpg` (seeker, real screens from the built app since v18), `s11.png` and `s13.png` (employer, still placeholders). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
 - **`public/audio/`** (made in ElevenLabs): `lakshmi-hello.mp3` and `gopal-hello.mp3` (slide 9), and `lakshmi-01.mp3`–`lakshmi-05.mp3` (slide 10)
@@ -444,7 +446,7 @@ How the pieces work:
 - **Stage:** a 1920×1080 `.stage`, scaled with `transform` to fit the window. Layouts use fixed stage pixels, so text wraps the same at every window size.
 - **Build steps:** `maxStep(slide)` gives each slide's last step. Elements wrapped in `<Build step at>` show from that step onward.
 - **Static mode:** used by print and the grid. It renders every slide at its last step and turns off all animation (`.slide[data-mode='static']`).
-- **Print:** a hidden `.print-deck` always renders all 17 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
+- **Print:** a hidden `.print-deck` always renders all 16 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
 
 ---
 

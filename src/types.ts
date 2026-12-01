@@ -122,7 +122,6 @@ export type JobCard = {
 
 export type ClimaxSlide = Base & {
   kind: 'climax';
-  person: { name: string; image: AssetPath };
   guide: { name: string; image: AssetPath };
   micLabel: Bilingual;
   lines: ChatLine[];

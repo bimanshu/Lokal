@@ -9,8 +9,9 @@ import type { ChatLine, ClimaxSlide } from '../types';
 import type { LayoutProps } from './shared';
 
 /**
- * Slide 9. Each step adds one speech bubble; the last step clears the chat and
- * turns the phone into the first job reel.
+ * Lakshmi meets Sunita. The conversation and the phone sit together in the
+ * middle of the slide. Each step adds one speech bubble; the last step clears
+ * the chat and the phone moves to the centre as the first job reel.
  */
 export function Climax(props: LayoutProps<ClimaxSlide>) {
   return props.mode === 'static' ? <ClimaxStatic {...props} /> : <ClimaxLive {...props} />;
@@ -28,11 +29,6 @@ function ClimaxLive({ slide, step }: LayoutProps<ClimaxSlide>) {
 
   return (
     <div className="climax" data-final={final}>
-      <Asset
-        src={slide.person.image}
-        alt={`${slide.person.name} holding a phone`}
-        className="climax__person"
-      />
 
       <Chat lines={slide.lines} shown={shown} hidden={final} />
 
@@ -218,11 +214,6 @@ function ClimaxStatic({ slide }: LayoutProps<ClimaxSlide>) {
   const cols = [slide.lines.slice(0, split), slide.lines.slice(split)];
   return (
     <div className="climax climax--static">
-      <Asset
-        src={slide.person.image}
-        alt={`${slide.person.name} holding a phone`}
-        className="climax__person"
-      />
       <div className="transcript">
         {cols.map((col, c) => (
           <div className="transcript__col" key={c}>
