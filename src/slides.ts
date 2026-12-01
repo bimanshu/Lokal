@@ -143,15 +143,6 @@ const deck: Deck = {
     },
 
     // ── Act 2: The problem I picked ────────────────────────────────────────
-    // The same slide twice: the answers blurred while you set the context, then in focus.
-    {
-      ...solving,
-      answers: 'blurred',
-      notes:
-        "Before the answers, the four problems.\n\nYou can't read the job post. You can't tell if it's real. You have no friend in the city. Or you do, but they only know a few jobs.\n\nThe answers stay blurred for now. Go through each problem, and ask the room what they'd build.",
-    },
-    { ...solving, answers: 'reveal' },
-
     {
       kind: 'assumptions',
       act: 2,
@@ -172,6 +163,15 @@ const deck: Deck = {
       notes:
         "Each 'to test' has a test I'd run in week one.\n\nLiteracy isn't digital literacy. My mother reads Hindi perfectly well, but to use Google Pay, in Hindi, she still needed me to show her each step. Reading isn't the same as being comfortable with an app. (Tell this once. If it comes up again in Q&A, point back to it.)\n\nAnd translating the app isn't enough on its own. A Hindi form is still a form. The test: show the same job as Hindi text and as a voice guide speaking it, and see which one people act on.",
     },
+
+    // The same slide twice: the answers blurred while you set the context, then in focus.
+    {
+      ...solving,
+      answers: 'blurred',
+      notes:
+        "Before the answers, the four problems.\n\nYou can't read the job post. You can't tell if it's real. You have no friend in the city. Or you do, but they only know a few jobs.\n\nThe answers stay blurred for now. Go through each problem, and ask the room what they'd build.",
+    },
+    { ...solving, answers: 'reveal' },
 
     {
       kind: 'needs',

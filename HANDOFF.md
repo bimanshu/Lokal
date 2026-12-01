@@ -126,6 +126,7 @@ Rounds of work so far (see `git log`):
      - **Slide 10 has no phone any more.** The conversation between Lakshmi and Sunita stands alone, centred, one bubble per step (9 steps; the last one was the job card). Print shows the whole transcript centred. The job card, mic, source line, the `job`/`micLabel`/`jobSource` fields and the `JobCard` type are gone; `Waveform.tsx` is now unused.
      - **Slide 3's 63% now says who it's about:** "of interstate migrant workers in South India found work through friends or relatives" (it said "of migrant workers"). The figure was checked against the survey's write-ups, and the note has the answer if someone asks about it.
      - **The user-flow note no longer mentions the recruiter app** or Lokal's 10 interview lineups per joining, since the recruiter side is out of the talk.
+     - **"What I'm still guessing" now comes before "What I'm solving"**, at the owner's request: 4 Who, 5 Still guessing, 6–7 Solving (blurred, then revealed), 8 What they need. The dated bullets above keep the numbers of their day, so their slides 5–6 are now 6–7 and their slide 7 is now 5. No note needed changing: the guessing note stands on its own, and the solving notes still lead to the guides.
      - **Sunita and Ramesh have illustrations** (slides 4 and 8). No art had been supplied, so at the owner's request Claude drew them in SVG, in the guides' sticker style and palette (14 px indigo outline, flat fills, the same eyes). Sunita: green cotton saree with a pink border, plait, arms at her sides. The brief said mustard, but her tile on slide 4 is the brand yellow and mustard vanished on it. Ramesh: deep-brown skin, short hair, teal t-shirt, backpack straps, a budget phone in his hand. The sources and a render script are in `tools/illustrations/`; the PNGs are 1168×1670 (2x). On slide 8 the 64 px avatars are cropped to head and shoulders, on the same colour as that person's slide 4 tile.
    - **Slide 10 has no illustration of Sunita any more,** at the owner's request: the conversation and the phone are centred as one group, and at the last step the phone moves to the exact centre as the job card. Print centres the transcript and the job card the same way. `sunita-with-phone.png` is no longer needed. The slide's voice is unchanged (no clips yet); the owner chose to leave it for now.
 
@@ -143,7 +144,7 @@ Rounds of work so far (see `git log`):
   - Interview reminders go by WhatsApp, voice call or SMS.
 - **Story:** three acts.
   - Act 1, the world: cover, why, proof, who.
-  - Act 2, the problem I picked: what I'm solving, what I'm still guessing, what they need.
+  - Act 2, the problem I picked: what I'm still guessing, what I'm solving, what they need.
   - Act 3, the answer: approach, the climax where Lakshmi meets Sunita, flow, app screens, metrics, close.
 - **Hard rules that still apply:**
   - Never say "illiterate"; say "low literacy" or "prefers voice".
@@ -236,7 +237,7 @@ Studied from lokalapps.com: the home, `/brands` and `/about-us` pages, rendered 
   - Sunita on yellow, Ramesh on orange: arch-topped tiles on slide 4.
 - **Big numbers** on slide 3 are Author Light: 210 px for three in a row (the current layout), 180 px in a 2×2, 150 px for six.
 - **Pills:** solid black with white text by default, or 1.5 px outline (`.pill--outline`). Uppercase with normal tracking.
-- **Chips (slide 7):** Supported chips are solid black with a yellow check; To test chips are black outlines.
+- **Chips (slide 5):** Supported chips are solid black with a yellow check; To test chips are black outlines.
 - **Accents:**
   - Yellow `#FDB100` is the action colour: the Haan button and node, the mic, the selected avatar ring and the lead highlight.
   - Orange draws the Haan → lead arrow, since yellow is too faint as a thin line.
@@ -313,9 +314,9 @@ Headlines are shown with their `*emphasis*` markers.
 | 2 | Why (dark) | "Why", with "Rethinking interfaces for *Tier 2/3 India.*" under it in white, "Tier 2/3 India." in Lokal's gradient; below a hairline, the owner's two paragraphs word for word at 44 px, key words and the closing question white, the rest grey; no source line (no numbers) | none |
 | 3 | Proof | Three light-weight stats in one row, at 210 px: "39%" of India's workers do blue- or grey-collar work; "63%" of migrant workers found their job through friends or relatives; "8 in 10" rural households have a smartphone. Each has a caption and an 18 px source line; kicker "The phone is there. *The friend isn't.*" | 0: first stat; 1–2: next stats; 3: kicker |
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work). Sunita "Has her own phone" (shared phones are out of scope). | none |
-| 5 | What I'm solving, answers blurred (dark) | Four hairline table rows (can't read, can't trust, no friend in the city, a friend knows only a few jobs): number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
-| 6 | What I'm solving, answers revealed (dark) | The same slide (one `solving` object in `slides.ts`, used twice). Slide 5 has `answers: 'blurred'`: the answers are blurred (14 px) so the presenter can talk through the problems first. Slide 6 has `answers: 'reveal'`: nothing re-enters, and the answers come into focus one row after another. The PDF has both pages. | none (the reveal is the next slide) |
-| 7 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone · Literacy ≠ digital literacy. To test (outline chips): Voice beats reading · Regional language alone isn't enough · People trust an illustrated guide · Employers will make a job reel. "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
+| 5 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone · Literacy ≠ digital literacy. To test (outline chips): Voice beats reading · Regional language alone isn't enough · People trust an illustrated guide. "Not everyone has WhatsApp" and "Phones are shared" and "Employers will make a job reel" were removed at the owner's request. Moved ahead of What I'm solving on 1 Dec. | none |
+| 6 | What I'm solving, answers blurred (dark) | Four hairline table rows (can't read, can't trust, no friend in the city, a friend knows only a few jobs): number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
+| 7 | What I'm solving, answers revealed (dark) | The same slide (one `solving` object in `slides.ts`, used twice). Slide 6 has `answers: 'blurred'`: the answers are blurred (14 px) so the presenter can talk through the problems first. Slide 7 has `answers: 'reveal'`: nothing re-enters, and the answers come into focus one row after another. The PDF has both pages. | none (the reveal is the next slide) |
 | 8 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
 | 9 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
 | 10 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
@@ -535,7 +536,7 @@ In a Claude Code cloud container, Playwright and Chromium come pre-installed (`r
 
 ## Appendix A: the original brief (verbatim)
 
-Some of it has been superseded; see section 6. Where this file and the brief disagree, this file describes the current state, and the owner decides. In particular, there's no swipe: people move between jobs with Next and Previous buttons, and "Up-down swipe needs no teaching" is no longer on slide 7.
+Some of it has been superseded; see section 6. Where this file and the brief disagree, this file describes the current state, and the owner decides. In particular, there's no swipe: people move between jobs with Next and Previous buttons, and "Up-down swipe needs no teaching" is no longer on the "still guessing" slide.
 
 ````markdown
 # Build brief: "Saathi" presentation deck

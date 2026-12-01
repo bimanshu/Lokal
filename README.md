@@ -69,7 +69,7 @@ To change any filename, edit its path in `src/slides.ts`.
 
 ## Save as PDF
 
-Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown; slide 10 shows the whole conversation next to the job card. Slides 5 and 6 are the same slide, with the answers blurred and then in focus, so both versions are in the PDF.
+Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown; slide 10 shows the whole conversation next to the job card. Slides 6 and 7 are the same slide, with the answers blurred and then in focus, so both versions are in the PDF.
 
 ## Where things are
 
