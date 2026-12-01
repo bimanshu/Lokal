@@ -32,7 +32,7 @@ This repo holds the interview deck (repo root), the working prototype of the see
   - 10: the language switch floats in the middle, just above the main button.
   - 11: "Change places" and "Add work" sit in the shelf's sticky bottom bar.
   - On a laptop, the app shows inside an Android phone frame, for presenting. On a phone it's full screen.
-- **Planned, not built:** 02 (the guide says the person's name aloud), 06 (change any detail later from settings), 12 (sign in or create an account with a phone number and password after the first Haan) and 13 (turn the guide off, and back on from her face in the top bar). 12 and 13 are on the deck's new user-flow slide (12).
+- **Planned, not built:** 02 (the guide says the person's name aloud), 06 (change any detail later from settings), 12 (sign in or create an account after the first Haan), 13 (turn the guide off, and back on from her face in the top bar) and 14 (a 4-digit PIN instead of a password for sign in). 12–14 are on the deck's new user-flow slide (12).
 - **Next, in order:**
   1. The owner tries the live app on their phone in Safari or Chrome, and reports the mic and narration.
   2. The owner's design notes, possibly through **Agentation**, a dev-only toolbar at the bottom right when running `npm run dev`.

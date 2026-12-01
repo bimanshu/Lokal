@@ -308,7 +308,7 @@ const deck: Deck = {
           { title: 'About you', sub: 'Name, age, work and places, by voice' },
           { title: 'Job shelf', sub: 'Photo cards, share with family' },
           { title: 'Haan', hi: { hi: 'हाँ', en: 'Yes' }, accent: true },
-          { title: 'Sign in', sub: 'First Haan: phone and password' },
+          { title: 'Sign in', sub: 'First Haan: phone and PIN' },
           { title: 'How to reach you', sub: 'Then optional proof of skill' },
           { title: 'Interview invite', sub: 'Next phase, with a reminder' },
         ],
@@ -319,7 +319,7 @@ const deck: Deck = {
         { column: 7, direction: 'down' },
       ],
       notes:
-        "Two lanes, three hand-offs. This is the flow as I built it, plus one step I added afterwards: sign in.\n\nThe employer makes a job reel, themselves or with an AI avatar, and it shows up on the seeker's job shelf. The seeker meets their guide, answers four questions by voice or by tapping pictures, and opens any job from the shelf. Saying Haan is the application: it lands in the recruiter app as a lead that's ready to call. The first time, they sign in or create an account with their phone number and a password, so what they've told the guide is saved somewhere other than one phone.\n\nThen the guide asks how to reach them: WhatsApp, a phone call or SMS. Proof of skill comes after that, and it's optional, so it never stands between a person and their Haan. When the employer books a slot, the invite and the reminder go out the way they chose. That last part is the next phase.",
+        "Two lanes, three hand-offs. This is the flow as I built it, plus one step I added afterwards: sign in.\n\nThe employer makes a job reel, themselves or with an AI avatar, and it shows up on the seeker's job shelf. The seeker meets their guide, answers four questions by voice or by tapping pictures, and opens any job from the shelf. Saying Haan is the application: it lands in the recruiter app as a lead that's ready to call. The first time, they sign in or create an account with their phone number and a four-digit PIN, so what they've told the guide is saved somewhere other than one phone.\n\nThen the guide asks how to reach them: WhatsApp, a phone call or SMS. Proof of skill comes after that, and it's optional, so it never stands between a person and their Haan. When the employer books a slot, the invite and the reminder go out the way they chose. That last part is the next phase.",
     },
 
     {
@@ -347,7 +347,7 @@ const deck: Deck = {
         end: { title: "That's all for now", sub: 'No more matches' },
         signin: {
           title: 'Sign in or create account',
-          sub: 'Phone number and password',
+          sub: 'Phone number and a 4-digit PIN',
           tag: 'New',
         },
         congrats: { title: 'Congratulations', sub: 'Application sent' },
@@ -371,7 +371,7 @@ const deck: Deck = {
         { node: 'guideOff', line: '*Guide off* for people comfortable with apps' },
       ],
       notes:
-        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Na, Report or a swipe opens the next card. When the matches run out, change places or add work.\n\nTwo boxes are new since I built the prototype, and neither is built yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a password. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, and a password is hard for someone who prefers voice. So I'd watch drop-off at that step, and test digits only, like a UPI PIN.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
+        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Na, Report or a swipe opens the next card. When the matches run out, change places or add work.\n\nTwo boxes are new since I built the prototype, and neither is built yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a four-digit PIN. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, so I'd watch drop-off at that step. I first drew it with a password, then changed it to a PIN: a password is hard to make, remember and type for someone who prefers voice, and a PIN works like the UPI PIN they already use.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
     },
 
     {
@@ -393,7 +393,7 @@ const deck: Deck = {
       ],
       highlight: [6, 7],
       notes:
-        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan is the whole application. Screen 8 is still the prototype's phone-number step; next it becomes sign in, with her phone number and a password. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
+        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan is the whole application. Screen 8 is still the prototype's phone-number step; next it becomes sign in, with her phone number and a four-digit PIN. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
     },
 
     {
@@ -432,7 +432,7 @@ const deck: Deck = {
         },
       ],
       notes:
-        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.\n\nTwo more are designed but not built yet. Twelve: sign in after the first Haan, with a phone number and password, because the data has to live somewhere, even though it adds friction. Thirteen: turning the guide off, for people comfortable with apps, with her face kept in the top bar to bring her back.",
+        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.\n\nTwo more are designed but not built yet. Twelve: sign in after the first Haan, because the data has to live somewhere, even though it adds friction. Thirteen: turning the guide off, for people comfortable with apps, with her face kept in the top bar to bring her back. Fourteen: a four-digit PIN instead of a password, because a password is hard for people who prefer voice.",
     },
 
     {

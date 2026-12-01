@@ -415,7 +415,7 @@ Everything the person tells the guide (name, age, gender, work, places, every Ha
 **After (proposed):**
 
 1. Job card → **हाँ Haan**
-2. **Sign in or create an account** (first Haan only): **phone number and password.**
+2. **Sign in or create an account** (first Haan only): **phone number and password.** (Changed to a 4-digit PIN in 14.)
    - **A new number creates an account.** The person sets a password, and everything they've told the guide so far is saved to it.
    - **A number that already has an account signs in.** Their details and earlier Haans come back.
 3. **Congratulations:** the application goes out under that account.
@@ -436,7 +436,7 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 **To settle while building it:**
 
-- **What a password is here.** Letters are hard to type for someone who prefers voice. Digits only on a big number pad, like a UPI PIN, is one option to test.
+- **What a password is here.** Letters are hard to type for someone who prefers voice. Digits only on a big number pad, like a UPI PIN, is one option to test. **Settled in 14: a 4-digit PIN.**
 - **Forgotten password.** People need a way back in without help, for example a code sent to their phone.
 - **Checking the number.** Should the number be confirmed (with a one-time code) when the account is made, so employers never get a wrong one?
 - **Quitting at this step.** Keep the Haan on the phone and ask again next time, rather than losing it.
@@ -476,6 +476,40 @@ They stay signed in on their own phone, so later Haans skip step 2.
 - **Turned off by mistake.** Watch how many people turn her off and then back on within a minute. If it's many, the button is too easy to hit.
 - **Moments where she still speaks up.** Probably none, but decide this for the under-18 screen, the Haan confirmation and sign-in (12), where a wrong tap costs the most.
 - **Settings.** The sheet's "आपके साथी · Your guide" row gets a third option, off, next to Lakshmi and Gopal, so the choice can also be found there.
+- **New lines** need all three languages and recordings, under new script IDs (rule 3).
+
+---
+
+## 14 · A 4-digit PIN instead of a password
+
+**Status:** decided by the owner on 1 Dec 2026, not built yet. Changes the sign-in step from 12. "Before" is the deck's user-flow slide with a password (`iterations/14-pin-not-password/before/`); "after" is the same slide with the PIN (`after/`).
+
+**Asked for by:** the owner, who chose a PIN over a password for the reason 12 gives: a password is the hardest part of sign-in for people who prefer voice.
+
+**Before** (12, as first decided): sign in or create an account with a **phone number and password**.
+
+**After (proposed):** a **phone number and a 4-digit PIN**.
+
+- **Creating an account:** the person picks four digits on a big number pad, then enters them again to confirm. The guide asks for it in one line: four numbers, like a UPI PIN.
+- **Signing in:** phone number, then the same four digits.
+- **Typed, not spoken.** The PIN goes in on the number pad, so nobody nearby hears it. The guide can still read the screen out, but never the digits.
+
+**Why:**
+
+- **The same reason as 12's friction:** a password means making one, remembering it and typing letters, which is hard for someone who prefers voice. Four digits on a big pad is the shortest version of the step.
+- **It's already familiar.** Most people with a smartphone in India have set a UPI PIN, so "a 4-digit PIN" needs no teaching.
+- **Digits work in every language.** No keyboard switching between Hindi, Gujarati and English letters.
+
+**The cost:**
+
+- **A 4-digit PIN is weaker than a password.** There are only 10,000 of them. It needs a limit on wrong tries, then a pause, and a way back in by a one-time code to the phone.
+- **People reuse their UPI PIN.** Comparing it to UPI may lead some to type their actual UPI PIN. The guide's line should say "choose four numbers" without asking for the same ones, and shouldn't suggest reusing it.
+
+**To settle while building it:**
+
+- **Four or six digits.** Four is shorter to remember; six is harder to guess. UPI uses both.
+- **Weak PINs.** Block 1234, 0000 and the like, or only warn?
+- **Forgotten PIN.** A one-time code to the phone, then a new PIN, all on the number pad.
 - **New lines** need all three languages and recordings, under new script IDs (rule 3).
 
 ---

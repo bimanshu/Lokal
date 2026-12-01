@@ -96,10 +96,11 @@ Rounds of work so far (see `git log`):
 20. **v19, the current state, "The user flow, sign in and guide off" (1 Dec, the day of the interview):**
    - **Slide 12, new: "From hello to *Haan.*"** The whole seeker flow in three stops (Meet your guide · Find a job · Say Haan), redrawn in the deck's style from the owner's user-flow image. A new slide kind, `userflow` (`types.ts`, `UserFlow` in `layouts/Act3.tsx`, styles under "12 · The user flow" in `slides.css`). The boxes sit at fixed stage positions and the arrows are drawn in SVG between them; all words are in `slides.ts`.
    - **Two new boxes, both designed but not built in the app:**
-     - **Sign in or create account** after the first Haan, with a phone number and password (iteration 12). It replaces the prototype's phone-number-only step.
+     - **Sign in or create account** after the first Haan, with a phone number and a 4-digit PIN (iterations 12 and 14; it was a password until 14). It replaces the prototype's phone-number-only step.
      - **Guide off**, from any screen, for people comfortable with apps; her face waits in the top bar and one tap brings her back (iteration 13).
+   - **Iteration 14, same day:** sign in asks for a 4-digit PIN instead of a password, because a password is hard for people who prefer voice. Slides 11 and 12 and the notes say PIN; the password versions are kept as 14's "before" in `case-study/iterations/14-pin-not-password/before/`.
    - **Build steps:** 0 shows the whole flow; 1 spotlights sign in, with the pill "*Sign in* saves their details, but adds a step"; 2 spotlights guide off, with "*Guide off* for people comfortable with apps". Print and the grid show both boxes lit and no pill.
-   - **Slide 11:** the seeker lane's "Phone number" step is now "Sign in · First Haan: phone and password", and the note says sign in was added after the build.
+   - **Slide 11:** the seeker lane's "Phone number" step is now "Sign in · First Haan: phone and PIN", and the note says sign in was added after the build.
    - **Notes:** slide 13 (seeker screens) says screen 8 is still the phone-number step; slide 14 (iterations) mentions 12 and 13 as designed, not built.
    - **Slide 16, metrics:** Guardrails gained "Drop-off at sign in".
    - The deck is now 17 slides; every slide after 11 moved up by one. `npm run build` and `npm run check` pass, and slides 11, 12 (all steps) and 16 fit at 1920×1080 and 1280×720.
