@@ -26,6 +26,37 @@ const listeners = new Set<() => void>()
 const audio = typeof Audio !== 'undefined' ? new Audio() : null
 let token = 0
 
+/**
+ * iPhones only play sound on a page once a tap has started some. "Start" does
+ * that, but "Carry on" after a reload doesn't, so the lines after it could stay
+ * silent. So the first tap anywhere plays 50ms of silence on the shared player,
+ * which unlocks it for every line after. Once any line has played, it's done.
+ */
+const SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'
+let unlocked = false
+function unlock() {
+  if (unlocked || !audio || !audio.paused) return
+  unlocked = true
+  audio.src = SILENCE
+  audio.play().then(
+    () => {
+      // A line may have started in this same tap; only stop the silence.
+      if (audio.currentSrc.startsWith('data:')) audio.pause()
+    },
+    (e: unknown) => {
+      // Replaced by a real line in the same tap is fine; refused means try the next tap.
+      if ((e as Error)?.name === 'NotAllowedError') unlocked = false
+    },
+  )
+}
+if (typeof window !== 'undefined') {
+  // The events that count as a tap for sound: touchend and pointerup on phones,
+  // mousedown and keydown on a laptop.
+  for (const type of ['touchend', 'pointerup', 'mousedown', 'keydown']) {
+    window.addEventListener(type, unlock, { capture: true, passive: true })
+  }
+}
+
 function set(next: Partial<State>) {
   state = { ...state, ...next }
   listeners.forEach((l) => l())
@@ -50,7 +81,9 @@ function playOne(src: string, my: number, evenIfAway = false): Promise<void> {
     audio.currentTime = 0
     // A refused play (no tap yet, or the file is missing) just moves on: the
     // caption is still on screen, so nothing depends on the audio working.
-    audio.play().catch(done)
+    audio.play().then(() => {
+      unlocked = true
+    }, done)
   })
 }
 
