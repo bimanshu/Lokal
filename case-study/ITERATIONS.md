@@ -399,7 +399,7 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 
 ## 12 · Sign in or create an account after the first Haan
 
-**Status:** decided by the owner on 1 Dec 2026, not built yet. "Before" screenshots of the current build are in `iterations/12-sign-in/before/`. The deck's user-flow slides already show the new step.
+**Status:** decided by the owner and built on 1 Dec 2026, as a prototype with no server yet (see "As built"). Screenshots in `iterations/12-sign-in/before/` and `after/`. The deck's user-flow slides show the step.
 
 **Asked for by:** the owner: "I realised I needed to store their data somewhere. However, it does create a point of friction."
 
@@ -432,6 +432,24 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 - **One more step between Haan and congratulations,** so it weakens 01's "Haan is the whole application". Watch drop-off between Haan and the congratulations; it's the guardrail for this change.
 - **A password is the hardest part for people who prefer voice.** They have to make one, remember it and type it, and a password said aloud can be overheard.
+
+**As built** (`after/`, in Hindi):
+
+- **After the first Haan,** the guide asks for the phone number as before, spoken or typed. Then a new screen asks for a PIN, typed on a big number pad, like a UPI PIN. It's never spoken, and the guide never says the digits. At the fourth digit it moves on by itself. On a laptop, the number keys work too.
+- **A new number: "खाता बनाइए" (Create your account).**
+  - The guide says: "अब अपना खाता बनाइए। चार अंकों का एक नया PIN चुनिए, और इसे याद रखिए।" ("Now let's make your account. Choose a new 4-digit PIN, and remember it.")
+  - Then "PIN फिर से डालिए": "एक बार फिर वही PIN डालिए।"
+  - If the two PINs differ, the dots turn red and she says "दोनों PIN अलग हैं। फिर से नया PIN चुनिए।"
+  - The bottom button is "नंबर बदलें" (Change number).
+- **A number with an account: "साइन इन करें" (Sign in).**
+  - "इस नंबर का खाता पहले से है। अपना PIN डालिए।"
+  - A wrong PIN turns the dots red, and she says "यह PIN सही नहीं है। फिर से डालिए।"
+  - The bottom button is "PIN भूल गए?" (Forgot your PIN?), which lets them choose a new one.
+- **Then Congratulations,** as before. Later Haans skip the step, because they're signed in. "Delete my details" also deletes the account.
+- **The screen says nothing about it being a prototype,** at the owner's request: to the person, it's an account.
+- **Fits** without scrolling at 375×812 and 360×740, using the smaller guide tile and a tighter pad on short screens. At 320×640, the bottom row of the pad needs a short scroll.
+
+**Prototype limits** (not shown in the app): accounts are kept in this phone's browser, since there's no server yet. The PIN is stored as typed, wrong tries aren't limited, and "Forgot PIN" skips the one-time code a real app would send first. The points below still apply.
 
 **To settle while building it:**
 
@@ -481,7 +499,7 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 ## 14 · A 4-digit PIN instead of a password
 
-**Status:** decided by the owner on 1 Dec 2026, not built yet. Changes the sign-in step from 12. "Before" is the deck's user-flow slide with a password (`iterations/14-pin-not-password/before/`); "after" is the same slide with the PIN (`after/`).
+**Status:** decided by the owner and built on 1 Dec 2026, with 12. Changes the sign-in step from 12. "Before" is the deck's user-flow slide with a password (`iterations/14-pin-not-password/before/`); "after" is the same slide with the PIN (`after/`).
 
 **Asked for by:** the owner, who chose a PIN over a password for the reason 12 gives: a password is the hardest part of sign-in for people who prefer voice.
 
@@ -489,7 +507,7 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 **After (proposed):** a **phone number and a 4-digit PIN**.
 
-- **Creating an account:** the person picks four digits on a big number pad, then enters them again to confirm. The guide asks for it in one line: four numbers, like a UPI PIN.
+- **Creating an account:** the person picks four digits on a big number pad, then enters them again to confirm. The guide asks for it in one line, and nudges them to remember it.
 - **Signing in:** phone number, then the same four digits.
 - **Typed, not spoken.** The PIN goes in on the number pad, so nobody nearby hears it. The guide can still read the screen out, but never the digits.
 
@@ -502,7 +520,7 @@ They stay signed in on their own phone, so later Haans skip step 2.
 **The cost:**
 
 - **A 4-digit PIN is weaker than a password.** There are only 10,000 of them. It needs a limit on wrong tries, then a pause, and a way back in by a one-time code to the phone.
-- **People reuse their UPI PIN.** Comparing it to UPI may lead some to type their actual UPI PIN. The guide's line should say "choose four numbers" without asking for the same ones, and shouldn't suggest reusing it.
+- **People reuse their UPI PIN.** Comparing it to UPI may lead some to type their actual UPI PIN, so the guide's line doesn't mention UPI at all. The owner chose a plain nudge instead: choose a new PIN, and remember it.
 
 **To settle while building it:**
 

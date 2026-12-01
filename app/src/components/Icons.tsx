@@ -43,6 +43,13 @@ export const More = (p: P) => (
   </Svg>
 )
 
+export const Backspace = (p: P) => (
+  <Svg {...p}>
+    <path d="M20 5H9l-6 7 6 7h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z" />
+    <path d="M12.5 9.5l5 5M17.5 9.5l-5 5" />
+  </Svg>
+)
+
 export const Mic = (p: P) => (
   <Svg {...p}>
     <rect x="9" y="3" width="6" height="11" rx="3" />

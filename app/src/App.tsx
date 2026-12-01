@@ -10,6 +10,7 @@ import { CardScreen, ShelfScreen } from './screens/Jobs'
 import { Menu } from './screens/Menu'
 import { AgeScreen, NameScreen, PlacesScreen, SkillsScreen, Under18Screen } from './screens/Profile'
 import { Welcome } from './screens/Welcome'
+import { PinScreen } from './screens/SignIn'
 
 const SCREENS: Record<Screen, () => React.ReactElement | null> = {
   welcome: Welcome,
@@ -23,6 +24,7 @@ const SCREENS: Record<Screen, () => React.ReactElement | null> = {
   jobs: ShelfScreen,
   job: CardScreen,
   phone: PhoneScreen,
+  pin: PinScreen,
   proof: ProofScreen,
   congrats: CongratsScreen,
   contact: ContactScreen,

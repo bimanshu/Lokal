@@ -1,8 +1,10 @@
 // After Haan (iteration 01: Haan is the whole application).
 //
-//   Haan → phone number (first Haan only) → congratulations: the application
-//   is complete → how should they reach you? (first time only) → proof of
-//   skill, optional and skippable on every path → back to the shelf.
+//   Haan → phone number, then sign in or create an account with a 4-digit
+//   PIN (first Haan only; iterations 12 and 14, screens/SignIn.tsx) →
+//   congratulations: the application is complete → how should they reach
+//   you? (first time only) → proof of skill, optional and skippable on every
+//   path → back to the shelf.
 //
 // Before this iteration, proof of skill came between Haan and the
 // congratulations, and the "never done this before" path had no way to skip it.
@@ -60,12 +62,12 @@ export function PhoneScreen() {
         autoComplete: 'tel-national',
         maxLength: 14,
       }}
-      initial={state.seeker.phone || null}
+      initial={state.pendingPhone || state.seeker.phone || null}
       onDone={(phone) => {
-        dispatch({ type: 'seeker', patch: { phone } })
-        // Haan plus a phone number: the application is complete.
-        dispatch({ type: 'apply' })
-        go('congrats')
+        // Next, sign in or create an account with a PIN; the application is
+        // sent once that's done (screens/SignIn.tsx).
+        dispatch({ type: 'pendingPhone', phone })
+        go('pin')
       }}
     />
   )

@@ -5,6 +5,7 @@ import { useEffect, useReducer } from 'react'
 import type { ContactId, SkillId } from '../data/choices'
 import type { Gender, GuideId } from '../data/script'
 import { defaultLang, type Lang } from './i18n'
+import { forgetAccounts } from './accounts'
 
 export type Screen =
   | 'welcome'
@@ -20,6 +21,8 @@ export type Screen =
   /** One job, full screen, opened from the shelf. */
   | 'job'
   | 'phone'
+  /** Sign in or create an account: a 4-digit PIN after the phone number (iterations 12 and 14). */
+  | 'pin'
   | 'proof'
   | 'congrats'
   | 'contact'
@@ -71,6 +74,8 @@ export type AppState = {
   /** Where a returning person left off; the welcome screen offers to carry on. */
   resume: Screen | null
   reports: string[]
+  /** The number given at the first Haan, until its PIN is made or entered. */
+  pendingPhone: string
 }
 
 export const EMPTY: AppState = {
@@ -95,6 +100,7 @@ export const EMPTY: AppState = {
   openJob: null,
   resume: null,
   reports: [],
+  pendingPhone: '',
 }
 
 export type Action =
@@ -108,6 +114,7 @@ export type Action =
   /** Optional proof of skill, added to the application afterwards. */
   | { type: 'proof'; proof: Proof }
   | { type: 'report'; jobId: string }
+  | { type: 'pendingPhone'; phone: string }
   | { type: 'reset' }
 
 function reducer(s: AppState, a: Action): AppState {
@@ -143,6 +150,8 @@ function reducer(s: AppState, a: Action): AppState {
         reports: [...s.reports, a.jobId],
         decisions: { ...s.decisions, [a.jobId]: 'na' },
       }
+    case 'pendingPhone':
+      return { ...s, pendingPhone: a.phone }
     case 'reset':
       // The language is a preference, not personal data, so it stays.
       return { ...EMPTY, seeker: { ...EMPTY.seeker, lang: s.seeker.lang } }
@@ -183,4 +192,5 @@ export function forget() {
   } catch {
     // nothing stored
   }
+  forgetAccounts()
 }

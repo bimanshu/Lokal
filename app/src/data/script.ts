@@ -158,6 +158,38 @@ export const LINES = {
     en: 'Great! Before we go on, tell me your phone number.',
     gu: 'ખૂબ સરસ! આગળ વધતાં પહેલાં તમારો ફોન નંબર કહો.',
   },
+  // Sign in or create an account (iterations 12 and 14). The PIN is typed on
+  // the number pad, never spoken, and the guide never says its digits.
+  pin_create: {
+    hi: 'अब अपना खाता बनाइए। चार अंकों का एक नया PIN चुनिए, और इसे याद रखिए।',
+    en: 'Now let’s make your account. Choose a new 4-digit PIN, and remember it.',
+    gu: 'હવે તમારું ખાતું બનાવીએ. ચાર અંકનો નવો PIN પસંદ કરો, અને એ યાદ રાખજો.',
+  },
+  pin_confirm: {
+    hi: 'एक बार फिर वही PIN डालिए।',
+    en: 'Enter the same PIN once more.',
+    gu: 'એ જ PIN ફરી એક વાર નાખો.',
+  },
+  pin_mismatch: {
+    hi: 'दोनों PIN अलग हैं। फिर से नया PIN चुनिए।',
+    en: 'The two PINs don’t match. Choose your PIN again.',
+    gu: 'બંને PIN અલગ છે. ફરીથી નવો PIN પસંદ કરો.',
+  },
+  pin_enter: {
+    hi: 'इस नंबर का खाता पहले से है। अपना PIN डालिए।',
+    en: 'This number already has an account. Enter your PIN.',
+    gu: 'આ નંબરનું ખાતું પહેલેથી છે. તમારો PIN નાખો.',
+  },
+  pin_wrong: {
+    hi: 'यह PIN सही नहीं है। फिर से डालिए।',
+    en: 'That PIN isn’t right. Try again.',
+    gu: 'આ PIN સાચો નથી. ફરીથી નાખો.',
+  },
+  pin_forgot: {
+    hi: 'कोई बात नहीं। एक नया PIN चुनिए।',
+    en: 'No problem. Choose a new PIN.',
+    gu: 'કોઈ વાંધો નહીં. નવો PIN પસંદ કરો.',
+  },
   congrats: {
     hi: 'बधाई हो! आपकी जानकारी इस नौकरी के लिए भेज दी गई है।',
     en: 'Congratulations! Your details have been sent for this job.',

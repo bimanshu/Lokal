@@ -2051,6 +2051,126 @@ img {
   flex: 1;
 }
 
+/* ── Iterations 12 and 14: sign in or create an account, with a PIN ─── */
+
+.signin__body {
+  align-items: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.signin__head {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.signin__title {
+  margin: 0;
+  font-family: var(--font-hi);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.signin__phone {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Four dots, filled as digits go in; the guide's colour, red when wrong */
+.pin-dots {
+  display: flex;
+  gap: 18px;
+  padding: 4px 0;
+}
+
+.pin-dots i {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line-control);
+  border-radius: 50%;
+  transition-property: background-color, border-color, scale;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: ease-out;
+}
+
+.pin-dots i[data-on='true'] {
+  border-color: var(--guide);
+  background: var(--guide);
+  scale: 1.1;
+}
+
+.pin-dots[data-wrong='true'] i {
+  border-color: var(--danger);
+}
+
+/* A big number pad, like UPI's: three columns, chunky keys */
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.pin-pad__key {
+  min-height: 56px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+  font-family: 'Author', system-ui, sans-serif;
+  font-size: 1.625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition-property: translate, box-shadow;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: ease-out;
+}
+
+.pin-pad__key:active:not(:disabled) {
+  translate: 0 3px;
+  box-shadow: 0 0 0 var(--line);
+}
+
+.pin-pad__key--erase {
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.pin-pad__key--erase svg {
+  width: 28px;
+  height: 28px;
+}
+
+.pin-pad__key--erase:disabled {
+  opacity: 0.35;
+}
+
+/* Shorter phones (many low-end Androids are 360×740): a tighter pad, so every
+   key stays above the language switch without scrolling. */
+@media (max-height: 780px) {
+  .signin__body {
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .pin-pad {
+    gap: 8px;
+  }
+  .pin-pad__key {
+    min-height: 50px;
+  }
+}
+
 /* ── Iteration 15: more languages ─────────────────────────────────────── */
 
 .langs__opt {
