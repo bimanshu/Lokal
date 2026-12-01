@@ -111,6 +111,9 @@ Each row says whether it was checked against the original source.
 - **Payments.**
 - **Skilling.**
 - **Bulk hiring.**
+- **Age verification** (decided 1 Dec 2026, for later). Age is self-reported, so someone under 18 can enter a higher age and see every job. It needs doing before launch; see "Out of scope for now" in `case-study/ITERATIONS.md`.
+- **The employer side** (decided 1 Dec 2026, for later): how employers make a job reel and what the recruiter app looks like. The case study covers the seeker side. Section 13 is the deck's intended shape, not a design.
+- **How jobs are verified** (decided 1 Dec 2026, for later): the checks behind the "Verified" badge. The seeker side only shows the badge and lets people report a job.
 
 **Employer side:** the deck shows a recruiter app (section 13). The owner's flow doesn't cover it yet, so treat it as the next phase. The seeker flow still needs *some* employer-side data: real job videos, and a place for each "Haan" to land.
 
@@ -259,7 +262,7 @@ One card fills the screen. People move through cards one at a time.
 - A **share with family** button that sends the job to WhatsApp with the guide's audio summary.
 - A small **report** option for fake or unsafe jobs, which feeds a guardrail metric.
 
-**Swipe:** the deck lists "Up-down swipe needs no teaching" as something to test. Until it's tested, swiping up does the same as Na: it shows the next card and saves nothing (Proposed).
+**Next and Previous (Decided):** two buttons on the photo, "‹ पिछली · Previous" and "अगली › · Next", move between jobs. They only move; they never count as Na. After reading the first job, the guide says once: "दूसरी नौकरी के लिए “अगली” दबाइए, पिछली के लिए “पिछली”।" ("Press Next for another job, or Previous to go back."), and the buttons light up in her colour while she says it. Previous is hidden on the first job and Next on the last.
 
 **When there are no more cards:** the guide says it will tell them when new jobs come in. The person can widen their places or skills.
 
@@ -434,7 +437,7 @@ These are the deck's Lokal-inspired tokens; the app should reuse them so the two
 
 ---
 
-## 13. The employer side (From the deck, next phase)
+## 13. The employer side (From the deck, next phase; out of scope for now)
 
 1. **Make your job reel:** two big choices.
    - **Record it yourself,** with guided prompts: show your workplace, say the pay and timings, and who they'll work with (30 seconds).

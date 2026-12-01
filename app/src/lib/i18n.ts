@@ -11,6 +11,24 @@ export const LANGS: Lang[] = ['hi', 'gu', 'en']
 export const LANG_NAME: Record<Lang, string> = { hi: 'हिंदी', gu: 'ગુજરાતી', en: 'English' }
 export const LANG_NAME_EN: Record<Lang, string> = { hi: 'Hindi', gu: 'Gujarati', en: 'English' }
 
+/**
+ * More languages, behind the switch's ⋯ button (iteration 15). A demo for now:
+ * they're listed so people can see their language is coming, but picking one
+ * only says so. Each name is written in its own script.
+ */
+export const MORE_LANGS: { code: string; name: string; dir?: 'rtl' }[] = [
+  { code: 'mr', name: 'मराठी' },
+  { code: 'bn', name: 'বাংলা' },
+  { code: 'ta', name: 'தமிழ்' },
+  { code: 'te', name: 'తెలుగు' },
+  { code: 'kn', name: 'ಕನ್ನಡ' },
+  { code: 'ml', name: 'മലയാളം' },
+  { code: 'or', name: 'ଓଡ଼ିଆ' },
+  { code: 'pa', name: 'ਪੰਜਾਬੀ' },
+  { code: 'as', name: 'অসমীয়া' },
+  { code: 'ur', name: 'اردو', dir: 'rtl' },
+]
+
 /** Chrome speech recognition codes. */
 export const SPEECH_LANG: Record<Lang, string> = { hi: 'hi-IN', gu: 'gu-IN', en: 'en-IN' }
 

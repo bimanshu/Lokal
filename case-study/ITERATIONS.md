@@ -115,14 +115,14 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 **Before** (commit `85c6d2c`, screenshots in `iterations/04-shelf-then-cards/before/`):
 
 - After the places step, the person goes straight into **one full-screen job card at a time** ("1 / 3").
-- **Na removes the job for good.** Swiping up on the video does the same as Na. There's no way back to a job they passed.
+- **Na removes the job for good.** There's no way back to a job they passed.
 - There's no overview of the jobs that matched. The only list appears at the very end and shows just the jobs they said Haan to.
 
 **After (decided):**
 
 1. **The shelf:** all the jobs that match their work and places, in one scrollable list. The guide says how many she found.
 2. **Tap a job** to open it as a full-screen **card**: the video, details, Haan and Na, as before.
-3. **Swipe up / down on the card** goes to the next / previous job. Swiping becomes moving around, not deciding.
+3. **Next and Previous buttons on the card** go to the next / previous job. Moving between jobs is separate from deciding.
 4. **Back** returns to the shelf, to the same place in the list.
 
 **Why:**
@@ -144,7 +144,7 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 
 **To settle while building it:**
 
-- **What Na means now.** Proposed: Na means "not for me". It hides the job from the shelf and opens the next card, so the decision signal is kept. Swiping only moves between jobs and records nothing.
+- **What Na means now.** Proposed: Na means "not for me". It hides the job from the shelf and opens the next card, so the decision signal is kept. Next and Previous only move between jobs and record nothing.
 - **Metrics change meaning.** "Haan rate per card shown" turns into how many jobs are opened from the shelf, and Haans per opened job. The main metric, at least one Haan in the first session, stays the same.
 - **The new shelf line** has to be recorded for both guides, so batch it with the other re-recordings (03 and Lakshmi's new voice).
 
@@ -153,9 +153,8 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 - **The shelf** shows "3 नौकरियाँ मिलीं · 3 jobs found" and one row per job: photo, the work as a picture in the photo's corner, pay in big digits, distance and hours as icons, and the Verified mark. The nearest job is tagged "सबसे पास". Six rows show at first, then "See n more".
 - **Jobs the person said Haan to stay on the shelf,** marked "✓ हाँ कहा", so the shelf really is one place for all their options. Jobs they said Na to leave it. This changes recommendation rule 4 in APP_HANDOFF section 10, which used to hide every answered job.
 - **"Change places / Add work" moved from the bottom bar to the end of the list.** The shelf's main action is opening a job, so its bottom bar holds only the language chip. With the buttons in the bar, only two rows fitted on a 375×812 phone; now three fit.
-- **The card:** swipe up for the next job and down for the previous one, with resistance at either end. The card rises in from the side it came from. "2 / 3" shows its place on the shelf. Back returns to the shelf.
+- **The card:** Next and Previous buttons on the photo go to the next job and the one before; after reading the first job, the guide tells the person about them. The card slides in from the side it came from. "2 / 3" shows its place on the shelf. Back returns to the shelf.
 - **Na means "not for me":** the job leaves the shelf, the next one opens, and the guide says "कोई बात नहीं। यह रही अगली नौकरी।". A job already applied for shows "आपने हाँ कहा · You said Haan" and a "Next job" button instead of Haan and Na.
-- **The deck's "Up-down swipe needs no teaching"** still applies, but swiping is now for moving between jobs, not for saying no.
 
 ---
 
@@ -511,6 +510,96 @@ They stay signed in on their own phone, so later Haans skip step 2.
 - **Weak PINs.** Block 1234, 0000 and the like, or only warn?
 - **Forgotten PIN.** A one-time code to the phone, then a new PIN, all on the number pad.
 - **New lines** need all three languages and recordings, under new script IDs (rule 3).
+
+---
+
+## 15 · More languages behind ⋯, with Hindi and English always a tap away
+
+**Status:** built on 1 Dec 2026. The extra languages are a demo: they're listed, but picking one only says it's coming. Screenshots in `iterations/15-more-languages/before/` and `after/`.
+
+**Where it came from:** the owner's own experience. To understand the visual and design language of Lokal's apps, the owner installed Lokal's app in Gujarat. It asked for location permission straight away; once given, the app switched to Gujarati. That was a fair guess, but the owner couldn't find a way back to Hindi or English, the languages they actually read, so they couldn't go any further in the app. A guess about someone's language, with no way out, became the point where they stopped.
+
+**The lesson:** guessing a language from location (or from the phone's settings) is fine as a starting point, but it's only a guess. Someone in Gujarat may be a migrant worker from Bihar who reads Hindi. There must always be a visible way back, and their own language must be findable even when it isn't one of the few the app speaks.
+
+**Before** (`before/`): the switch at the bottom of every screen showed हिंदी · ગુજરાતી · English. Those three were the only languages, with no sign that others might come.
+
+**After** (`after/`):
+
+- **A ⋯ at the right end of the switch,** inside the same pill and set apart by a hairline, so it reads as "more languages", not a fourth one. It's there wherever the switch is: every screen's bottom bar, the welcome screen and the settings sheet.
+- **It opens "भाषा चुनिए · Choose a language"**, a sheet like settings:
+  - **हिंदी, ગુજરાતી and English** first, as big rows, with the current one ticked. Picking one switches the app and closes the sheet.
+  - **"Coming soon":** मराठी, বাংলা, தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം, ଓଡ଼ିଆ, ਪੰਜਾਬੀ, অসমীয়া and اردو. Each is written in its own script, so a person can recognise their language without reading any other. They're dashed and quiet, so they don't look like they work yet.
+  - **Tapping one says so,** in the person's language, and points to the way back: "தமிழ் जल्द आएगी। तब तक हिंदी या English चुन लीजिए।" ("Tamil is coming soon. Until then, pick Hindi or English.")
+- **Hindi and English stay in view on every screen,** whatever language the app is in. Whatever the app guessed, someone who reads either one is never stuck.
+
+**Why:**
+
+- **No dead ends.** One wrong guess shouldn't end someone's search for work.
+- **People are told their language is coming,** instead of finding it missing.
+- **It costs nothing on screen.** The switch keeps its three languages in view and grows by one small button.
+
+**To settle while building it for real:**
+
+- **Which languages come next,** by where the job seekers are, not by headcount alone. Each one needs every screen, every recording and the job details in that language.
+- **Voice too:** a language counts as "in" only when the guide speaks it and the mic understands it.
+- **Starting language:** today the app starts in Gujarati only when the phone is set to Gujarati, otherwise Hindi. If it ever uses location, the guess must stay easy to undo, as here.
+
+---
+
+## Out of scope for now
+
+Gaps the owner has seen and decided to leave for later, so the case study shows they were known, not missed. **The case study covers the seeker side.** Anything that happens on the employer's side or inside the platform is out of scope for now, even where the seeker side depends on it.
+
+### Age verification
+
+**Status:** out of scope for version one, decided by the owner on 1 Dec 2026. Needs doing before launch.
+
+**The gap:** age is self-reported. The under-18 screen stops someone who says they're 15, but anyone under 18 can say or type 18 or more and see every job. Nothing checks it. "Change my age" on the under-18 screen, and editing details later (06), make it easy to try again with a different number.
+
+**So today the under-18 screen is a filter for people who answer honestly, not a safeguard.** The case study should say so plainly (as 06 notes too).
+
+**Why not now:**
+
+- **Checking age means checking an ID** or a record that holds one. That's another step after sign-in (12), and handling identity documents is sensitive data the prototype doesn't store.
+- **The rules come first.** What work people under 18 may legally do still needs checking (open decision 4 in `APP_HANDOFF.md`), and that decides what the check has to prove.
+
+**To work out later:**
+
+- **Who checks, and when.** A check in the app at sign-in, the employer checking ID at the interview or on joining, or both.
+- **Which jobs need it.** Every job, or only those with age limits, including limits above 18 (security guard roles are often 21+).
+- **What's kept.** Store only "age checked" and the date, not the document, if the method allows it.
+- **What a person sees** if the check and the age they gave don't match, without accusing them.
+
+### The employer side
+
+**Status:** out of scope for now, decided by the owner on 1 Dec 2026.
+
+**What's out:**
+
+- **How employers make a job reel:** recording it themselves, or having AI make one with an avatar.
+- **The recruiter app's interface:** how leads arrive, calling them, booking a slot, sending the invite.
+
+**What the seeker side assumes from it,** and fills with sample data for now:
+
+- Each job has a reel or photos, pay, distance, hours and the employer's name, ready to show on the shelf and the card.
+- Every Haan lands somewhere an employer will see it and call.
+
+**In the deck:** slides 11 and 15 show the employer side as the intended shape (a job reel, a ready-to-call lead, booking a slot). They aren't a design: slide 15's screens are placeholders apart from the avatar grid.
+
+### How jobs are verified
+
+**Status:** out of scope for now, decided by the owner on 1 Dec 2026.
+
+**The gap:** the job cards show a **"Verified"** badge, and the deck's answer to "Can't trust the job" is "Verified employers, real photos, share with family". How the platform checks an employer or a job isn't designed: what's checked (that the business exists, its address, the pay), who checks it, how often, and what happens when a job is reported.
+
+**Why it's out:** verifying happens on the platform and the employer's side, not in the seeker's flow.
+
+**What the seeker side does cover:**
+
+- **Showing the result:** the badge, real photos, and sharing a job with family before saying Haan.
+- **Reporting a job:** "Report" on every card takes it off the shelf, like a Na. Reports are a guardrail metric ("Fake or unsafe job reports"). In the prototype a report is only saved on the phone; nothing receives it yet, because that's the platform side.
+
+**If asked in the interview:** the badge is a promise the seeker side relies on. Making it true is the next piece of work on the platform side, and until then the badge on sample jobs is illustrative.
 
 ---
 

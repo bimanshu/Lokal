@@ -31,6 +31,7 @@ This repo holds the interview deck (repo root), the working prototype of the see
   - 09: the shelf is two columns of tall photo cards (Pinterest-like). The list of rows was discarded because it also felt a little overwhelming.
   - 10: the language switch floats in the middle, just above the main button.
   - 11: "Change places" and "Add work" sit in the shelf's sticky bottom bar.
+  - 15 (1 Dec): a ⋯ at the end of the language switch opens more languages, each in its own script; the ones beyond हिंदी, ગુજરાતી and English are a demo marked "coming soon". Hindi and English stay in view on every screen as a way back.
   - On a laptop, the app shows inside an Android phone frame, for presenting. On a phone it's full screen.
 - **Planned, not built:** 02 (the guide says the person's name aloud), 06 (change any detail later from settings), 12 (sign in or create an account after the first Haan), 13 (turn the guide off, and back on from her face in the top bar) and 14 (a 4-digit PIN instead of a password for sign in). 12–14 are on the deck's new user-flow slide (12).
 - **Next, in order:**

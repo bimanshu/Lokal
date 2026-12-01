@@ -29,6 +29,20 @@ export const Back = (p: P) => (
   </Svg>
 )
 
+export const Forward = (p: P) => (
+  <Svg {...p}>
+    <path d="M9 5l7 7-7 7" />
+  </Svg>
+)
+
+export const More = (p: P) => (
+  <Svg fill="currentColor" stroke="none" {...p}>
+    <circle cx="5" cy="12" r="2.1" />
+    <circle cx="12" cy="12" r="2.1" />
+    <circle cx="19" cy="12" r="2.1" />
+  </Svg>
+)
+
 export const Mic = (p: P) => (
   <Svg {...p}>
     <rect x="9" y="3" width="6" height="11" rx="3" />

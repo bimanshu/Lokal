@@ -1277,6 +1277,34 @@
   transform: scaleY(0.35);
 }
 
+.reel__next {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 10px 9px 18px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  translate: 0 -50%;
+}
+
+.reel__next svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .reel__counter {
   position: absolute;
   top: 14px;
@@ -1382,12 +1410,6 @@
 
 .reel__btn--no {
   border: 3px solid color-mix(in oklab, var(--ink) 14%, var(--bg));
-}
-
-.reel__swipe {
-  align-self: center;
-  margin: -4px 0 -8px;
-  color: var(--muted);
 }
 
 /* print and grid: transcript, phone with the job card */

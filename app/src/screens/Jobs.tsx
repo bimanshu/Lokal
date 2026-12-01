@@ -8,13 +8,29 @@
 // owner found a little overwhelming too.
 //
 // The card: tapping a job opens it full screen (APP_HANDOFF section 7) and the
-// guide reads it out while its reel plays. Swipe up for the next job, down for
-// the one before; swiping only moves, it never decides. Na means "not for me":
+// guide reads it out while its reel plays. Next and Previous buttons on the
+// photo move between jobs; they only move, they never decide. The first time a
+// card opens, the guide tells the person about them. Na means "not for me":
 // the job leaves the shelf and the next one opens. Back returns to the shelf.
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Btn, Dock, TopBar } from '../components/Bits'
-import { Back, Check, Clock, Close, Flag, Person, Pin, Replay, Room, Share, Speaker, SpeakerOff, VerifiedSeal } from '../components/Icons'
+import {
+  Back,
+  Check,
+  Clock,
+  Close,
+  Flag,
+  Forward,
+  Person,
+  Pin,
+  Replay,
+  Room,
+  Share,
+  Speaker,
+  SpeakerOff,
+  VerifiedSeal,
+} from '../components/Icons'
 import { Picture } from '../components/Pictures'
 import { Stage } from '../components/Stage'
 import { jobWords } from '../data/jobs-gu'
@@ -26,6 +42,9 @@ import { pick, type Lang } from '../lib/i18n'
 import { jobById } from '../lib/recommend'
 import type { AppState } from '../lib/store'
 import { setMuted, speak, useVoice } from '../lib/voice'
+
+/** Whether the guide has told the person about Next and Previous yet (once per visit). */
+let navTold = false
 
 /** How many jobs the shelf shows before "See more", so it never overwhelms. */
 const SHELF_FIRST = 6
@@ -211,7 +230,10 @@ export function CardScreen() {
     lastSpoken.current = key
     const lead: Said[] = afterNa.current ? [line('job_na')] : []
     afterNa.current = false
-    void speak([...lead, jobSaid(job, guide, lang)])
+    // After the first job, tell them how to see the others.
+    const tail: Said[] = !navTold && jobs.length > 1 ? [line('job_nav')] : []
+    if (tail.length) navTold = true
+    void speak([...lead, jobSaid(job, guide, lang), ...tail])
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [job?.id, lang])
 
@@ -287,7 +309,9 @@ export function CardScreen() {
         applied={applied}
         subtitles={showSubtitles}
         onReplay={() => void speak(jobSaid(job, guide, lang))}
-        onSwipe={(dir) => (dir === 'up' ? move(index + 1, 'next') : move(index - 1, 'prev'))}
+        onNext={() => move(index + 1, 'next')}
+        onPrev={() => move(index - 1, 'prev')}
+        hintNav={voice.caption?.audio === line('job_nav').audio}
         reported={reported}
         onReport={() => {
           setReported(true)
@@ -333,7 +357,9 @@ function JobCard({
   applied,
   subtitles,
   onReplay,
-  onSwipe,
+  onNext,
+  onPrev,
+  hintNav,
   onReport,
   reported,
 }: {
@@ -347,37 +373,18 @@ function JobCard({
   applied: boolean
   subtitles: boolean
   onReplay: () => void
-  onSwipe: (dir: 'up' | 'down') => void
+  onNext: () => void
+  onPrev: () => void
+  /** The guide is telling the person about these buttons right now. */
+  hintNav: boolean
   onReport: () => void
   reported: boolean
 }) {
   const voice = useVoice()
   const t = useT()
   const w = jobWords(job, lang)
-  const drag = useRef<{ y: number; id: number } | null>(null)
-  const [dy, setDy] = useState(0)
-  const canUp = position < total
-  const canDown = position > 1
-
-  // Swipe up on the reel for the next job, down for the one before. Swiping
-  // only moves between jobs; it never says Na.
-  function down(e: PointerEvent) {
-    drag.current = { y: e.clientY, id: e.pointerId }
-    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
-  }
-  function moveDrag(e: PointerEvent) {
-    if (!drag.current) return
-    const d = e.clientY - drag.current.y
-    // Resist at the ends, so it's clear there's nothing further that way.
-    setDy((d < 0 && !canUp) || (d > 0 && !canDown) ? d * 0.25 : d)
-  }
-  function up() {
-    if (!drag.current) return
-    drag.current = null
-    if (dy < -90 && canUp) onSwipe('up')
-    else if (dy > 90 && canDown) onSwipe('down')
-    setDy(0)
-  }
+  const hasNext = position < total
+  const hasPrev = position > 1
 
   return (
     <article
@@ -385,18 +392,8 @@ function JobCard({
       aria-label={`${job.employer}, job ${position} of ${total}`}
       data-leaving={leaving}
       data-enter={enter ?? undefined}
-      data-dragging={dy !== 0}
-      style={dy ? { transform: `translateY(${dy * 0.6}px)`, opacity: 1 - Math.abs(dy) / 600 } : undefined}
     >
-      <div
-        className="reel"
-        data-playing={voice.speaking}
-        onPointerDown={down}
-        onPointerMove={moveDrag}
-        onPointerUp={up}
-        onPointerCancel={up}
-        style={{ touchAction: 'pan-x' }}
-      >
+      <div className="reel" data-playing={voice.speaking}>
         <img
           src={job.image}
           alt={`Photo of the workplace at ${job.employer}`}
@@ -414,6 +411,19 @@ function JobCard({
         <span className="tag reel__count" aria-hidden="true">
           {position} / {total}
         </span>
+        {/* Moving between jobs only moves; it never says Na. */}
+        {hasPrev && (
+          <button type="button" className="reel__nav reel__nav--prev" data-hint={hintNav} onClick={onPrev}>
+            <Back />
+            <span lang={lang}>{t('पिछली', 'પાછલી', 'Previous')}</span>
+          </button>
+        )}
+        {hasNext && (
+          <button type="button" className="reel__nav reel__nav--next" data-hint={hintNav} onClick={onNext}>
+            <span lang={lang}>{t('अगली', 'આગલી', 'Next')}</span>
+            <Forward />
+          </button>
+        )}
         {subtitles && (
           <p className="reel__say" lang={lang}>
             {w.say}

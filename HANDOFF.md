@@ -113,7 +113,7 @@ Rounds of work so far (see `git log`):
 - **Who presents:** Bimanshu Vatsa, product and interaction designer, about 1.5 years in, mostly B2B tools at a cybersecurity company. Grew up in Bihar, lives in Vadodara. Interviewing for a 6-month contract Product Designer role that owns Lokal's new Jobs Recruiter app from 0 to 1.
 - **The concept:**
   - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. The app asks gender first and pre-picks the matching guide (women get Lakshmi, men get Gopal); anyone can switch with one tap.
-  - Seekers swipe up and down through job reels, say **"Haan"** by voice or with a big tap, and apply with a 15-second voice intro instead of a form.
+  - Seekers browse a shelf of job cards and move between them with **Next** and **Previous** buttons, which the guide points out. They say **"Haan"** by voice or with a big tap; Haan is the whole application, and the first time they sign in with a phone number and a 4-digit PIN.
   - Every "Haan" becomes a ready-to-call lead in the recruiter app.
   - Employers record their own job reel or have AI make one fronted by an avatar they pick.
   - Interview reminders go by WhatsApp, voice call or SMS.
@@ -291,7 +291,7 @@ Headlines are shown with their `*emphasis*` markers.
 | 4 | Who | "Meet two of them: *Sunita* and *Ramesh.*"; each on an arch-topped colour tile with tags, including the work they want (tailoring near home; driver, helper or warehouse work). Sunita "Has her own phone" (shared phones are out of scope). | none |
 | 5 | What I'm solving, answers blurred (dark) | Four hairline table rows (can't read, can't trust, no friend in the city, a friend knows only a few jobs): number, icon, problem (grey), yellow arrow, answer; outline pill "*Not now:* shared phones, payments, skilling, bulk hiring." | none |
 | 6 | What I'm solving, answers revealed (dark) | The same slide (one `solving` object in `slides.ts`, used twice). Slide 5 has `answers: 'blurred'`: the answers are blurred (14 px) so the presenter can talk through the problems first. Slide 6 has `answers: 'reveal'`: nothing re-enters, and the answers come into focus one row after another. The PDF has both pages. | none (the reveal is the next slide) |
-| 7 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone · Literacy ≠ digital literacy. To test (outline chips): Voice beats reading · Regional language alone isn't enough · People trust an illustrated guide · Up-down swipe needs no teaching · Employers will make a job reel. "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
+| 7 | What I'm still guessing | Supported (solid black chips, yellow checks): Jobs travel through friends · Most rural homes have a smartphone · Literacy ≠ digital literacy. To test (outline chips): Voice beats reading · Regional language alone isn't enough · People trust an illustrated guide · Employers will make a job reel. "Not everyone has WhatsApp" and "Phones are shared" were removed at the owner's request. | none |
 | 8 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
 | 9 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
 | 10 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
@@ -370,7 +370,7 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 - **Slide 10 job reel extras:**
   - a picture area with Lakshmi presenting the job
   - a "1 of 3" counter
-  - a swipe-up chevron
+  - a "Next" button on the picture
   - pin and clock icons
   - the source line "Sample data · not a real listing"
   - the mic label "बोलिए / Speak"
@@ -510,7 +510,7 @@ In a Claude Code cloud container, Playwright and Chromium come pre-installed (`r
 
 ## Appendix A: the original brief (verbatim)
 
-Some of it has been superseded; see section 6. Where this file and the brief disagree, this file describes the current state, and the owner decides.
+Some of it has been superseded; see section 6. Where this file and the brief disagree, this file describes the current state, and the owner decides. In particular, there's no swipe: people move between jobs with Next and Previous buttons, and "Up-down swipe needs no teaching" is no longer on slide 7.
 
 ````markdown
 # Build brief: "Saathi" presentation deck

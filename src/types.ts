@@ -114,6 +114,8 @@ export type JobCard = {
   badges: { label: string; tone: 'leaf' | 'lakshmi' }[];
   yes: Bilingual;
   no: Bilingual;
+  /** The button on the photo that opens the next job. */
+  next: string;
   /** Small "1 of 3" style counter at the top of the reel. */
   counter: string;
 };

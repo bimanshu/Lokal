@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useApp, useLang } from '../lib/app'
 import { LANG_NAME, LANG_NAME_EN, LANGS } from '../lib/i18n'
-import { Back, Person } from './Icons'
+import { Back, More, Person } from './Icons'
+import { MoreLanguages } from './MoreLanguages'
 
 /**
  * A button in the person's language (iteration 07: one language at a time).
@@ -107,26 +108,42 @@ export function TopBar({
  * in view, each written in its own script, so the person who needs one can
  * read it, and any of them is one tap away. It has its own row, off to the
  * side, so it's never mistaken for the main action.
+ *
+ * Iteration 15: a ⋯ at its right end opens more languages. Hindi and English
+ * stay in view as a way back, whatever language the app started in.
  */
 export function LangSwitch({ className = '' }: { className?: string }) {
   const { state, dispatch } = useApp()
   const lang = state.seeker.lang
+  const [more, setMore] = useState(false)
   return (
-    <div className={`lang-switch ${className}`} role="radiogroup" aria-label="Language · भाषा · ભાષા">
-      {LANGS.map((l) => (
-        <button
-          key={l}
-          type="button"
-          role="radio"
-          className="lang-switch__opt"
-          lang={l}
-          aria-checked={l === lang}
-          aria-label={l === 'en' ? 'English' : `${LANG_NAME[l]} · ${LANG_NAME_EN[l]}`}
-          onClick={() => l !== lang && dispatch({ type: 'seeker', patch: { lang: l } })}
-        >
-          {LANG_NAME[l]}
-        </button>
-      ))}
+    <div className={`lang-switch ${className}`}>
+      <div className="lang-switch__opts" role="radiogroup" aria-label="Language · भाषा · ભાષા">
+        {LANGS.map((l) => (
+          <button
+            key={l}
+            type="button"
+            role="radio"
+            className="lang-switch__opt"
+            lang={l}
+            aria-checked={l === lang}
+            aria-label={l === 'en' ? 'English' : `${LANG_NAME[l]} · ${LANG_NAME_EN[l]}`}
+            onClick={() => l !== lang && dispatch({ type: 'seeker', patch: { lang: l } })}
+          >
+            {LANG_NAME[l]}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="lang-switch__more"
+        aria-haspopup="dialog"
+        aria-label="More languages · और भाषाएँ · વધુ ભાષાઓ"
+        onClick={() => setMore(true)}
+      >
+        <More />
+      </button>
+      <MoreLanguages open={more} onClose={() => setMore(false)} />
     </div>
   )
 }

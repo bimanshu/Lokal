@@ -161,7 +161,6 @@ const deck: Deck = {
           'Voice beats reading',
           "Regional language alone isn't enough",
           'People trust an illustrated guide',
-          'Up-down swipe needs no teaching',
           'Employers will make a job reel',
         ],
       },
@@ -281,6 +280,7 @@ const deck: Deck = {
         ],
         yes: { hi: 'हाँ', en: 'Yes' },
         no: { hi: 'ना', en: 'No' },
+        next: 'Next',
         counter: '1 of 3',
       },
       jobSource: 'Sample data · not a real listing',
@@ -359,7 +359,7 @@ const deck: Deck = {
         seeJobs: 'See jobs',
         tapCard: 'tap a card',
         back: 'back',
-        nextCard: 'Swipe, Na or Report: next card',
+        nextCard: 'Next, Previous, Na or Report',
         firstHaan: 'first Haan',
         firstTime: 'first time',
         laterHaans: 'later Haans',
@@ -371,7 +371,7 @@ const deck: Deck = {
         { node: 'guideOff', line: '*Guide off* for people comfortable with apps' },
       ],
       notes:
-        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Na, Report or a swipe opens the next card. When the matches run out, change places or add work.\n\nTwo boxes are new since I built the prototype, and neither is built yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a four-digit PIN. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, so I'd watch drop-off at that step. I first drew it with a password, then changed it to a PIN: a password is hard to make, remember and type for someone who prefers voice, and a PIN works like the UPI PIN they already use.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
+        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work.\n\nTwo boxes are new since I built the prototype, and neither is built yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a four-digit PIN. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, so I'd watch drop-off at that step. I first drew it with a password, then changed it to a PIN: a password is hard to make, remember and type for someone who prefers voice, and a PIN works like the UPI PIN they already use.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
     },
 
     {
@@ -432,7 +432,7 @@ const deck: Deck = {
         },
       ],
       notes:
-        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.\n\nTwo more are designed but not built yet. Twelve: sign in after the first Haan, because the data has to live somewhere, even though it adds friction. Thirteen: turning the guide off, for people comfortable with apps, with her face kept in the top bar to bring her back. Fourteen: a four-digit PIN instead of a password, because a password is hard for people who prefer voice.",
+        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.\n\nTwo more are designed but not built yet. Twelve: sign in after the first Haan, because the data has to live somewhere, even though it adds friction. Thirteen: turning the guide off, for people comfortable with apps, with her face kept in the top bar to bring her back. Fourteen: a four-digit PIN instead of a password, because a password is hard for people who prefer voice.\n\nFifteen, built today, came from Lokal's own app. When I installed it in Gujarat, it asked for my location and switched to Gujarati, and I couldn't find a way back to Hindi or English, so I couldn't go on. So in Saathi, Hindi and English are always on screen as a way back, and a ⋯ beside them opens more languages, each in its own script. The others are marked coming soon for now.",
     },
 
     {

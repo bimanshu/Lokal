@@ -1317,11 +1317,6 @@ img {
   background: var(--surface);
   box-shadow: 0 var(--lip) 0 var(--line);
   overflow: hidden;
-  touch-action: pan-x;
-}
-
-.card[data-dragging='true'] {
-  transition: none;
 }
 
 .card[data-leaving='true'] {
@@ -1402,6 +1397,59 @@ img {
   top: 12px;
   inset-inline-end: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Next and Previous: chunky white pills on the photo, above the subtitles */
+.reel__nav {
+  position: absolute;
+  top: 42%;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--c-card);
+  box-shadow: 0 3px 0 var(--line);
+  color: var(--text);
+  font-family: var(--font-hi);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 700;
+  transition-property: translate, box-shadow, border-color;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: ease-out;
+}
+
+.reel__nav svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+
+.reel__nav--prev {
+  inset-inline-start: 10px;
+  padding-inline-start: 8px;
+}
+
+.reel__nav--next {
+  inset-inline-end: 10px;
+  padding-inline-end: 8px;
+}
+
+.reel__nav:active {
+  translate: 0 calc(-50% + 3px);
+  box-shadow: 0 0 0 var(--line);
+}
+
+/* While the guide says what they do, they take her colour */
+.reel__nav[data-hint='true'] {
+  border-color: var(--guide);
+  box-shadow:
+    0 3px 0 var(--guide-strong),
+    0 0 0 5px var(--guide-edge);
 }
 
 .reel__controls {
@@ -1993,6 +2041,73 @@ img {
   color: var(--text-muted);
 }
 
+/* ── Iteration 15: more languages ─────────────────────────────────────── */
+
+.langs__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-btn);
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.langs__opt[lang='hi'],
+.langs__opt[lang='gu'] {
+  font-family: 'Hind', 'Hind Vadodara', system-ui, sans-serif;
+}
+
+.langs__opt[lang='en'] {
+  font-family: 'Author', system-ui, sans-serif;
+}
+
+.langs__opt[aria-checked='true'] {
+  border-color: var(--guide-edge);
+  box-shadow: 0 3px 0 var(--guide-edge);
+  background: var(--guide-tint);
+  color: var(--guide-text);
+}
+
+.langs__opt svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 3;
+}
+
+.langs__soon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Not working yet: dashed and quiet, but still tappable, so it can say so */
+.langs__soon-opt {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px dashed var(--line-control);
+  border-radius: var(--r-btn);
+  color: var(--text-muted);
+  font-family: system-ui, 'Noto Sans', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.langs__note {
+  min-height: 2.8em;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-hi);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
 /* ── Iterations 05 and 07: the language switch ───────────────────────── */
 
 /* All three languages in view, each in its own script, so whoever needs one
@@ -2006,6 +2121,53 @@ img {
   padding: 3px;
   border-radius: 14px;
   background: var(--well);
+}
+
+.lang-switch__opts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Iteration 15: ⋯ at the right end opens more languages. A hairline sets it
+   apart from the three languages, so it reads as "more", not a fourth one. */
+.lang-switch__more {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 34px;
+  margin-inline-start: 2px;
+  border-radius: 11px;
+  color: var(--text-muted);
+  transition-property: background-color, scale;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: ease-out;
+}
+
+.lang-switch__more::after {
+  content: '';
+  position: absolute;
+  inset-block: 7px;
+  inset-inline-start: -2px;
+  width: 1.5px;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+.lang-switch__more::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+.lang-switch__more svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lang-switch__more:active {
+  scale: 0.94;
 }
 
 .lang-switch__opt {
@@ -2291,25 +2453,25 @@ img {
   min-height: 54px;
 }
 
-/* Moving between jobs on the card: the next one rises from below, the
-   previous one comes down from above. */
+/* Moving between jobs on the card: Next brings the next one in from the
+   right, Previous brings the one before in from the left. */
 @media (prefers-reduced-motion: no-preference) {
   .card[data-enter='next'] {
-    animation: card-from-below var(--dur) var(--ease) backwards;
+    animation: card-from-right var(--dur) var(--ease) backwards;
   }
   .card[data-enter='prev'] {
-    animation: card-from-above var(--dur) var(--ease) backwards;
+    animation: card-from-left var(--dur) var(--ease) backwards;
   }
-  @keyframes card-from-below {
+  @keyframes card-from-right {
     from {
       opacity: 0;
-      transform: translateY(32px);
+      transform: translateX(32px);
     }
   }
-  @keyframes card-from-above {
+  @keyframes card-from-left {
     from {
       opacity: 0;
-      transform: translateY(-32px);
+      transform: translateX(-32px);
     }
   }
 }

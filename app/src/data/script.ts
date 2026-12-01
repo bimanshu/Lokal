@@ -139,6 +139,12 @@ export const LINES = {
     en: 'No problem. Here’s the next one.',
     gu: 'કોઈ વાંધો નહીં. આ રહી આગલી નોકરી.',
   },
+  // Said once, after the first job card is read out, when there's more than one job.
+  job_nav: {
+    hi: 'दूसरी नौकरी के लिए “अगली” दबाइए, पिछली के लिए “पिछली”।',
+    en: 'Press Next for another job, or Previous to go back.',
+    gu: 'બીજી નોકરી માટે “આગલી” દબાવો, પાછલી માટે “પાછલી”.',
+  },
   jobs_none: {
     hi: 'अभी के लिए इतनी ही नौकरियाँ हैं। नई नौकरी आते ही मैं बताऊँगी।',
     hiGopal: 'अभी के लिए इतनी ही नौकरियाँ हैं। नई नौकरी आते ही मैं बताऊँगा।',

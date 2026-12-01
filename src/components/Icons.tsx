@@ -124,14 +124,6 @@ export function Pause({ className, size = 48 }: IconProps) {
   );
 }
 
-export function ChevronUp({ className, size = 48 }: IconProps) {
-  return (
-    <svg {...base(size)} className={className}>
-      <path d="M12 30l12-12 12 12" />
-    </svg>
-  );
-}
-
 /** The Saathi mark: a speech bubble with three dots, someone talking. */
 export function Mark({
   className,

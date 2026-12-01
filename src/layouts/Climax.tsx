@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Asset } from '../components/Asset';
 import { Bi, Source } from '../components/Bits';
-import { Check, ChevronUp, Clock, Mic, Pin } from '../components/Icons';
+import { Check, Clock, Mic, Pin } from '../components/Icons';
 import { PhoneFrame } from '../components/PhoneFrame';
 import { Waveform } from '../components/Waveform';
 import { assetUrl, useAudioMap } from '../lib/assets';
@@ -130,6 +130,12 @@ function JobReel({ slide, visible }: { slide: ClimaxSlide; visible: boolean }) {
         <Asset src={slide.guide.image} alt={`${slide.guide.name} presenting the job`} className="reel__guide" />
         <Waveform active={false} bars={9} className="reel__wave" />
         <span className="reel__counter">{job.counter}</span>
+        <span className="reel__next">
+          {job.next}
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </span>
       </div>
       <h3 className="reel__title">{job.title}</h3>
       <ul className="reel__badges">
@@ -159,7 +165,6 @@ function JobReel({ slide, visible }: { slide: ClimaxSlide; visible: boolean }) {
           <Bi text={job.yes} />
         </span>
       </div>
-      <ChevronUp size={36} className="reel__swipe" />
     </div>
   );
 }
