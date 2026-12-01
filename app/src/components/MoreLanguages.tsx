@@ -6,7 +6,7 @@
 // to the ones that work. Uses the settings sheet's <dialog> and styles, so it
 // opens over the phone's screen on a laptop too.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useApp } from '../lib/app'
 import { LANG_NAME, LANGS, MORE_LANGS, pick } from '../lib/i18n'
 import { Check, Close } from './Icons'
@@ -17,6 +17,9 @@ export function MoreLanguages({ open, onClose }: { open: boolean; onClose: () =>
   const lang = state.seeker.lang
   const t = (hi: string, gu: string, en: string) => pick(lang, hi, gu, en)
   const [soon, setSoon] = useState<string | null>(null)
+  // The switch, and so this sheet, can be on the page more than once (a screen and settings).
+  const uid = useId()
+  const ids = { title: `${uid}-title`, soon: `${uid}-soon`, note: `${uid}-note` }
 
   useEffect(() => {
     const d = ref.current
@@ -32,7 +35,7 @@ export function MoreLanguages({ open, onClose }: { open: boolean; onClose: () =>
     <dialog
       ref={ref}
       className="sheet langs"
-      aria-labelledby="langs-title"
+      aria-labelledby={ids.title}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose()
@@ -41,7 +44,7 @@ export function MoreLanguages({ open, onClose }: { open: boolean; onClose: () =>
       <div className="sheet__inner">
         <div className="sheet__grab" aria-hidden="true" />
         <div className="sheet__head">
-          <h2 className="sheet__title" id="langs-title" lang={lang}>
+          <h2 className="sheet__title" id={ids.title} lang={lang}>
             {t('भाषा चुनिए', 'ભાષા પસંદ કરો', 'Choose a language')}
           </h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
@@ -49,7 +52,7 @@ export function MoreLanguages({ open, onClose }: { open: boolean; onClose: () =>
           </button>
         </div>
 
-        <div className="sheet__section" role="radiogroup" aria-labelledby="langs-title">
+        <div className="sheet__section" role="radiogroup" aria-labelledby={ids.title}>
           {LANGS.map((l) => (
             <button
               key={l}
@@ -70,7 +73,7 @@ export function MoreLanguages({ open, onClose }: { open: boolean; onClose: () =>
         </div>
 
         <div className="sheet__section">
-          <p className="sheet__label" id="langs-soon" lang={lang}>
+          <p className="sheet__label" id={ids.soon} lang={lang}>
             {t('जल्द आ रही हैं', 'જલ્દી આવી રહી છે', 'Coming soon')}
           </p>
           <div className="langs__soon">
@@ -81,14 +84,14 @@ export function MoreLanguages({ open, onClose }: { open: boolean; onClose: () =>
                 className="langs__soon-opt"
                 lang={l.code}
                 dir={l.dir}
-                aria-describedby={soon === l.code ? 'langs-soon langs-note' : 'langs-soon'}
+                aria-describedby={soon === l.code ? `${ids.soon} ${ids.note}` : ids.soon}
                 onClick={() => setSoon(l.code)}
               >
                 {l.name}
               </button>
             ))}
           </div>
-          <p className="langs__note" id="langs-note" role="status" lang={lang}>
+          <p className="langs__note" id={ids.note} role="status" lang={lang}>
             {soonName &&
               t(
                 `${soonName} जल्द आएगी। तब तक हिंदी या English चुन लीजिए।`,
