@@ -16,8 +16,8 @@ export function maxStep(slide: Slide): number {
       // step 0 shows the first number, then one per step, then the kicker
       return slide.stats.length;
     case 'climax':
-      // step 0 is the empty scene, then one bubble per step, then the job card
-      return slide.lines.length + 1;
+      // step 0 is the empty scene, then one bubble per step
+      return slide.lines.length;
     case 'flow':
       return 1;
     case 'userflow':

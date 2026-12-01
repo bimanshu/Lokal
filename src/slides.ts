@@ -236,7 +236,6 @@ const deck: Deck = {
       act: 3,
       title: 'Lakshmi meets Sunita',
       guide: { name: 'Lakshmi', image: 'illustrations/lakshmi.png' },
-      micLabel: { hi: 'बोलिए', en: 'Speak' },
       lines: [
         {
           speaker: 'guide',
@@ -273,23 +272,8 @@ const deck: Deck = {
         },
         { speaker: 'person', hi: 'हाँ!', en: 'Yes!' },
       ],
-      job: {
-        title: 'Meena Tailors',
-        pay: '₹9,000 a month',
-        distance: '2 km away',
-        hours: '10 am–5 pm',
-        badges: [
-          { label: 'Verified', tone: 'leaf' },
-          { label: 'Women-run', tone: 'lakshmi' },
-        ],
-        yes: { hi: 'हाँ', en: 'Yes' },
-        no: { hi: 'ना', en: 'No' },
-        next: 'Next',
-        counter: '1 of 3',
-      },
-      jobSource: 'Sample data · not a real listing',
       notes:
-        'Everything Sunita did here, she did by speaking. She never had to read.\n\nThe job card at the end is sample data, not a real listing.',
+        'Everything Sunita did here, she did by speaking. She never had to read.',
     },
 
     {
@@ -447,7 +431,7 @@ const deck: Deck = {
       columns: [
         {
           label: 'Seekers',
-          items: ['Finish meeting their guide', '“Haan” in the first session', 'Proof of skill added'],
+          items: ['“Haan” in the first session', 'Proof of skill added'],
         },
         {
           label: 'Guardrails',
@@ -457,7 +441,7 @@ const deck: Deck = {
       ],
       support: '*First test:* 5 people, 3 screens, 5 minutes.',
       notes:
-        "Seekers: do they finish meeting their guide, do they say Haan at least once in their first session, and how many add proof of skill? The first-session Haan is the one number I'd watch.\n\nGuardrails: reports of fake or unsafe jobs, drop-off on the very first screen, and drop-off at sign in, the step that adds friction after the first Haan.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
+        "The primary metric: do they say Haan at least once in their first session? That's the one number I'd watch.\n\nAlongside it: how many add proof of skill?\n\nGuardrails: reports of fake or unsafe jobs, drop-off on the very first screen, and drop-off at sign in, the step that adds friction after the first Haan.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
     },
 
     {

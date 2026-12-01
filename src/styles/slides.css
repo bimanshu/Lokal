@@ -1018,11 +1018,12 @@
   inset: 0;
 }
 
-/* The conversation and the phone, centred as one group:
-   chat 590 + gap 50 + phone 420 = 1060px on the 1896px slide. */
+/* The conversation on its own, centred on the slide (the phone was removed on
+   1 Dec at the owner's request). */
 .chat {
   position: absolute;
-  left: 418px;
+  left: 50%;
+  translate: -50% 0;
   top: 64px;
   width: 590px;
   height: 880px;
@@ -1089,327 +1090,11 @@
   }
 }
 
-.climax__phone {
-  position: absolute;
-  left: 1058px;
-  top: 64px;
-  transition: transform 760ms var(--ease);
-}
-
-/* the reveal: the chat clears and the phone moves to the centre */
-.climax[data-final='true'] .climax__phone {
-  transform: translateX(-320px) scale(1.04);
-}
-
-.climax__source {
-  position: absolute;
-  left: var(--margin-x);
-  bottom: 96px;
-  transition: opacity 300ms var(--ease) 400ms;
-}
-
-.climax__source[data-on='false'] {
-  opacity: 0;
-}
-
-/* phone: Lakshmi talking */
-.talk {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 92px 28px 52px;
-  transition: opacity 300ms var(--ease);
-}
-
-.climax[data-final='true'] .talk {
-  opacity: 0;
-}
-
-.talk__guide {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-
-.talk__face {
-  width: 196px;
-  height: 196px;
-  background: var(--lakshmi-soft);
-  box-shadow: 0 0 0 6px var(--lakshmi);
-}
-
-.talk__name {
-  margin-top: 12px;
-  font-size: 40px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.talk__wave {
-  color: var(--lakshmi);
-}
-
-.talk__mic {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-}
-
-.talk__mic-button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--ink);
-}
-
-.talk__mic-ring {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 132px;
-  height: 132px;
-  margin-left: -66px;
-  border-radius: 50%;
-  border: 4px solid var(--accent);
-  opacity: 0;
-}
-
-.talk__mic[data-listening='true'] .talk__mic-ring {
-  animation: listen 1100ms var(--ease) 2;
-}
-
-@keyframes listen {
-  from {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.45);
-  }
-}
-
-.talk__mic-label {
-  align-items: center;
-  font-size: 30px;
-  font-weight: 700;
-}
-
-/* phone: the first job reel */
-.reel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 58px 22px 22px;
-  background: var(--card);
-  transition: opacity 360ms var(--ease) 260ms;
-}
-
-.reel[data-on='false'] {
-  opacity: 0;
-}
-
-.reel > * {
-  transition:
-    opacity 400ms var(--ease),
-    transform 400ms var(--ease);
-}
-
-.reel[data-on='false'] > * {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.reel[data-on='true'] > :nth-child(1) { transition-delay: 300ms; }
-.reel[data-on='true'] > :nth-child(2) { transition-delay: 360ms; }
-.reel[data-on='true'] > :nth-child(3) { transition-delay: 420ms; }
-.reel[data-on='true'] > :nth-child(4) { transition-delay: 480ms; }
-.reel[data-on='true'] > :nth-child(5) { transition-delay: 540ms; }
-.reel[data-on='true'] > :nth-child(6) { transition-delay: 620ms; }
-.reel[data-on='true'] > :nth-child(7) { transition-delay: 700ms; }
-
-.reel__media {
-  position: relative;
-  flex: none;
-  height: 260px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--lakshmi-soft);
-}
-
-.reel__guide {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 230px;
-  height: 236px;
-  translate: -50% 0;
-}
-
-.reel__wave {
-  position: absolute;
-  left: 18px;
-  bottom: 16px;
-  height: 30px;
-  gap: 5px;
-  color: var(--lakshmi);
-}
-
-.reel__wave span {
-  width: 6px;
-  transform: scaleY(0.35);
-}
-
-.reel__next {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 8px 10px 9px 18px;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  box-shadow: 0 3px 0 var(--line);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-  translate: 0 -50%;
-}
-
-.reel__next svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.reel__counter {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  padding: 4px 14px 6px;
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--muted);
-  font-size: 22px;
-  font-weight: 700;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.reel__title {
-  margin-top: 6px;
-  font-size: 42px;
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-}
-
-.reel__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 16px 8px;
-  border-radius: 999px;
-  font-size: 24px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.badge--leaf {
-  padding-left: 12px;
-  background: var(--leaf);
-  color: white;
-}
-
-.badge--lakshmi {
-  background: var(--lakshmi-soft);
-  color: color-mix(in oklab, var(--lakshmi) 55%, var(--ink));
-}
-
-.reel__pay {
-  font-size: 42px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.reel__facts {
-  display: grid;
-  gap: 12px;
-}
-
-.reel__facts li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 30px;
-  font-weight: 600;
-}
-
-.reel__facts svg {
-  flex: none;
-  color: var(--muted);
-}
-
-.reel__actions {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 14px;
-  margin-top: auto;
-}
-
-.reel__btn {
-  display: grid;
-  place-items: center;
-  padding: 12px 10px 14px;
-  border-radius: 26px;
-  font-size: 40px;
-  font-weight: 800;
-  text-align: center;
-}
-
-.reel__btn .bi {
-  align-items: center;
-}
-
-.reel__btn .bi__hi {
-  line-height: 1.15;
-}
-
-.reel__btn--yes {
-  background: var(--accent);
-}
-
-.reel__btn--no {
-  border: 3px solid color-mix(in oklab, var(--ink) 14%, var(--bg));
-}
-
-/* print and grid: transcript, phone with the job card */
-/* transcript 900 + gap 48 + phone 400, centred */
+/* print and grid: the whole transcript, centred */
 .transcript {
   position: absolute;
-  left: 274px;
+  left: 50%;
+  translate: -50% 0;
   top: 56px;
   width: 900px;
   height: 900px;
@@ -1447,17 +1132,6 @@
 .climax--static .bubble__en {
   font-size: var(--text-label);
   margin-top: 0;
-}
-
-.climax--static .climax__phone {
-  left: 1222px;
-  top: 64px;
-}
-
-/* print: centred under the phone */
-.climax--static .climax__source {
-  left: 1422px;
-  translate: -50% 0;
 }
 
 /* ── 10 · The flow ──────────────────────────────────────────────────────── */
@@ -2070,12 +1744,10 @@
     animation-duration: 200ms;
   }
 
-  .build[data-on='false'],
-  .reel[data-on='false'] > * {
+  .build[data-on='false'] {
     transform: none;
   }
 
-  .climax[data-final='true'] .climax__phone,
   .screens[data-focus='true'] .frame[data-highlight='true'] .frame__lift {
     transform: none;
   }
@@ -2089,7 +1761,6 @@
     transform: scaleY(calc(var(--h) * 0.7));
   }
 
-  .talk__mic[data-listening='true'] .talk__mic-ring,
   .close__guide img {
     animation: none;
   }

@@ -33,9 +33,11 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-// Cache the app, the guides' voices and the job photos for patchy data.
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => undefined)
-  })
+// The service worker is retired (public/sw.js): its offline cache made Safari
+// hang or stay silent after an update. Remove any that's still installed.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((all) => all.forEach((r) => void r.unregister()))
+    .catch(() => undefined)
 }

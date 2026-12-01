@@ -1,70 +1,34 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Asset } from '../components/Asset';
-import { Bi, Source } from '../components/Bits';
-import { Check, Clock, Mic, Pin } from '../components/Icons';
-import { PhoneFrame } from '../components/PhoneFrame';
-import { Waveform } from '../components/Waveform';
 import { assetUrl, useAudioMap } from '../lib/assets';
 import type { ChatLine, ClimaxSlide } from '../types';
 import type { LayoutProps } from './shared';
 
 /**
- * Lakshmi meets Sunita. The conversation and the phone sit together in the
- * middle of the slide. Each step adds one speech bubble; the last step clears
- * the chat and the phone moves to the centre as the first job reel.
+ * Lakshmi meets Sunita: the conversation alone, centred on the slide. Each step
+ * adds one speech bubble, and Lakshmi's clip plays if there is one. (The phone
+ * beside it, with the mic and the job card at the end, was removed on 1 Dec at
+ * the owner's request.)
  */
 export function Climax(props: LayoutProps<ClimaxSlide>) {
   return props.mode === 'static' ? <ClimaxStatic {...props} /> : <ClimaxLive {...props} />;
 }
 
 function ClimaxLive({ slide, step }: LayoutProps<ClimaxSlide>) {
-  const n = slide.lines.length;
-  const shown = Math.min(step, n);
-  const final = step > n;
-  const current: ChatLine | undefined = shown > 0 && !final ? slide.lines[shown - 1] : undefined;
+  const shown = Math.min(step, slide.lines.length);
+  const current: ChatLine | undefined = shown > 0 ? slide.lines[shown - 1] : undefined;
 
   const audioMap = useAudioMap(slide.lines.map((l) => l.audio));
-  const speaking = useGuideVoice(step, current, audioMap);
-  const listening = current?.speaker === 'person';
+  useGuideVoice(step, current, audioMap);
 
   return (
-    <div className="climax" data-final={final}>
-
-      <Chat lines={slide.lines} shown={shown} hidden={final} />
-
-      <PhoneFrame width={420} className="climax__phone">
-        <div className="talk" aria-hidden={final}>
-          <GuideHeader slide={slide} speaking={speaking} />
-          <div className="talk__mic" data-listening={listening} key={listening ? shown : 'idle'}>
-            <span className="talk__mic-ring" aria-hidden />
-            <span className="talk__mic-button">
-              <Mic size={56} />
-            </span>
-            <Bi text={slide.micLabel} className="talk__mic-label" />
-          </div>
-        </div>
-        <JobReel slide={slide} visible={final} />
-      </PhoneFrame>
-
-      <div className="climax__source" data-on={final}>
-        <Source>{slide.jobSource}</Source>
-      </div>
-    </div>
-  );
-}
-
-function GuideHeader({ slide, speaking }: { slide: ClimaxSlide; speaking: boolean }) {
-  return (
-    <div className="talk__guide">
-      <Asset src={slide.guide.image} alt={slide.guide.name} shape="circle" className="talk__face" />
-      <p className="talk__name">{slide.guide.name}</p>
-      <Waveform active={speaking} bars={18} className="talk__wave" />
+    <div className="climax">
+      <Chat lines={slide.lines} shown={shown} />
     </div>
   );
 }
 
 /** Chat column. Keeps the newest bubbles in view and fades the ones that scroll away. */
-function Chat({ lines, shown, hidden }: { lines: ChatLine[]; shown: number; hidden: boolean }) {
+function Chat({ lines, shown }: { lines: ChatLine[]; shown: number }) {
   const viewport = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const [firstKept, setFirstKept] = useState(0);
@@ -96,7 +60,7 @@ function Chat({ lines, shown, hidden }: { lines: ChatLine[]; shown: number; hidd
   }, [shown]);
 
   return (
-    <div className="chat" ref={viewport} data-hidden={hidden}>
+    <div className="chat" ref={viewport}>
       <div className="chat__stack" style={{ transform: `translateY(${-offset}px)` }}>
         {lines.slice(0, shown).map((line, i) => (
           <div
@@ -113,53 +77,6 @@ function Chat({ lines, shown, hidden }: { lines: ChatLine[]; shown: number; hidd
             <p className="bubble__en">{line.en}</p>
           </div>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function JobReel({ slide, visible }: { slide: ClimaxSlide; visible: boolean }) {
-  const { job } = slide;
-  return (
-    <div className="reel" data-on={visible} aria-hidden={!visible}>
-      <div className="reel__media">
-        <Asset src={slide.guide.image} alt={`${slide.guide.name} presenting the job`} className="reel__guide" />
-        <Waveform active={false} bars={9} className="reel__wave" />
-        <span className="reel__counter">{job.counter}</span>
-        <span className="reel__next">
-          {job.next}
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </span>
-      </div>
-      <h3 className="reel__title">{job.title}</h3>
-      <ul className="reel__badges">
-        {job.badges.map((b) => (
-          <li key={b.label} className={`badge badge--${b.tone}`}>
-            {b.tone === 'leaf' && <Check size={24} />}
-            {b.label}
-          </li>
-        ))}
-      </ul>
-      <p className="reel__pay">{job.pay}</p>
-      <ul className="reel__facts">
-        <li>
-          <Pin size={32} />
-          {job.distance}
-        </li>
-        <li>
-          <Clock size={32} />
-          {job.hours}
-        </li>
-      </ul>
-      <div className="reel__actions">
-        <span className="reel__btn reel__btn--no">
-          <Bi text={job.no} />
-        </span>
-        <span className="reel__btn reel__btn--yes">
-          <Bi text={job.yes} />
-        </span>
       </div>
     </div>
   );
@@ -202,7 +119,7 @@ function useGuideVoice(step: number, line: ChatLine | undefined, audioMap: Recor
   return speaking;
 }
 
-/** Print and grid view: the whole conversation and the job card on one page. */
+/** Print and grid view: the whole conversation on one page. */
 function ClimaxStatic({ slide }: LayoutProps<ClimaxSlide>) {
   // split the transcript into two columns of roughly equal height
   const weight = (l: ChatLine) => 60 + l.hi.length + l.en.length;
@@ -227,12 +144,6 @@ function ClimaxStatic({ slide }: LayoutProps<ClimaxSlide>) {
             ))}
           </div>
         ))}
-      </div>
-      <PhoneFrame width={400} className="climax__phone">
-        <JobReel slide={slide} visible />
-      </PhoneFrame>
-      <div className="climax__source" data-on>
-        <Source>{slide.jobSource}</Source>
       </div>
     </div>
   );

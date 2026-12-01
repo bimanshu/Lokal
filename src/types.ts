@@ -106,28 +106,10 @@ export type ChatLine = Bilingual & {
   audio?: AssetPath;
 };
 
-export type JobCard = {
-  title: string;
-  pay: string;
-  distance: string;
-  hours: string;
-  badges: { label: string; tone: 'leaf' | 'lakshmi' }[];
-  yes: Bilingual;
-  no: Bilingual;
-  /** The button on the photo that opens the next job. */
-  next: string;
-  /** Small "1 of 3" style counter at the top of the reel. */
-  counter: string;
-};
-
 export type ClimaxSlide = Base & {
   kind: 'climax';
   guide: { name: string; image: AssetPath };
-  micLabel: Bilingual;
   lines: ChatLine[];
-  job: JobCard;
-  /** Source line shown with the job card. */
-  jobSource: string;
 };
 
 export type FlowStep = {
