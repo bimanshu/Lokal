@@ -546,6 +546,31 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 ---
 
+## 16 · The language switch centred on every screen
+
+**Status:** built on 1 Dec 2026. Layout only. Screenshots in `iterations/16-centred-controls/before/` and `after/`.
+
+**Asked for by:** the owner: the buttons and the language switch should be centre-aligned, but the switch was centred on the job screens and on the left on the welcome screen. Fix any such problems across the app.
+
+**Before** (`before/`), from screenshots of all 17 screens:
+
+- **Welcome:** the switch sat on the left edge, under a centred wordmark and guides and above a full-width Start button. The line "काम ढूँढना, किसी दोस्त से बात करने जैसा।" and the fine print were left-aligned under the centred hero.
+- **Settings sheet:** the language switch and the Sound "चालू / बंद" pair hugged the left, while the guide cards and "Delete my details" spanned the width.
+- **Every other screen** already had the switch centred above the bottom bar.
+
+**Why it happened:** a CSS cascade bug, not a choice. The welcome screen already asked for the switch to be centred (iteration 10 says "On welcome, it's centred above Start"), but the shared switch style pinned it to the start edge and came later in the stylesheet, so it won.
+
+**After** (`after/`):
+
+- **The shared switch no longer pins itself to one edge.** Each place decides: centred over the bottom bar, centred on welcome.
+- **Welcome:** the switch, the line and the fine print are centred, like the hero above them.
+- **Settings:** the language switch and the Sound pair span the sheet's width, their options sharing it equally, so they line up with the guide cards and the delete button.
+- **Left as it is, on purpose:** on the "That's all for now" screen, "आपने इन नौकरियों के लिए हाँ कहा:" stays aligned with the list it labels. Speech bubbles and job details stay left-aligned for reading.
+
+**Checked:** all 17 screens at 375×812 and 320×700. The switch's centre is 0px from the screen's centre on every one, nothing scrolls sideways, and no button or switch goes off screen.
+
+---
+
 ## Out of scope for now
 
 Gaps the owner has seen and decided to leave for later, so the case study shows they were known, not missed. **The case study covers the seeker side.** Anything that happens on the employer's side or inside the platform is out of scope for now, even where the seeker side depends on it.

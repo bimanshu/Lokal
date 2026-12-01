@@ -829,8 +829,10 @@ img {
   gap: 12px;
 }
 
-.btn-row > .btn {
+.btn-row > .btn,
+.btn-row > .chip {
   flex: 1;
+  justify-content: center;
 }
 
 /* ── Dock: the bottom action area, above the safe area ────────────────── */
@@ -1225,6 +1227,7 @@ img {
   flex-direction: column;
   gap: 20px;
   padding: 26px 20px 0;
+  text-align: center;
 }
 
 .promise {
@@ -2041,6 +2044,13 @@ img {
   color: var(--text-muted);
 }
 
+/* In the settings sheet the switch spans the width, its three languages
+   sharing it equally, so it lines up with the guide cards below it. */
+.sheet__section > .lang-switch .lang-switch__opts,
+.sheet__section > .lang-switch .lang-switch__opt {
+  flex: 1;
+}
+
 /* ── Iteration 15: more languages ─────────────────────────────────────── */
 
 .langs__opt {
@@ -2114,7 +2124,6 @@ img {
    can read it. Compact and to the side, so it's on every screen without
    competing with the one main action. */
 .lang-switch {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 2px;
