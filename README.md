@@ -61,7 +61,7 @@ The type scale and page grid are in the same file. `--text-display` sets the siz
 Drop files into `public/`. Anything missing shows a soft placeholder with its filename, and a play button hides if its clip is missing.
 
 - `public/illustrations/`: `lakshmi.png` and `gopal.png` (added), `sunita.png`, `ramesh.png`, `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
-- `public/screens/`: `s01.jpg` to `s10.jpg` are real screens from the built app (seeker side, Hindi, each with an Android status bar). The employer side, `s11.png` and `s13.png`, is still a placeholder; `s12` is replaced by the avatar grid.
+- `public/screens/`: `s01.jpg` to `s10.jpg` are real screens from the built app (seeker side, Hindi, each with an Android status bar). The employer-side slide was removed, so `s11`–`s13` aren't needed.
 - `public/iterations/`: the before and after screens on slide 13, from `case-study/iterations/`
 - `public/audio/`: `lakshmi-hello.mp3`, `gopal-hello.mp3`, and `lakshmi-01.mp3` to `lakshmi-05.mp3` for Lakshmi's five lines on slide 10, in order
 

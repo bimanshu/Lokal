@@ -324,7 +324,7 @@ function FlowBox({ id, node, lit }: { id: UserFlowNodeId; node: UserFlowNode; li
 }
 
 export function UserFlow({ slide, step, mode }: LayoutProps<UserFlowSlide>) {
-  const { nodes, labels, spotlights } = slide;
+  const { nodes, labels, spotlights = [] } = slide;
   const isStatic = mode === 'static';
   // Live: each build step spotlights one new box. Print and grid: both lit, nothing dimmed.
   const spot = !isStatic && step >= 1 ? spotlights[step - 1] : undefined;
@@ -516,13 +516,16 @@ export function Screens({ slide, step }: LayoutProps<ScreensSlide>) {
 
 /** What changed after building it: each change as a before → after pair of phones. */
 export function Iterations({ slide }: LayoutProps<IterationsSlide>) {
+  // Phones get narrower as more changes share the row.
+  const n = slide.items.length;
+  const phone = n > 4 ? 136 : n === 3 ? 220 : 180;
   return (
     <div className="iterations">
       {slide.eyebrow && <Eyebrow>{slide.eyebrow}</Eyebrow>}
       <h1 className="headline rise" style={rise(0)}>
         <Rich text={slide.headline} />
       </h1>
-      <ol className="iterations__items">
+      <ol className="iterations__items" style={{ ['--n' as string]: n }}>
         {slide.items.map((it, i) => (
           <li className="iteration rise" style={rise(1 + i * 0.6)} key={it.num}>
             <p className="iteration__title">
@@ -531,7 +534,7 @@ export function Iterations({ slide }: LayoutProps<IterationsSlide>) {
             </p>
             <div className="iteration__pair">
               <figure className="iteration__shot">
-                <PhoneFrame width={180}>
+                <PhoneFrame width={phone}>
                   <Asset src={it.before} alt={`${it.title}: before`} fit="cover" shape="screen" />
                 </PhoneFrame>
                 <figcaption className="label">Before</figcaption>
@@ -540,7 +543,7 @@ export function Iterations({ slide }: LayoutProps<IterationsSlide>) {
                 →
               </span>
               <figure className="iteration__shot">
-                <PhoneFrame width={180}>
+                <PhoneFrame width={phone}>
                   <Asset src={it.after} alt={`${it.title}: after`} fit="cover" shape="screen" />
                 </PhoneFrame>
                 <figcaption className="label iteration__after">After</figcaption>

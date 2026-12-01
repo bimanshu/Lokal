@@ -207,8 +207,8 @@ export type UserFlowSlide = Base & {
     changeLoop: string;
     backToShelf: string;
   };
-  /** Build steps 1 and 2: each spotlights one new box and shows its line by the headline. */
-  spotlights: [{ node: UserFlowNodeId; line: string }, { node: UserFlowNodeId; line: string }];
+  /** Optional build steps: each spotlights one box and shows its line by the headline. */
+  spotlights?: { node: UserFlowNodeId; line: string }[];
 };
 
 export type Screen = {

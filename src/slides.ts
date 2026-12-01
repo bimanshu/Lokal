@@ -161,7 +161,6 @@ const deck: Deck = {
           'Voice beats reading',
           "Regional language alone isn't enough",
           'People trust an illustrated guide',
-          'Employers will make a job reel',
         ],
       },
       notes:
@@ -223,7 +222,7 @@ const deck: Deck = {
       ],
       chips: ['Speaks first', 'Pictures, not forms', '₹ in digits'],
       notes:
-        "The guide matches the person: the app asks gender first, so women meet Lakshmi and men meet Gopal, and anyone can switch with one tap. Both are clearly illustrated, so nobody mistakes them for a real person.\n\nWhy voice and video: a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video rather than a website or a text result in an Indian language.",
+        "The guide matches the person: the app asks gender first, so women meet Lakshmi and men meet Gopal, and anyone can switch with one tap. Both are clearly illustrated, so nobody mistakes them for a real person.\n\nWhy voice: a Kantar director told Business Standard (March 2024) that English proficiency in rural India is very low while the internet is English-heavy, and that voice searches mostly end in a video rather than a website or a text result in an Indian language.",
     },
 
     {
@@ -298,7 +297,7 @@ const deck: Deck = {
         guideOff: {
           title: 'Guide off',
           sub: 'Tap her face up top to bring her back',
-          tag: 'New · any screen',
+          tag: 'Any screen',
           dashed: true,
           avatar: 'illustrations/lakshmi.png',
         },
@@ -313,7 +312,6 @@ const deck: Deck = {
         signin: {
           title: 'Sign in or create account',
           sub: 'Phone number and a 4-digit PIN',
-          tag: 'New',
         },
         congrats: { title: 'Congratulations', sub: 'Application sent' },
         reach: { title: 'How to reach you', sub: 'WhatsApp, call or SMS' },
@@ -331,12 +329,8 @@ const deck: Deck = {
         changeLoop: 'Change places or add work',
         backToShelf: 'Back to the shelf, marked हाँ कहा',
       },
-      spotlights: [
-        { node: 'signin', line: '*Sign in* saves their details, but adds a step' },
-        { node: 'guideOff', line: '*Guide off* for people comfortable with apps' },
-      ],
       notes:
-        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work. Every Haan lands in the recruiter app as a lead who has already said yes, ready to call.\n\nTwo boxes are new since the first build. Sign in is now built in the prototype; guide off isn't yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a four-digit PIN. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, so I'd watch drop-off at that step. I first drew it with a password, then changed it to a PIN: a password is hard to make, remember and type for someone who prefers voice, and a PIN works like the UPI PIN they already use.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
+        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Next and Previous buttons move between cards, and the guide points them out the first time. Na or Report opens the next one. When the matches run out, change places or add work.\n\nThe first Haan asks them to sign in or make an account, then the application is sent. Every Haan lands in the recruiter app as a lead who has already said yes, ready to call. That matters: Lokal's own recruiter job posts aim for 10 interview lineups for every 1 joining, so most effort is lost between 'interested' and 'joined'.",
     },
 
     {
@@ -365,8 +359,15 @@ const deck: Deck = {
       kind: 'iterations',
       act: 3,
       title: 'What changed',
-      headline: 'What changed after I *built it.*',
+      headline: 'What changed, and *why.*',
       items: [
+        {
+          num: '00',
+          title: 'A guide, not a voice logo',
+          before: 'iterations/00-before.jpg',
+          after: 'iterations/00-after.jpg',
+          why: 'We trust someone we rely on, not a moving logo.',
+        },
         {
           num: '01',
           title: 'Haan is the whole application',
@@ -382,13 +383,6 @@ const deck: Deck = {
           why: 'Browse every match, then decide on one card.',
         },
         {
-          num: '07',
-          title: 'One language at a time',
-          before: 'iterations/07-before.jpg',
-          after: 'iterations/07-after.jpg',
-          why: 'Two languages at once was noise.',
-        },
-        {
           num: '08',
           title: 'Warmer, chunkier, clearer',
           before: 'iterations/08-before.jpg',
@@ -397,31 +391,39 @@ const deck: Deck = {
         },
       ],
       notes:
-        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.\n\nTwelve and fourteen are built: sign in after the first Haan, because the data has to live somewhere, even though it adds friction, with a four-digit PIN instead of a password, because a password is hard for people who prefer voice. Thirteen, turning the guide off for people comfortable with apps, is designed but not built yet.\n\nFifteen, built today, came from Lokal's own app. When I installed it in Gujarat, it asked for my location and switched to Gujarati, and I couldn't find a way back to Hindi or English, so I couldn't go on. So in Saathi, Hindi and English are always on screen as a way back, and a ⋯ beside them opens more languages, each in its own script. The others are marked coming soon for now.\n\nSeventeen: subtitles. Everything the guide says is written too, for someone who can't turn the sound up. Now the words fill from grey to black as she speaks, so you can see she's talking and where she's got to. Someone who can't hear and can't read is the case I've left for later: how to nudge them to turn the volume up.",
+        "The design moved as I worked on it. Seven of the changes over two slides, each logged with before and after screens; the after screens are the app as it is today.\n\nZero, before I built anything: the voice was going to be a logo that pulses while it talks, like a voice assistant. I changed it to an illustrated guide, Lakshmi or Gopal. When people here look for work, they lean on someone: a son, a daughter, a brother, a mother. A face you can rely on builds the trust a moving logo can't.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, and a congratulations that feels like one.",
     },
 
     {
-      kind: 'screens',
+      kind: 'iterations',
       act: 3,
-      title: 'The app: employer side',
-      headline: "The recruiter app gets *people who've already said yes.*",
-      screens: [
-        { file: 'screens/s11.png', caption: 'Make your job reel' },
+      title: 'What changed, continued',
+      headline: 'What changed, *continued.*',
+      items: [
         {
-          file: 'screens/s12.png',
-          caption: 'Pick the face of your video',
-          avatarGrid: [
-            { name: 'Lakshmi', image: 'illustrations/lakshmi.png', selected: true },
-            { name: 'Gopal', image: 'illustrations/gopal.png' },
-            { name: 'Barber', image: 'illustrations/barber.png' },
-            { name: 'Electrician', image: 'illustrations/electrician.png' },
-            { name: 'Plumber', image: 'illustrations/plumber.png' },
-          ],
+          num: '12 · 14',
+          title: 'Sign in with a PIN',
+          before: 'iterations/12-before.jpg',
+          after: 'iterations/12-after.jpg',
+          why: 'Their details need a home; a PIN, not a password.',
         },
-        { file: 'screens/s13.png', caption: 'Ready-to-call lead' },
+        {
+          num: '15',
+          title: 'A way back from any language',
+          before: 'iterations/15-before.jpg',
+          after: 'iterations/15-after.jpg',
+          why: 'Hindi and English always there; more languages behind ⋯.',
+        },
+        {
+          num: '17',
+          title: 'Her words, written as she speaks',
+          before: 'iterations/17-before.jpg',
+          after: 'iterations/17-after.jpg',
+          why: "For anyone who can't turn the sound up.",
+        },
       ],
       notes:
-        "Employers either record their own job reel, or let AI make one, fronted by an avatar they pick: Sakhis and Mitras, plus barber, electrician and plumber characters.\n\nLokal's own recruiter job posts target 10 interview lineups for every 1 joining a day, so most effort is lost between 'interested' and 'joined'. A lead who has already said Haan and given a phone number is warmer.",
+        "Twelve and fourteen came from using it. I realised everything people tell the guide had to be stored somewhere: until then it lived only in one phone's browser. So after the first Haan they now sign in or make an account, with their phone number and a four-digit PIN. It adds friction, one more step, so I'd watch drop-off there. And it's a PIN, not a password, because a password is hard to make, remember and type for someone who prefers voice. Later Haans skip it.\n\nFifteen came from Lokal's own app. When I opened it in Gujarat, it asked for my location and switched to Gujarati. I'm from Bihar; I couldn't read it, and I couldn't find a way back, so I couldn't go on. A worker from Telangana in Gujarat would hit the same wall, and might only be comfortable in Telugu. So in Saathi, Hindi and English are always on screen as a way back, and a ⋯ beside them opens more languages, each written in its own script. The others are marked coming soon for now.\n\nSeventeen: at first the guide only spoke. But someone might be somewhere they can't turn the sound up. So everything she says is also written, and the words fill from grey to black as she speaks, so you can see she's talking and where she's got to. The case I've left for later: someone who can't hear and can't read.\n\nThe rest, if asked: pick more than one skill or place, one language on screen at a time, the language switch on every screen, sticky buttons, and mic fixes after I tried it on my own phone. Thirteen, turning the guide off for people comfortable with apps, is designed but not built.",
     },
 
     {

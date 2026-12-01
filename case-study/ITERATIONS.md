@@ -8,6 +8,24 @@ The baseline is the build in commit `85c6d2c` (branch `claude/gifted-meitner-0xo
 
 ---
 
+## 00 · A guide, not a voice logo (before the build)
+
+**Status:** decided by the owner at the concept stage, before the first build. Screenshots in `iterations/00-voice-logo-to-guide/`. The "before" is recreated for the case study: the same screen today, with the guide's tile swapped for a pulsing voice logo, since the concept never had its own screens.
+
+**Before:** the voice was going to be a logo that moves while it talks, like a voice assistant: the Saathi mark (a speech bubble with three dots) pulsing with sound bars.
+
+**After:** an illustrated guide does the talking: Lakshmi (a sakhi) or Gopal (a mitra), on every screen, with her speech bubble beside her.
+
+**Why** (the owner's reasoning): when people here look for work, they lean on someone they rely on: a son, a daughter, a brother, a sister, a mother, a father. That person is the friend in the city the deck talks about. A moving logo can talk, but it doesn't feel like someone you can rely on. A face, with a name and a voice, builds the warmth and trust a logo can't, and makes the app feel like help from a person, not a machine.
+
+**What it led to:**
+
+- Gender picks the guide (Lakshmi for women, Gopal for men), and anyone can switch in one tap.
+- Both are clearly illustrated, so nobody mistakes them for a real person.
+- The deck's "To test" list keeps "People trust an illustrated guide", because this is still a guess to test with people.
+
+---
+
 ## 01 · Haan is the whole application
 
 **Status:** built on 30 Nov 2026. Screenshots in `iterations/01-haan-flow/after/`.
@@ -537,7 +555,7 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 **Where it came from:** the owner's own experience. To understand the visual and design language of Lokal's apps, the owner installed Lokal's app in Gujarat. It asked for location permission straight away; once given, the app switched to Gujarati. That was a fair guess, but the owner couldn't find a way back to Hindi or English, the languages they actually read, so they couldn't go any further in the app. A guess about someone's language, with no way out, became the point where they stopped.
 
-**The lesson:** guessing a language from location (or from the phone's settings) is fine as a starting point, but it's only a guess. Someone in Gujarat may be a migrant worker from Bihar who reads Hindi. There must always be a visible way back, and their own language must be findable even when it isn't one of the few the app speaks.
+**The lesson:** guessing a language from location (or from the phone's settings) is fine as a starting point, but it's only a guess. The owner is from Bihar and works in Gujarat. A worker from Telangana in Gujarat may be comfortable only in Telugu. Offering just the local language, because of where the phone is, leaves both of them stuck. There must always be a visible way back, and their own language must be findable even when it isn't one of the few the app speaks.
 
 **Before** (`before/`): the switch at the bottom of every screen showed हिंदी · ગુજરાતી · English. Those three were the only languages, with no sign that others might come.
 
@@ -597,7 +615,10 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 **Asked for by:** the owner, as an improvement on that: as the guide speaks, the subtitles go from grey to black, so it's clear something is being said right now, and where she's got to, like the letters being filled in.
 
-**Before** (`before/`): the whole line appeared at once in full ink, taken mid-line in these shots. Only the small speaking bars showed that she was talking.
+**Before,** in two steps:
+
+- **At the concept stage, the guide only spoke:** a speaker and sound bars, no words. `before/0-voice-only-recreated.jpg` recreates that moment on the shelf for the case study. Subtitles came in for people who can't turn the sound up (see Why).
+- **In the first build** (`before/`, the other shots), the whole line appeared at once in full ink, shown mid-line here. Only the small speaking bars showed that she was talking.
 
 **After** (`after/`):
 

@@ -105,6 +105,15 @@ Rounds of work so far (see `git log`):
    - **Slide 16, metrics:** Guardrails gained "Drop-off at sign in".
    - The deck is now 17 slides; every slide after 11 moved up by one. `npm run build` and `npm run check` pass, and slides 11, 12 (all steps) and 16 fit at 1920×1080 and 1280×720.
    - **Later on 1 Dec:** slide 11, "Every “Haan” becomes a *warm lead.*" (the two-lane `flow` slide), was removed at the owner's request; the user-flow slide is enough. Its point, that every Haan reaches the recruiter app as a ready-to-call lead, is now in the user-flow slide's notes. The deck is 16 slides; the `flow` layout code is still there, unused.
+   - **"What changed" is now two slides,** with the "after" screens retaken from today's app (images in `public/iterations/`). 07 (one language at a time) was taken off.
+     - **Slide 13, "What changed, and *why.*"** (was "What changed after I built it."): 00 (a guide, not a voice logo, from the concept stage), 01, 04 · 09 and 08.
+     - **Slide 14, "What changed, *continued.*"** (new): 12 · 14 (sign in with a PIN), 15 (a way back from any language) and 17 (her words, written as she speaks; the "before" is the guide's voice alone, recreated).
+     - **Layout:** phones are 180px for four items and 220px for three, on rows shared across the items, centred under the headline. The deck is 17 slides again.
+   - **Later still on 1 Dec, at the owner's request:**
+     - **The employer-side slide is gone** ("The recruiter app gets people who've already said yes": job reel, avatar picker, lead). The owner has dropped the video idea. Its point about Lokal's 10 interview lineups per joining is now in the user-flow notes.
+     - **Slide 7's "To test" chip "Employers will make a job reel"** is removed, and slide 9's note starts "Why voice:" instead of "Why voice and video:".
+     - **The user-flow slide has no build steps any more.** The sign-in and guide-off spotlights and their pills are gone, and so are the "New" tags; guide off keeps "Any screen". The owner won't talk about them there. `spotlights` is now optional in the `userflow` type.
+     - The deck is 16 slides.
    - **Slide 10 has no illustration of Sunita any more,** at the owner's request: the conversation and the phone are centred as one group, and at the last step the phone moves to the exact centre as the job card. Print centres the transcript and the job card the same way. `sunita-with-phone.png` is no longer needed. The slide's voice is unchanged (no clips yet); the owner chose to leave it for now.
 
 ---
@@ -404,7 +413,7 @@ Drop the files into `public/`. Anything missing shows a soft placeholder with it
 
 - **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita.png`, `ramesh.png`, `sunita-with-phone.png` (no longer used: slide 10 dropped it on 1 Dec), `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
   - **Done:** `lakshmi.png` and `gopal.png` (v16). They were cut from the owner's side-by-side namaste image: transparent background, edge pixels recoloured to the outline navy (#1F1446) so there's no white halo on coloured tiles, the enclosed white gaps (by Lakshmi's neck, the earrings) cleared, and the dark ground line under both figures cropped off so the busts sit flat on a tile or step. Each is 584×~834 px. To replace them, drop new PNGs with the same names; transparent busts cut flat at the bottom work best.
-- **`public/screens/`:** `s01.jpg`–`s10.jpg` (seeker, real screens from the built app since v18), `s11.png` and `s13.png` (employer, still placeholders). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
+- **`public/screens/`:** `s01.jpg`–`s10.jpg` (seeker, real screens from the built app since v18), `s11.png` and `s13.png` (employer; no longer needed, as the employer slide was removed on 1 Dec). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
 - **`public/audio/`** (made in ElevenLabs): `lakshmi-hello.mp3` and `gopal-hello.mp3` (slide 9), and `lakshmi-01.mp3`–`lakshmi-05.mp3` (slide 10)
 
 How detection works:

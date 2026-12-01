@@ -69,7 +69,7 @@ function parts(s: Slide): Parts {
     case 'userflow':
       return {
         headline: s.headline,
-        support: s.spotlights.map((x) => x.line),
+        support: (s.spotlights ?? []).map((x) => x.line),
         items: [
           ...Object.values(s.nodes).map((n) => [n.kicker ?? '', n.title, n.sub ?? ''].join(' ')),
           ...Object.values(s.labels),

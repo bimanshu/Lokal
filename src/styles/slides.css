@@ -2099,17 +2099,17 @@
 
 .iterations {
   flex: 1;
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
 }
 
+/* centred in the space under the headline */
 .iterations__items {
-  margin: 56px 0 0;
+  margin: auto 0;
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
   gap: var(--gutter);
   align-self: end;
 }
@@ -2118,6 +2118,23 @@
   display: grid;
   align-content: start;
   gap: 20px;
+}
+
+/* Title, phones and caption share rows across the items, so a title that
+   wraps to two lines doesn't push its phones below the others. */
+@supports (grid-template-rows: subgrid) {
+  .iterations__items {
+    grid-template-rows: repeat(3, auto);
+    row-gap: 20px;
+  }
+  .iteration {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: stretch;
+  }
+  .iteration__title {
+    align-self: end;
+  }
 }
 
 .iteration__title {
@@ -2133,7 +2150,7 @@
 .iteration__pair {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .iteration__shot {
