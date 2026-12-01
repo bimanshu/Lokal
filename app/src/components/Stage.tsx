@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { GuideId } from '../data/script'
 import { replay, useVoice } from '../lib/voice'
 import { Speaker } from './Icons'
+import { Spoken } from './Spoken'
 
 export const GUIDE_NAME = {
   lakshmi: { hi: 'लक्ष्मी', gu: 'લક્ષ્મી', en: 'Lakshmi' },
@@ -58,7 +59,7 @@ export function Bubble() {
         {caption ? (
           <>
             <p className="bubble__hi" lang={caption.lang}>
-              {caption.text}
+              <Spoken text={caption.text} src={speaking ? caption.audio : null} />
               {speaking && (
                 <span className="speaking-bars" aria-hidden="true">
                   <span />

@@ -2,7 +2,7 @@
 // first tap has unlocked it, later lines play without another tap on Android
 // and iOS. The line being spoken is also the caption on screen (rule 2).
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { Said } from '../data/script'
 
 type State = {
@@ -101,6 +101,36 @@ export function useVoice(): State {
     () => state,
     () => state,
   )
+}
+
+/**
+ * How far through a line the voice is, 0 to 1, for the subtitles' fill
+ * (iteration 17). Follows the shared <audio> on every animation frame while
+ * `src` is the one playing; null whenever it isn't, so the caller shows the
+ * whole line as said.
+ */
+export function useLineProgress(src: string | null): number | null {
+  const [progress, setProgress] = useState<number | null>(null)
+  useEffect(() => {
+    if (!src || !audio) {
+      setProgress(null)
+      return
+    }
+    let raf = 0
+    const tick = () => {
+      // This line is loaded and hasn't ended or failed (a line with no recording
+      // yet fails at once, and must never be left grey).
+      const live = decodeURI(audio.src).endsWith(src) && !audio.ended && !audio.error
+      const d = audio.duration
+      const p = !live ? null : d > 0 && Number.isFinite(d) ? Math.min(1, audio.currentTime / d) : 0
+      // Two decimals is plenty, and saves a render on most frames.
+      setProgress((old) => (p === null ? null : old !== null && Math.abs(old - p) < 0.01 ? old : p))
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [src])
+  return src ? progress : null
 }
 
 /** Warm the cache for a guide's lines so they play at once on patchy data. */

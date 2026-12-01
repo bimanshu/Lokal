@@ -32,6 +32,7 @@ import {
   VerifiedSeal,
 } from '../components/Icons'
 import { Picture } from '../components/Pictures'
+import { Spoken } from '../components/Spoken'
 import { Stage } from '../components/Stage'
 import { jobWords } from '../data/jobs-gu'
 import { PHOTO_FOCUS, jobAudio, type Job } from '../data/jobs'
@@ -289,7 +290,11 @@ export function CardScreen() {
             <img src={`/illustrations/${guide}.webp`} alt="" width={420} height={600} />
           </span>
           <span className="mini-bubble__text" lang={leadCaption?.lang ?? lang}>
-            {leadCaption ? leadCaption.text : t('आपके लिए नौकरियाँ', 'તમારા માટે નોકરીઓ', 'Jobs for you')}
+            {leadCaption ? (
+              <Spoken text={leadCaption.text} src={voice.speaking ? leadCaption.audio : null} />
+            ) : (
+              t('आपके लिए नौकरियाँ', 'તમારા માટે નોકરીઓ', 'Jobs for you')
+            )}
           </span>
         </div>
         <button type="button" className="icon-btn" onClick={openMenu} aria-label="Your details and settings">
@@ -426,7 +431,7 @@ function JobCard({
         )}
         {subtitles && (
           <p className="reel__say" lang={lang}>
-            {w.say}
+            <Spoken text={w.say} src={voice.speaking ? jobAudio(job.id, guide, lang) : null} />
           </p>
         )}
         <div className="reel__controls">

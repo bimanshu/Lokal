@@ -589,9 +589,46 @@ They stay signed in on their own phone, so later Haans skip step 2.
 
 ---
 
+## 17 · Subtitles fill in as the guide speaks
+
+**Status:** built on 1 Dec 2026. Screenshots in `iterations/17-subtitles-fill/before/` and `after/`.
+
+**Why there are subtitles at all** (the owner's reasoning): someone may be somewhere they can't turn the sound up, or can't hear the guide over the noise around them. So everything the guide says is also written: in her speech bubble on every screen, and as subtitles over the photo while she reads out a job. People who can't listen can at least read.
+
+**Asked for by:** the owner, as an improvement on that: as the guide speaks, the subtitles go from grey to black, so it's clear something is being said right now, and where she's got to, like the letters being filled in.
+
+**Before** (`before/`): the whole line appeared at once in full ink, taken mid-line in these shots. Only the small speaking bars showed that she was talking.
+
+**After** (`after/`):
+
+- **Each word turns from grey to full ink as she reaches it,** in her speech bubble on every screen, in the job photo's subtitles (dim white to white), and in the small bubble on the job card.
+- **It follows the recording:** its progress through the line, with each word's share of the time taken from its length. It's an approximation, not word-by-word timing, but close enough to read along with.
+- **Whole words, never letters.** A Hindi or Gujarati word is never split, so its letters always join up correctly.
+- **The grey is still readable** (#757575, 4.6:1 on white), so nobody has to wait for her to read on.
+- **No sound, no grey.** When the sound is off, when a line has no recording yet (all the Gujarati, and the newest lines), or once a line has finished, every word shows in full ink. Turning the sound off mid-line fills the rest at once.
+- **Screen readers hear each line once.** The words are the same on every frame; only their colour changes.
+
+**Checked:** in the running app, a Hindi line goes from 3 of 4 words grey at 0.6 seconds to 1 at 1.8 seconds, and none after it ends. Halfway through the shelf's opening line, 16 of 20 words were grey; muting from settings made all 20 ink at once. Gujarati lines, with no recordings, were never grey.
+
+---
+
 ## Out of scope for now
 
 Gaps the owner has seen and decided to leave for later, so the case study shows they were known, not missed. **The case study covers the seeker side.** Anything that happens on the employer's side or inside the platform is out of scope for now, even where the seeker side depends on it.
+
+### Someone who can't hear and can't read
+
+**Status:** out of scope for now, decided by the owner on 1 Dec 2026.
+
+**The gap:** subtitles (17) cover someone who can read but can't hear the guide. Someone who can't read and whose sound is off, or too low to hear, gets neither. Nothing nudges them to turn the volume up.
+
+**Why not now:** it needs a way to notice the problem, such as the phone's volume being at zero, a muted tab, or no answer after the guide has spoken. Then it needs a nudge that works without reading, such as a picture of a speaker getting louder or a vibration. Both need testing with people. And a web page can't read the phone's volume at all, so part of it may need an installed app.
+
+**To work out later:**
+
+- **How to tell they can't hear:** sound turned off in settings, several screens with no answer, or, in an installed app, the phone's volume at zero.
+- **A nudge without words:** an animated speaker turning up, maybe with a short vibration.
+- **Not nagging:** someone who can read and chose silence (17) shouldn't be asked again and again.
 
 ### Age verification
 

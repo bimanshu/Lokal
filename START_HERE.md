@@ -34,6 +34,7 @@ This repo holds the interview deck (repo root), the working prototype of the see
   - 15 (1 Dec): a ⋯ at the end of the language switch opens more languages, each in its own script; the ones beyond हिंदी, ગુજરાતી and English are a demo marked "coming soon". Hindi and English stay in view on every screen as a way back.
   - On a laptop, the app shows inside an Android phone frame, for presenting. On a phone it's full screen.
 - **Built 1 Dec:** 12 and 14, sign in or create an account after the first Haan, with a phone number and a 4-digit PIN (`app/src/screens/SignIn.tsx`; accounts stay in the browser, as there's no server yet).
+- **Built 1 Dec:** 17, subtitles fill from grey to black as the guide speaks (`app/src/components/Spoken.tsx`).
 - **Planned, not built:** 02 (the guide says the person's name aloud), 06 (change any detail later from settings) and 13 (turn the guide off, and back on from her face in the top bar). 12–14 are on the deck's user-flow slide (12).
 - **Next, in order:**
   1. The owner tries the live app on their phone in Safari or Chrome, and reports the mic and narration.

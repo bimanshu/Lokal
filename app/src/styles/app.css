@@ -33,6 +33,7 @@
   --text-muted: var(--c-muted); /* 5.9:1 on white */
   --text-on-tint: #545454; /* 6.1:1 on the guide tiles */
   --icon-muted: #777777; /* 4.5:1 on white */
+  --text-unsaid: #757575; /* 4.6:1 on white: subtitle words not yet spoken (iteration 17) */
   --line: #e5e5e5; /* edges and lips of cards and quiet buttons; decorative */
   --line-control: #8a8a8a; /* text-input edges, 3.4:1 on white */
   --action: var(--c-yellow); /* Haan, Speak, Continue */
@@ -2168,6 +2169,29 @@ img {
   }
   .pin-pad__key {
     min-height: 50px;
+  }
+}
+
+/* ── Iteration 17: subtitles fill in as the guide speaks ─────────────── */
+
+/* Words not yet said are grey, and turn to full ink as she reaches them.
+   The grey still reads at 4.5:1 on white, so nobody has to wait to read on. */
+.said {
+  transition: color 160ms ease-out;
+}
+
+.said[data-said='false'] {
+  color: var(--text-unsaid);
+}
+
+/* On the job photo the subtitles are white, so the unsaid words are dimmer white */
+.reel__say .said[data-said='false'] {
+  color: oklch(1 0 0 / 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .said {
+    transition: none;
   }
 }
 
