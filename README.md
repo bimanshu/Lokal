@@ -32,7 +32,7 @@ npm run dev
 | `Home` / `End` | First / last slide |
 | Click or tap | Left third of the slide goes back; anywhere else goes forward |
 
-Every slide has its own URL: `#/4` is slide 4, and `#/10/3` is slide 10 at build step 3.
+Every slide has its own URL: `#/4` is slide 4, and `#/3/2` is slide 3 at build step 2.
 
 ## Edit the words
 
@@ -69,12 +69,12 @@ To change any filename, edit its path in `src/slides.ts`.
 
 ## Save as PDF
 
-Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown; slide 10 shows the whole conversation next to the job card. Slides 6 and 7 are the same slide, with the answers blurred and then in focus, so both versions are in the PDF.
+Open the deck in Chrome, press `Ctrl+P` (or `Cmd+P`) and choose **Save as PDF**. The page size is already set to 1920×1080. You get one page per slide with every build step shown. Slides 6 and 7 are the same slide, with the answers blurred and then in focus, so both versions are in the PDF.
 
 ## Where things are
 
 - `src/slides.ts`: all copy and notes
 - `src/types.ts`: the shape of each slide
-- `src/layouts/`: one component per slide layout (`Climax.tsx` is slide 10)
+- `src/layouts/`: one component per slide layout (`Climax.tsx` is unused since 1 Dec, when the conversation slide was removed)
 - `src/components/`: phone frame, placeholders, play button, waveform, icons
 - `src/styles/`: tokens, app chrome and print, slide layouts

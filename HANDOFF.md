@@ -126,6 +126,8 @@ Rounds of work so far (see `git log`):
      - **Slide 10 has no phone any more.** The conversation between Lakshmi and Sunita stands alone, centred, one bubble per step (9 steps; the last one was the job card). Print shows the whole transcript centred. The job card, mic, source line, the `job`/`micLabel`/`jobSource` fields and the `JobCard` type are gone; `Waveform.tsx` is now unused.
      - **Slide 3's 63% now says who it's about:** "of interstate migrant workers in South India found work through friends or relatives" (it said "of migrant workers"). The figure was checked against the survey's write-ups, and the note has the answer if someone asks about it.
      - **The user-flow note no longer mentions the recruiter app** or Lokal's 10 interview lineups per joining, since the recruiter side is out of the talk.
+     - **Slide 10, Lakshmi meets Sunita, is gone.** The owner doesn't want to show the conversation in the interview, so the deck is 15 slides: 9 The approach, then 10 The user flow, 11 App screens, 12–13 What changed, 14 How we'll know, 15 Thank you. Its layout (`Climax.tsx`, the `climax` kind) and recordings (`lakshmi-01…05.mp3`) are still in the code, unused, so it can come back by restoring the slide object in `slides.ts`.
+     - **The user-flow headline is "User *flow*"** (was "From hello to *Haan.*").
      - **"What I'm still guessing" now comes before "What I'm solving"**, at the owner's request: 4 Who, 5 Still guessing, 6–7 Solving (blurred, then revealed), 8 What they need. The dated bullets above keep the numbers of their day, so their slides 5–6 are now 6–7 and their slide 7 is now 5. No note needed changing: the guessing note stands on its own, and the solving notes still lead to the guides.
      - **Sunita and Ramesh have illustrations** (slides 4 and 8). No art had been supplied, so at the owner's request Claude drew them in SVG, in the guides' sticker style and palette (14 px indigo outline, flat fills, the same eyes). Sunita: green cotton saree with a pink border, plait, arms at her sides. The brief said mustard, but her tile on slide 4 is the brand yellow and mustard vanished on it. Ramesh: deep-brown skin, short hair, teal t-shirt, backpack straps, a budget phone in his hand. The sources and a render script are in `tools/illustrations/`; the PNGs are 1168×1670 (2x). On slide 8 the 64 px avatars are cropped to head and shoulders, on the same colour as that person's slide 4 tile.
    - **Slide 10 has no illustration of Sunita any more,** at the owner's request: the conversation and the phone are centred as one group, and at the last step the phone moves to the exact centre as the job card. Print centres the transcript and the job card the same way. `sunita-with-phone.png` is no longer needed. The slide's voice is unchanged (no clips yet); the owner chose to leave it for now.
@@ -145,7 +147,7 @@ Rounds of work so far (see `git log`):
 - **Story:** three acts.
   - Act 1, the world: cover, why, proof, who.
   - Act 2, the problem I picked: what I'm still guessing, what I'm solving, what they need.
-  - Act 3, the answer: approach, the climax where Lakshmi meets Sunita, flow, app screens, metrics, close.
+  - Act 3, the answer: approach, user flow, app screens, what changed, metrics, close. (The climax, Lakshmi meets Sunita, was removed on 1 Dec.)
 - **Hard rules that still apply:**
   - Never say "illiterate"; say "low literacy" or "prefers voice".
   - Never invent numbers or real quotes.
@@ -319,11 +321,11 @@ Headlines are shown with their `*emphasis*` markers.
 | 7 | What I'm solving, answers revealed (dark) | The same slide (one `solving` object in `slides.ts`, used twice). Slide 6 has `answers: 'blurred'`: the answers are blurred (14 px) so the presenter can talk through the problems first. Slide 7 has `answers: 'reveal'`: nothing re-enters, and the answers come into focus one row after another. The PDF has both pages. | none (the reveal is the next slide) |
 | 8 | What they need | "User stories" label; four story cards with avatar, name label and two-tone quote | none |
 | 9 | The approach | Left: "Voice first. / Text second. / *A friend, always.*" and outline pills SPEAKS FIRST · PICTURES, NOT FORMS · ₹ IN DIGITS. Right: Lakshmi (orange tile) and Gopal (purple tile), each with a play button that appears only if the clip exists | none |
-| 10 | Climax: Lakshmi meets Sunita | Sunita at about 45% width on the left, a chat column in the middle, a phone on the right with Lakshmi's face, waveform and yellow mic. Each step adds a bubble (Hindi 48 px, English 24 px). The last step clears the chat and the phone steps forward as the Meena Tailors job reel. | 0: empty scene; 1–9: bubbles; 10: job card |
-| 11 | The flow | "Every "Haan" becomes a *warm lead.*"; employer lane (Make a job reel · Ready-to-call lead · Book a slot) over the seeker lane (Meet your guide · About you · Job reels · Haan · Voice intro · How to reach you · Interview invite); the Haan node in yellow showing हाँ / Yes; grey hand-off arrows from the reel down to Job reels and from Book a slot down to Interview invite | 0: lanes and grey hand-offs; 1: orange arrow from Voice intro up to the lead, which highlights |
-| 12 | App: seeker side | "Built to be *heard* and read."; grid of 10 phone frames `s01`–`s10` with numbered captions, in the concept doc's order | none (the owner asked for no highlight on 1 Dec) |
-| 13 | App: employer side | "The recruiter app gets *people who've already said yes.*"; three frames: `s11`, an avatar picker grid, `s13` | none |
-| 14 | How we'll know (dark) | Three columns (Seekers, Employers, Guardrails in yellow) of hairline metric rows; outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
+| 10 | The user flow | "User *flow*" (was "From hello to *Haan.*"); the whole seeker flow in three stages (Meet your guide · Find a job · Say Haan): Welcome, Gender, Pick a guide, Name and age, Under 18, Work and places, Job shelf, Job card, That's all for now, Sign in or create account, Congratulations, How to reach you, Proof of skill (dashed), plus a dashed "Guide off" box for any screen; the Haan node in yellow, हाँ / Haan | none |
+| 11 | App: seeker side | "Built to be *heard* and read."; grid of 10 phone frames `s01`–`s10` with numbered captions, in the concept doc's order | none (the owner asked for no highlight on 1 Dec) |
+| 12 | What changed | "What changed, and *why.*"; four iterations, before and after, each with one line on why: 00 A guide, not a voice logo · 01 Haan is the whole application · 04 · 09 A shelf of photo cards · 08 Warmer, chunkier, clearer | none |
+| 13 | What changed, continued | "What changed, *continued.*"; four more: 12 · 14 Sign in with a PIN · 13 Turn the guide off · 15 A way back from any language · 17 Her words, written as she speaks | none |
+| 14 | How we'll know (dark) | Two columns: Seekers (“Haan” in the first session, the primary metric, on top · Proof of skill added) and Guardrails in yellow (fake or unsafe job reports · drop-off on the first screen · drop-off at sign in); outline pill "*First test:* 5 people, 3 screens, 5 minutes." | none |
 | 15 | Thank you | "धन्यवाद" / gradient "Thank you"; contact rows; stepped colour blocks with Lakshmi and Gopal on them; disclaimer pill. No footer. | none |
 
 ### The why story and the proof slide (slides 2–3)
@@ -470,7 +472,7 @@ How the pieces work:
 - **Stage:** a 1920×1080 `.stage`, scaled with `transform` to fit the window. Layouts use fixed stage pixels, so text wraps the same at every window size.
 - **Build steps:** `maxStep(slide)` gives each slide's last step. Elements wrapped in `<Build step at>` show from that step onward.
 - **Static mode:** used by print and the grid. It renders every slide at its last step and turns off all animation (`.slide[data-mode='static']`).
-- **Print:** a hidden `.print-deck` always renders all 16 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
+- **Print:** a hidden `.print-deck` always renders all 15 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
 
 ---
 

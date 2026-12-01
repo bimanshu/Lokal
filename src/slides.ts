@@ -232,55 +232,10 @@ const deck: Deck = {
     },
 
     {
-      kind: 'climax',
-      act: 3,
-      title: 'Lakshmi meets Sunita',
-      guide: { name: 'Lakshmi', image: 'illustrations/lakshmi.png' },
-      lines: [
-        {
-          speaker: 'guide',
-          hi: 'नमस्ते! मैं लक्ष्मी हूँ।',
-          en: "Namaste! I'm Lakshmi.",
-          audio: 'audio/lakshmi-01.mp3',
-        },
-        {
-          speaker: 'guide',
-          hi: 'मैं आपकी अगली नौकरी ढूँढने में आपकी मदद करने वाली हूँ। क्या मैं आपका नाम जान सकती हूँ?',
-          en: "I'm here to help you find your next job. May I know your name?",
-          audio: 'audio/lakshmi-02.mp3',
-        },
-        { speaker: 'person', hi: 'मेरा नाम सुनीता है।', en: 'My name is Sunita.' },
-        {
-          speaker: 'guide',
-          hi: 'सुनीता जी, आप कौन-सा काम जानती हैं?',
-          en: 'Sunita ji, what work do you know?',
-          audio: 'audio/lakshmi-03.mp3',
-        },
-        { speaker: 'person', hi: 'सिलाई का काम।', en: 'Tailoring.' },
-        {
-          speaker: 'guide',
-          hi: 'बहुत बढ़िया! आप घर से कितनी दूर तक जा सकती हैं?',
-          en: 'Lovely! How far from home can you go?',
-          audio: 'audio/lakshmi-04.mp3',
-        },
-        { speaker: 'person', hi: 'पाँच किलोमीटर तक।', en: 'Up to five kilometres.' },
-        {
-          speaker: 'guide',
-          hi: 'मुझे आपके घर के पास सिलाई की तीन नौकरियाँ मिली हैं। देखें?',
-          en: 'I found three tailoring jobs near your home. Shall we look?',
-          audio: 'audio/lakshmi-05.mp3',
-        },
-        { speaker: 'person', hi: 'हाँ!', en: 'Yes!' },
-      ],
-      notes:
-        'Everything Sunita did here, she did by speaking. She never had to read.',
-    },
-
-    {
       kind: 'userflow',
       act: 3,
       title: 'The user flow',
-      headline: 'From hello to *Haan.*',
+      headline: 'User *flow*',
       stages: ['Meet your guide', 'Find a job', 'Say Haan'],
       nodes: {
         welcome: { title: 'Welcome', sub: 'Start, or carry on' },
