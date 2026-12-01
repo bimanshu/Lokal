@@ -1579,7 +1579,256 @@
   stroke-width: 6;
 }
 
-/* ── 11 & 12 · App screens ─────────────────────────────────────────────── */
+/* ── 12 · The user flow ────────────────────────────────────────────────── */
+
+.uflow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* the slide's bottom padding is sized for text; the diagram may use some of it */
+  margin-bottom: -16px;
+}
+
+.uflow__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter);
+}
+
+.uflow__head .headline {
+  font-size: 96px;
+}
+
+/* the line for each build step, by the headline; only one shows at a time */
+.uflow__callouts {
+  display: grid;
+  justify-items: end;
+}
+
+.uflow__callout {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.uf {
+  position: relative;
+  margin-top: auto;
+}
+
+.uf-stage {
+  position: absolute;
+  top: 0;
+  display: flex;
+  gap: 14px;
+  width: 556px;
+  padding-top: 14px;
+  border-top: var(--hair) solid var(--rule);
+  color: var(--fg);
+}
+
+.uf-stage .num {
+  font-weight: 500;
+}
+
+.uf-edges {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.uf-edge {
+  transition: opacity var(--dur) var(--ease);
+}
+
+.uf-edge__line,
+.uf-edge__head {
+  fill: none;
+  stroke: var(--fg-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uf-edge--loop .uf-edge__line {
+  stroke-dasharray: 2 9;
+}
+
+/* the Haan's own path, in the colour of the deck's key hand-off */
+.uf-edge--haan :is(.uf-edge__line, .uf-edge__head) {
+  stroke: var(--orange);
+  stroke-width: 4;
+}
+
+.uf-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 18px 14px;
+  border: var(--hair) solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface);
+  transition:
+    opacity var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.uf-node[data-dashed='true'] {
+  border: 2px dashed color-mix(in oklab, var(--fg) 30%, var(--page));
+  background: transparent;
+}
+
+/* a new box, in the spotlight */
+.uf-node[data-lit='true'] {
+  border: 3px solid var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 10px 30px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+.uf-node__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.uf-node__title {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.uf-node__sub {
+  color: var(--fg-muted);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.uf-node__kicker {
+  color: var(--fg-muted);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.uf-node__tag {
+  position: absolute;
+  top: -13px;
+  inset-inline-end: 14px;
+  padding: 4px 10px 3px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--page);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.uf-node__avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--lakshmi-soft);
+  box-shadow: 0 0 0 2px var(--lakshmi);
+  overflow: hidden;
+}
+
+.uf-node__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: 50% 8%;
+  transform: scale(1.5);
+  transform-origin: 50% 0;
+}
+
+/* which of the four "about you" questions a box covers */
+.uf-node__progress {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: flex;
+  gap: 4px;
+}
+
+.uf-node__progress i {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+
+.uf-node__progress i[data-on='true'] {
+  background: var(--fg);
+}
+
+.uf-guide {
+  font-weight: 600;
+}
+
+.uf-guide--lakshmi {
+  color: var(--lakshmi);
+}
+
+.uf-guide--gopal {
+  color: var(--gopal);
+}
+
+.uf-haan {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 18px 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--page);
+  font-size: 20px;
+  font-weight: 600;
+  translate: -50% -50%;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.uf-haan [lang='hi'] {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.uf-label {
+  position: absolute;
+  color: var(--fg-muted);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.uf-label[data-wrap='true'] {
+  white-space: normal;
+}
+
+/* spotlight: everything but the new box (and, for sign in, the Haan's path) steps back */
+.uflow:not([data-spot='none']) :is(.uf-node[data-lit='false'], .uf-stage),
+.uflow:not([data-spot='none']) :is(.uf-edge, .uf-haan, .uf-label):not([data-group='signin']),
+.uflow[data-spot='guideOff'] :is(.uf-edge, .uf-haan, .uf-label) {
+  opacity: 0.25;
+}
+
+/* ── 13 & 15 · App screens ─────────────────────────────────────────────── */
 
 .screens {
   flex: 1;

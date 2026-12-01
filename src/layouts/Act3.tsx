@@ -14,6 +14,9 @@ import type {
   MetricsSlide,
   Screen,
   ScreensSlide,
+  UserFlowNode,
+  UserFlowNodeId,
+  UserFlowSlide,
 } from '../types';
 import type { LayoutProps } from './shared';
 
@@ -142,6 +145,317 @@ export function Flow({ slide, step }: LayoutProps<FlowSlide>) {
             ))}
           </ol>
         </section>
+      </div>
+    </div>
+  );
+}
+
+// ── The user flow ──────────────────────────────────────────────────────────
+// A fixed diagram in stage pixels (the stage never changes size), so every box
+// has a set place and the arrows are drawn between known edges. Words come from
+// slides.ts; only the geometry lives here.
+
+type Pt = [number, number];
+type Box = { x: number; y: number; w: number };
+
+const UF = { w: 1752, h: 704, rowH: 108, topRail: 60, bottomRail: 668, rightRail: 1740 };
+const ROWS = [84, 232, 380, 528];
+const COL = {
+  meet: { x: 0, w: 310 },
+  meetSide: { x: 354, w: 202 },
+  find: { x: 598, w: 300 },
+  haan: { x: 1196, w: 360 },
+};
+const STAGE_X = [0, 598, 1196];
+
+const BOXES: Record<UserFlowNodeId, Box> = {
+  welcome: { ...COL.meet, y: ROWS[0] },
+  guideOff: { ...COL.meetSide, y: ROWS[0] },
+  gender: { ...COL.meet, y: ROWS[1] },
+  pickGuide: { ...COL.meetSide, y: ROWS[1] },
+  nameAge: { ...COL.meet, y: ROWS[2] },
+  under18: { ...COL.meetSide, y: ROWS[2] },
+  workPlaces: { ...COL.meet, y: ROWS[3] },
+  shelf: { ...COL.find, y: ROWS[0] },
+  card: { ...COL.find, y: ROWS[1] },
+  end: { ...COL.find, y: ROWS[2] },
+  signin: { ...COL.haan, y: ROWS[0] },
+  congrats: { ...COL.haan, y: ROWS[1] },
+  reach: { ...COL.haan, y: ROWS[2] },
+  proof: { ...COL.haan, y: ROWS[3] },
+};
+
+const cx = (id: UserFlowNodeId) => BOXES[id].x + BOXES[id].w / 2;
+const cy = (id: UserFlowNodeId) => BOXES[id].y + UF.rowH / 2;
+const left = (id: UserFlowNodeId) => BOXES[id].x;
+const right = (id: UserFlowNodeId) => BOXES[id].x + BOXES[id].w;
+const top = (id: UserFlowNodeId) => BOXES[id].y;
+const bottom = (id: UserFlowNodeId) => BOXES[id].y + UF.rowH;
+
+/** A path through right-angle turns, with each corner rounded. */
+function route(pts: Pt[], r = 14): string {
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[i + 1];
+    const d1 = Math.hypot(x1 - x0, y1 - y0);
+    const d2 = Math.hypot(x2 - x1, y2 - y1);
+    const rr = Math.min(r, d1 / 2, d2 / 2);
+    const a: Pt = [x1 - ((x1 - x0) / d1) * rr, y1 - ((y1 - y0) / d1) * rr];
+    const b: Pt = [x1 + ((x2 - x1) / d2) * rr, y1 + ((y2 - y1) / d2) * rr];
+    d += ` L${a[0]} ${a[1]} Q${x1} ${y1} ${b[0]} ${b[1]}`;
+  }
+  const end = pts[pts.length - 1];
+  return `${d} L${end[0]} ${end[1]}`;
+}
+
+/** An open chevron at the end of the last segment. */
+function arrowHead(from: Pt, to: Pt, size = 11): string {
+  const len = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const [ux, uy] = [(to[0] - from[0]) / len, (to[1] - from[1]) / len];
+  const [px, py] = [-uy, ux];
+  const bx = to[0] - ux * size;
+  const by = to[1] - uy * size;
+  return `M${bx + px * size * 0.8} ${by + py * size * 0.8} L${to[0]} ${to[1]} L${bx - px * size * 0.8} ${by - py * size * 0.8}`;
+}
+
+type EdgeKind = 'main' | 'haan' | 'loop';
+
+function Edge({
+  pts,
+  kind = 'main',
+  head = true,
+  group,
+  d,
+}: {
+  pts: Pt[];
+  kind?: EdgeKind;
+  head?: boolean;
+  /** Which spotlight keeps this edge lit. */
+  group?: UserFlowNodeId;
+  /** A hand-drawn path instead of `pts` (the head still follows the last two points). */
+  d?: string;
+}) {
+  return (
+    <g className={`uf-edge uf-edge--${kind}`} data-group={group}>
+      <path className="uf-edge__line" d={d ?? route(pts)} />
+      {head && <path className="uf-edge__head" d={arrowHead(pts[pts.length - 2], pts[pts.length - 1])} />}
+    </g>
+  );
+}
+
+function EdgeLabel({
+  x,
+  y,
+  text,
+  align = 'start',
+  width,
+  group,
+}: {
+  x: number;
+  y: number;
+  text: string;
+  align?: 'start' | 'end' | 'center';
+  width?: number;
+  /** Which spotlight keeps this label lit. */
+  group?: UserFlowNodeId;
+}) {
+  const shift = align === 'end' ? '-100%' : align === 'center' ? '-50%' : '0';
+  return (
+    <span
+      className="uf-label"
+      data-group={group}
+      data-wrap={Boolean(width)}
+      style={{ left: x, top: y, width, translate: `${shift} 0`, textAlign: align }}
+    >
+      <Rich text={text} />
+    </span>
+  );
+}
+
+/** Colour the guides' names in their own colours. */
+function GuideNames({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(Lakshmi|Gopal)/).map((part, i) =>
+        part === 'Lakshmi' || part === 'Gopal' ? (
+          <span className={`uf-guide uf-guide--${part.toLowerCase()}`} key={i}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+function FlowBox({ id, node, lit }: { id: UserFlowNodeId; node: UserFlowNode; lit: boolean }) {
+  const b = BOXES[id];
+  return (
+    <div
+      className="uf-node"
+      data-id={id}
+      data-dashed={Boolean(node.dashed)}
+      data-lit={lit}
+      style={{ left: b.x, top: b.y, width: b.w, height: UF.rowH }}
+    >
+      {node.tag && <span className="uf-node__tag">{node.tag}</span>}
+      {node.progress && (
+        <span className="uf-node__progress" aria-label={`Questions ${node.progress[0]} to ${node.progress[1]} of 4`}>
+          {[1, 2, 3, 4].map((n) => (
+            <i key={n} data-on={n >= node.progress![0] && n <= node.progress![1]} />
+          ))}
+        </span>
+      )}
+      {node.kicker && <span className="uf-node__kicker">{node.kicker}</span>}
+      <span className="uf-node__head">
+        {node.avatar && <Asset src={node.avatar} alt="" shape="circle" className="uf-node__avatar" />}
+        <span className="uf-node__title">{node.title}</span>
+      </span>
+      {node.sub && (
+        <span className="uf-node__sub">
+          <GuideNames text={node.sub} />
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function UserFlow({ slide, step, mode }: LayoutProps<UserFlowSlide>) {
+  const { nodes, labels, spotlights } = slide;
+  const isStatic = mode === 'static';
+  // Live: each build step spotlights one new box. Print and grid: both lit, nothing dimmed.
+  const spot = !isStatic && step >= 1 ? spotlights[step - 1] : undefined;
+  const litIds = isStatic ? spotlights.map((s) => s.node) : spot ? [spot.node] : [];
+
+  const haanY = cy('card');
+  const junctionX = 1160;
+  const findMid = cx('shelf');
+
+  return (
+    <div className="uflow" data-spot={spot?.node ?? 'none'}>
+      <div className="uflow__head">
+        {slide.eyebrow && <Eyebrow>{slide.eyebrow}</Eyebrow>}
+        <h1 className="headline rise" style={rise(0)}>
+          <Rich text={slide.headline} />
+        </h1>
+        <div className="uflow__callouts" aria-live="polite">
+          {spotlights.map((s, i) => (
+            <p
+              className="pill pill--outline build uflow__callout"
+              data-on={!isStatic && step === i + 1}
+              aria-hidden={isStatic || step !== i + 1}
+              key={s.node}
+            >
+              <Rich text={s.line} />
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <div className="uf rise" style={{ ...rise(1), width: UF.w, height: UF.h }}>
+        {slide.stages.map((label, i) => (
+          <h2 className="label uf-stage" style={{ left: STAGE_X[i] }} key={label}>
+            <span className="num">{pad(i + 1)}</span>
+            {label}
+          </h2>
+        ))}
+
+        <svg className="uf-edges" viewBox={`0 0 ${UF.w} ${UF.h}`} width={UF.w} height={UF.h} aria-hidden>
+          {/* 01 · Meet your guide */}
+          <Edge pts={[[cx('welcome'), bottom('welcome')], [cx('welcome'), top('gender')]]} />
+          <Edge pts={[[right('gender'), cy('gender')], [left('pickGuide'), cy('gender')]]} kind="loop" />
+          <Edge
+            pts={[[cx('pickGuide'), bottom('pickGuide')], [cx('pickGuide'), 360], [cx('gender'), 360]]}
+            kind="loop"
+            head={false}
+          />
+          <Edge pts={[[cx('gender'), bottom('gender')], [cx('gender'), top('nameAge')]]} />
+          <Edge pts={[[right('nameAge'), cy('nameAge') - 12], [left('under18'), cy('nameAge') - 12]]} kind="loop" />
+          <Edge pts={[[left('under18'), cy('nameAge') + 12], [right('nameAge'), cy('nameAge') + 12]]} kind="loop" />
+          <Edge pts={[[cx('nameAge'), bottom('nameAge')], [cx('nameAge'), top('workPlaces')]]} />
+          <Edge
+            pts={[
+              [right('workPlaces'), cy('workPlaces')],
+              [576, cy('workPlaces')],
+              [576, cy('shelf')],
+              [left('shelf'), cy('shelf')],
+            ]}
+          />
+
+          {/* 02 · Find a job */}
+          <Edge pts={[[findMid + 30, bottom('shelf')], [findMid + 30, top('card')]]} />
+          <Edge pts={[[findMid - 30, top('card')], [findMid - 30, bottom('shelf')]]} />
+          <Edge
+            pts={[[right('card') + 14, 332], [right('card'), 332]]}
+            d={`M${right('card')} 306 H${right('card') + 16} Q${right('card') + 28} 306 ${right('card') + 28} 319 Q${right('card') + 28} 332 ${right('card') + 16} 332 H${right('card')}`}
+            kind="loop"
+          />
+          <Edge pts={[[cx('card'), bottom('card')], [cx('card'), top('end')]]} />
+          <Edge
+            pts={[
+              [cx('end'), bottom('end')],
+              [cx('end'), UF.bottomRail],
+              [cx('workPlaces'), UF.bottomRail],
+              [cx('workPlaces'), bottom('workPlaces')],
+            ]}
+            kind="loop"
+          />
+
+          {/* 03 · Say Haan */}
+          <Edge pts={[[right('card'), haanY], [left('congrats'), haanY]]} kind="haan" group="signin" />
+          <Edge
+            pts={[[junctionX, haanY], [junctionX, cy('signin')], [left('signin'), cy('signin')]]}
+            kind="haan"
+            group="signin"
+          />
+          <Edge pts={[[cx('signin'), bottom('signin')], [cx('signin'), top('congrats')]]} group="signin" />
+          <Edge pts={[[cx('congrats'), bottom('congrats')], [cx('congrats'), top('reach')]]} />
+          <Edge pts={[[cx('reach'), bottom('reach')], [cx('reach'), top('proof')]]} />
+          <Edge
+            pts={[
+              [right('congrats'), cy('congrats')],
+              [1608, cy('congrats')],
+              [1608, cy('proof')],
+              [right('proof'), cy('proof')],
+            ]}
+            kind="loop"
+          />
+          <Edge
+            pts={[
+              [cx('proof'), bottom('proof')],
+              [cx('proof'), UF.bottomRail],
+              [UF.rightRail, UF.bottomRail],
+              [UF.rightRail, UF.topRail],
+              [findMid, UF.topRail],
+              [findMid, top('shelf')],
+            ]}
+            kind="loop"
+          />
+        </svg>
+
+        {(Object.keys(BOXES) as UserFlowNodeId[]).map((id) => (
+          <FlowBox id={id} node={nodes[id]} lit={litIds.includes(id)} key={id} />
+        ))}
+
+        <div className="uf-haan" data-group="signin" style={{ left: 1010, top: haanY }}>
+          <span lang="hi">{slide.haan.hi}</span>
+          {slide.haan.en}
+        </div>
+
+        <div className="uf-labels">
+          <EdgeLabel x={right('workPlaces') + 16} y={cy('workPlaces') - 34} text={labels.seeJobs} />
+          <EdgeLabel x={findMid + 44} y={bottom('shelf') + 7} text={labels.tapCard} />
+          <EdgeLabel x={findMid - 44} y={bottom('shelf') + 7} text={labels.back} align="end" />
+          <EdgeLabel x={right('card') + 40} y={318} text={labels.nextCard} width={186} />
+          <EdgeLabel x={junctionX - 12} y={cy('signin') + 30} text={labels.firstHaan} align="end" group="signin" />
+          <EdgeLabel x={cx('congrats') + 14} y={bottom('congrats') + 7} text={labels.firstTime} />
+          <EdgeLabel x={1620} y={cy('reach') - 16} text={labels.laterHaans} />
+          <EdgeLabel x={(cx('workPlaces') + cx('end')) / 2} y={UF.bottomRail + 8} text={labels.changeLoop} align="center" />
+          <EdgeLabel x={(cx('proof') + UF.rightRail) / 2} y={UF.bottomRail + 8} text={labels.backToShelf} align="center" />
+        </div>
       </div>
     </div>
   );

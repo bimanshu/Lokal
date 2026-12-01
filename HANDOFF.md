@@ -82,7 +82,7 @@ Rounds of work so far (see `git log`):
 18. **v17, "The app handoff":** the owner moved on to the app.
    - `APP_HANDOFF.md` now holds the seeker app's flow, scripts, data and open decisions.
    - The owner decided the app asks gender and pre-picks the matching guide (women get Lakshmi, men get Gopal), with a one-tap switch. Slide 9's speaker note now says so; the brief had said the guide is never assigned by gender.
-19. **v18, the current state, "The deck matches the app as built" (30 Nov, night before the interview):**
+19. **v18, "The deck matches the app as built" (30 Nov, night before the interview):**
    - **Slide 11, the flow:** the seeker lane is the built flow. Meet your guide → About you (name, age, work, places) → Job shelf → Haan → Phone number (first Haan only) → How to reach you (then optional proof of skill) → Interview invite (next phase). The employer's ready-to-call lead is "Haan plus a phone number". The 15-second voice intro is gone from every slide and note.
    - **Slide 12, seeker screens:** ten real screenshots of the live app in Hindi, from welcome to optional proof, in `public/screens/s01–s10.jpg`. The build step highlights the job shelf and the job card.
    - **Slide 13, new: "What changed after I built it."** Four before → after pairs from `case-study/iterations/`: 01 (Haan is the whole application), 04 and 09 (a shelf of photo cards), 07 (one language at a time) and 08 (visual polish). It's a new slide kind, `iterations` (`types.ts`, `Iterations` in `layouts/Act3.tsx`). The images are in `public/iterations/`, and 07's "after" has the dev-only Agentation button covered. The notes tell each story and list the other iterations.
@@ -93,12 +93,22 @@ Rounds of work so far (see `git log`):
      - The phone frame has an Android punch-hole camera instead of an island.
    - The deck is now 16 slides, and `npm run check` passes.
    - **Live:** https://saathi-deck-iota.vercel.app (Vercel project `saathi-deck`, Git deploys off). To redeploy, run `npx vercel deploy --prod` from the repo root.
+20. **v19, the current state, "The user flow, sign in and guide off" (1 Dec, the day of the interview):**
+   - **Slide 12, new: "From hello to *Haan.*"** The whole seeker flow in three stops (Meet your guide · Find a job · Say Haan), redrawn in the deck's style from the owner's user-flow image. A new slide kind, `userflow` (`types.ts`, `UserFlow` in `layouts/Act3.tsx`, styles under "12 · The user flow" in `slides.css`). The boxes sit at fixed stage positions and the arrows are drawn in SVG between them; all words are in `slides.ts`.
+   - **Two new boxes, both designed but not built in the app:**
+     - **Sign in or create account** after the first Haan, with a phone number and password (iteration 12). It replaces the prototype's phone-number-only step.
+     - **Guide off**, from any screen, for people comfortable with apps; her face waits in the top bar and one tap brings her back (iteration 13).
+   - **Build steps:** 0 shows the whole flow; 1 spotlights sign in, with the pill "*Sign in* saves their details, but adds a step"; 2 spotlights guide off, with "*Guide off* for people comfortable with apps". Print and the grid show both boxes lit and no pill.
+   - **Slide 11:** the seeker lane's "Phone number" step is now "Sign in · First Haan: phone and password", and the note says sign in was added after the build.
+   - **Notes:** slide 13 (seeker screens) says screen 8 is still the phone-number step; slide 14 (iterations) mentions 12 and 13 as designed, not built.
+   - **Slide 16, metrics:** Guardrails gained "Drop-off at sign in".
+   - The deck is now 17 slides; every slide after 11 moved up by one. `npm run build` and `npm run check` pass, and slides 11, 12 (all steps) and 16 fit at 1920×1080 and 1280×720.
 
 ---
 
 ## 2. The project in one page
 
-- **What:** a 16-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
+- **What:** a 17-slide story deck for a product design interview at **Lokal**, presented in 6–8 minutes. It pitches an **unofficial concept, "Saathi"** (companion), a voice-first job app for Bharat.
 - **Who presents:** Bimanshu Vatsa, product and interaction designer, about 1.5 years in, mostly B2B tools at a cybersecurity company. Grew up in Bihar, lives in Vadodara. Interviewing for a 6-month contract Product Designer role that owns Lokal's new Jobs Recruiter app from 0 to 1.
 - **The concept:**
   - Illustrated guides, **Lakshmi** (a Sakhi) and **Gopal** (a Mitra), talk people with low literacy through finding work. The app asks gender first and pre-picks the matching guide (women get Lakshmi, men get Gopal); anyone can switch with one tap.
@@ -433,7 +443,7 @@ How the pieces work:
 - **Stage:** a 1920×1080 `.stage`, scaled with `transform` to fit the window. Layouts use fixed stage pixels, so text wraps the same at every window size.
 - **Build steps:** `maxStep(slide)` gives each slide's last step. Elements wrapped in `<Build step at>` show from that step onward.
 - **Static mode:** used by print and the grid. It renders every slide at its last step and turns off all animation (`.slide[data-mode='static']`).
-- **Print:** a hidden `.print-deck` always renders all 16 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
+- **Print:** a hidden `.print-deck` always renders all 17 slides. `@media print` shows only that, with `@page { size: 1920px 1080px }`.
 
 ---
 

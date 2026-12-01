@@ -398,6 +398,88 @@ So someone who knows tailoring *and* cooking picks one, sees fewer jobs, and nev
 
 ---
 
+## 12 · Sign in or create an account after the first Haan
+
+**Status:** decided by the owner on 1 Dec 2026, not built yet. "Before" screenshots of the current build are in `iterations/12-sign-in/before/`. The deck's user-flow slides already show the new step.
+
+**Asked for by:** the owner: "I realised I needed to store their data somewhere. However, it does create a point of friction."
+
+**Before** (current build, `before/`):
+
+1. Job card → **हाँ Haan**
+2. **Phone number** (first Haan only): "बहुत बढ़िया! आगे बढ़ने से पहले अपना फ़ोन नंबर बताइए।" ("Great! Before we go on, tell me your phone number.") Spoken or typed. Nothing checks it, and no account is made.
+3. Congratulations
+
+Everything the person tells the guide (name, age, gender, work, places, every Haan, how to reach them) is kept only in this phone's browser (`localStorage`, key `saathi:v1`). A new phone or a cleared browser loses all of it, and the employer gets a number that's tied to nobody.
+
+**After (proposed):**
+
+1. Job card → **हाँ Haan**
+2. **Sign in or create an account** (first Haan only): **phone number and password.**
+   - **A new number creates an account.** The person sets a password, and everything they've told the guide so far is saved to it.
+   - **A number that already has an account signs in.** Their details and earlier Haans come back.
+3. **Congratulations:** the application goes out under that account.
+4. How to reach you (first time only), optional proof of skill, then back to the shelf, as in 01.
+
+They stay signed in on their own phone, so later Haans skip step 2.
+
+**Why:**
+
+- **The data has to live somewhere.** The profile, the Haans and how to reach the person need to outlive one browser on one phone, so a new phone doesn't mean starting over.
+- **Employers get a real person.** A Haan tied to an account is a lead that can be followed up, not a typed number.
+- **After the first Haan, not before.** The person has met the guide, seen the shelf and chosen a job before being asked for anything. Asking at the start would put the friction before any value.
+
+**The cost: friction.**
+
+- **One more step between Haan and congratulations,** so it weakens 01's "Haan is the whole application". Watch drop-off between Haan and the congratulations; it's the guardrail for this change.
+- **A password is the hardest part for people who prefer voice.** They have to make one, remember it and type it, and a password said aloud can be overheard.
+
+**To settle while building it:**
+
+- **What a password is here.** Letters are hard to type for someone who prefers voice. Digits only on a big number pad, like a UPI PIN, is one option to test.
+- **Forgotten password.** People need a way back in without help, for example a code sent to their phone.
+- **Checking the number.** Should the number be confirmed (with a one-time code) when the account is made, so employers never get a wrong one?
+- **Quitting at this step.** Keep the Haan on the phone and ask again next time, rather than losing it.
+- **Every new line needs all three languages and a recording,** under new script IDs (rule 3).
+
+---
+
+## 13 · Turn the guide off, and back on from the top bar
+
+**Status:** decided by the owner on 1 Dec 2026, not built yet. Edge-case handling for people with high digital literacy. "Before" screenshots of the current build are in `iterations/13-guide-off/before/`.
+
+**Asked for by:** the owner: give people with high digital literacy a way to turn Lakshmi off, "as the constant guidance might get annoying". One tap brings her back.
+
+**Before** (current build, `before/`):
+
+- **The guide is always there.** Her tile and speech bubble sit at the top of every screen, and she speaks every line.
+- **The only escape is sound.** "आवाज़ · Sound: On / Off" in the settings sheet, and the speaker button on the job card, stop her voice. Her tile and bubble stay, and the switch is buried in a sheet.
+
+**After (proposed):**
+
+- **A tertiary button turns the guide off.** It's low-key, a text button rather than a main one, so nobody who relies on the guide taps it by accident.
+- **Off, the guide leaves the main interface.** She stops speaking, and her tile and bubble go. Each question shows as a plain heading in its place, and the answers, the mic and typing work exactly as before. Voice input stays: voice first, never voice only.
+- **She waits as a small avatar in the top bar,** in her colour, beside the details button.
+- **Tapping that avatar turns her back on.** She returns on the current screen and reads its line, so the person loses nothing by trying the app without her.
+- **The choice is remembered** until it's changed. It works the same for Gopal.
+
+**Why:**
+
+- **Saathi is for people who aren't comfortable with apps,** but some of the people looking for this work are. For them, a guide reading every line out loud slows them down and gets annoying.
+- **Making them sit through it is its own kind of friction.** A friend who never stops talking isn't a friend you keep.
+- **The way back is always in sight.** Her face in the top bar, one tap away, makes turning her off safe to try.
+
+**To settle while building it:**
+
+- **Where the button goes, and its words.** Under her speech bubble on every screen, or only after the first few screens, once the person has seen what she does? Possible words: "मैं खुद कर लूँगी · I'll do it myself", in the person's gender form (जानती/जानते).
+- **What she says as she goes.** One short line, such as "मैं यहाँ ऊपर हूँ, जब चाहें बुला लीजिए" ("I'm up here, call me any time"), with the avatar briefly highlighted so people see where she went.
+- **Turned off by mistake.** Watch how many people turn her off and then back on within a minute. If it's many, the button is too easy to hit.
+- **Moments where she still speaks up.** Probably none, but decide this for the under-18 screen, the Haan confirmation and sign-in (12), where a wrong tap costs the most.
+- **Settings.** The sheet's "आपके साथी · Your guide" row gets a third option, off, next to Lakshmi and Gopal, so the choice can also be found there.
+- **New lines** need all three languages and recordings, under new script IDs (rule 3).
+
+---
+
 ## Decisions reviewed and kept
 
 These were questioned in the same review and kept, with the reason, so the case study can show they were deliberate.

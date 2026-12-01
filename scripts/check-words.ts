@@ -66,6 +66,16 @@ function parts(s: Slide): Parts {
         items: [...s.employer.steps, ...s.seeker.steps].map((x) => [x.hi?.en ?? x.title, x.sub ?? ''].join(' ')),
         itemsLabel: 'flow steps',
       };
+    case 'userflow':
+      return {
+        headline: s.headline,
+        support: s.spotlights.map((x) => x.line),
+        items: [
+          ...Object.values(s.nodes).map((n) => [n.kicker ?? '', n.title, n.sub ?? ''].join(' ')),
+          ...Object.values(s.labels),
+        ],
+        itemsLabel: 'flow boxes and arrow labels',
+      };
     case 'screens':
       return { ...none, headline: s.headline, items: s.screens.map((x) => x.caption), itemsLabel: 'captions' };
     case 'iterations':

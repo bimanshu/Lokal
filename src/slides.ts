@@ -308,7 +308,7 @@ const deck: Deck = {
           { title: 'About you', sub: 'Name, age, work and places, by voice' },
           { title: 'Job shelf', sub: 'Photo cards, share with family' },
           { title: 'Haan', hi: { hi: 'हाँ', en: 'Yes' }, accent: true },
-          { title: 'Phone number', sub: 'First Haan only' },
+          { title: 'Sign in', sub: 'First Haan: phone and password' },
           { title: 'How to reach you', sub: 'Then optional proof of skill' },
           { title: 'Interview invite', sub: 'Next phase, with a reminder' },
         ],
@@ -319,7 +319,59 @@ const deck: Deck = {
         { column: 7, direction: 'down' },
       ],
       notes:
-        "Two lanes, three hand-offs. This is the flow as I built it.\n\nThe employer makes a job reel, themselves or with an AI avatar, and it shows up on the seeker's job shelf. The seeker meets their guide, answers four questions by voice or by tapping pictures, and opens any job from the shelf. Saying Haan, plus a phone number the first time, is the whole application: it lands in the recruiter app as a lead that's ready to call.\n\nThen the guide asks how to reach them: WhatsApp, a phone call or SMS. Proof of skill comes after that, and it's optional, so it never stands between a person and their Haan. When the employer books a slot, the invite and the reminder go out the way they chose. That last part is the next phase.",
+        "Two lanes, three hand-offs. This is the flow as I built it, plus one step I added afterwards: sign in.\n\nThe employer makes a job reel, themselves or with an AI avatar, and it shows up on the seeker's job shelf. The seeker meets their guide, answers four questions by voice or by tapping pictures, and opens any job from the shelf. Saying Haan is the application: it lands in the recruiter app as a lead that's ready to call. The first time, they sign in or create an account with their phone number and a password, so what they've told the guide is saved somewhere other than one phone.\n\nThen the guide asks how to reach them: WhatsApp, a phone call or SMS. Proof of skill comes after that, and it's optional, so it never stands between a person and their Haan. When the employer books a slot, the invite and the reminder go out the way they chose. That last part is the next phase.",
+    },
+
+    {
+      kind: 'userflow',
+      act: 3,
+      title: 'The user flow',
+      headline: 'From hello to *Haan.*',
+      stages: ['Meet your guide', 'Find a job', 'Say Haan'],
+      nodes: {
+        welcome: { title: 'Welcome', sub: 'Start, or carry on' },
+        guideOff: {
+          title: 'Guide off',
+          sub: 'Tap her face up top to bring her back',
+          tag: 'New · any screen',
+          dashed: true,
+          avatar: 'illustrations/lakshmi.png',
+        },
+        gender: { title: 'Gender', sub: 'Woman: Lakshmi · Man: Gopal' },
+        pickGuide: { kicker: 'Prefer not to say', title: 'Pick a guide', sub: 'Lakshmi or Gopal' },
+        nameAge: { title: 'Name and age', sub: 'Say or type, read back', progress: [1, 2] },
+        under18: { kicker: 'Under 18', title: 'No jobs yet', sub: 'Fix the age' },
+        workPlaces: { title: 'Work and places', sub: 'Pick all that fit', progress: [3, 4] },
+        shelf: { title: 'Job shelf', sub: 'Two columns of photo cards' },
+        card: { title: 'Job card', sub: 'The guide reads it out' },
+        end: { title: "That's all for now", sub: 'No more matches' },
+        signin: {
+          title: 'Sign in or create account',
+          sub: 'Phone number and password',
+          tag: 'New',
+        },
+        congrats: { title: 'Congratulations', sub: 'Application sent' },
+        reach: { title: 'How to reach you', sub: 'WhatsApp, call or SMS' },
+        proof: { title: 'Proof of skill', sub: 'Optional: show or tell', dashed: true },
+      },
+      haan: { hi: 'हाँ', en: 'Haan' },
+      labels: {
+        seeJobs: 'See jobs',
+        tapCard: 'tap a card',
+        back: 'back',
+        nextCard: 'Swipe, Na or Report: next card',
+        firstHaan: 'first Haan',
+        firstTime: 'first time',
+        laterHaans: 'later Haans',
+        changeLoop: 'Change places or add work',
+        backToShelf: 'Back to the shelf, marked हाँ कहा',
+      },
+      spotlights: [
+        { node: 'signin', line: '*Sign in* saves their details, but adds a step' },
+        { node: 'guideOff', line: '*Guide off* for people comfortable with apps' },
+      ],
+      notes:
+        "The whole seeker flow in three stops: meet your guide, find a job, say Haan.\n\nGender picks the guide, and anyone can pick for themselves. Four questions, by voice or by tapping, and an under-18 gets no jobs rather than jobs they can't take. Then the shelf, where browsing is separate from deciding, and one card at a time, read out loud. Na, Report or a swipe opens the next card. When the matches run out, change places or add work.\n\nTwo boxes are new since I built the prototype, and neither is built yet.\n\nFirst, sign in. [Next] The first Haan now asks for a phone number and a password. I realised the data had to live somewhere: everything they've told the guide was only in one phone's browser. It does add friction, one more step between Haan and congratulations, and a password is hard for someone who prefers voice. So I'd watch drop-off at that step, and test digits only, like a UPI PIN.\n\n[Next] Second, an edge case: people who are comfortable with apps. For them the guide talking on every screen gets annoying. A small text button turns her off, she shrinks to a face in the top bar, and one tap brings her back.",
     },
 
     {
@@ -341,7 +393,7 @@ const deck: Deck = {
       ],
       highlight: [6, 7],
       notes:
-        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan plus her phone number is the whole application. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
+        "These are real screens from the working prototype, in the order Sunita meets them. Every line is spoken by the guide, in Hindi or English, and every question can be answered by voice or by tapping.\n\nSaying she's a woman gives her Lakshmi; a man would get Gopal, and anyone can switch in one tap. Her name is read back so she can fix it. She picks all the work she knows and every place that suits her.\n\nThe two that matter most are the job shelf, photo cards she can browse, and the job card, where one tap or one word says Haan. Haan is the whole application. Screen 8 is still the prototype's phone-number step; next it becomes sign in, with her phone number and a password. Proof of skill comes after, and she can skip it.\n\nIt's live: a web app for Chrome on Android. The jobs are sample data.",
     },
 
     {
@@ -380,7 +432,7 @@ const deck: Deck = {
         },
       ],
       notes:
-        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.",
+        "Building it and walking through it changed the design. Four of the eleven iterations, each logged with before and after screenshots.\n\nOne: the deck promised that saying Haan is the whole application, and my first build broke that promise. Proof of skill came first, and on the 'I've never done this' path there was no way to skip it. Now Haan plus a phone number sends the application, and proof is optional, afterwards.\n\nFour and nine: one card at a time took choice away. Every Na lost a job for good. So I split browsing from deciding: a shelf of every match, now two columns of photo cards, and one full card to decide on. Nine came from my own review: a list of rows still felt overwhelming.\n\nSeven: Hindi with English under it was noise. Now it's one language at a time, Hindi, Gujarati or English, switchable from every screen.\n\nEight: the first build looked flat. I took Duolingo's patterns, not its look: buttons that look pressable, picks in the guide's colour, the guide beside a speech bubble, and a congratulations that feels like one.\n\nThe rest, if asked: pick more than one skill or place, language in one tap, sticky buttons, and mic fixes after I tried it on my own phone.\n\nTwo more are designed but not built yet. Twelve: sign in after the first Haan, with a phone number and password, because the data has to live somewhere, even though it adds friction. Thirteen: turning the guide off, for people comfortable with apps, with her face kept in the top bar to bring her back.",
     },
 
     {
@@ -424,13 +476,13 @@ const deck: Deck = {
         },
         {
           label: 'Guardrails',
-          items: ['Fake or unsafe job reports', 'Drop-off on the first screen'],
+          items: ['Fake or unsafe job reports', 'Drop-off on the first screen', 'Drop-off at sign in'],
           tone: 'guard',
         },
       ],
       support: '*First test:* 5 people, 3 screens, 5 minutes.',
       notes:
-        "Seekers: do they finish meeting their guide, do they say Haan at least once in their first session, and how many add proof of skill? The first-session Haan is the one number I'd watch, paired with how many Haans employers actually call.\n\nEmployers: are leads called within 24 hours, do people show up, and how many joinings does each posting get?\n\nGuardrails: reports of fake or unsafe jobs, and drop-off on the very first screen.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
+        "Seekers: do they finish meeting their guide, do they say Haan at least once in their first session, and how many add proof of skill? The first-session Haan is the one number I'd watch, paired with how many Haans employers actually call.\n\nEmployers: are leads called within 24 hours, do people show up, and how many joinings does each posting get?\n\nGuardrails: reports of fake or unsafe jobs, drop-off on the very first screen, and drop-off at sign in, the step that adds friction after the first Haan.\n\nThe first test is small: 5 people, 3 screens, 5 minutes.",
     },
 
     {

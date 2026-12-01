@@ -1,6 +1,6 @@
 # Saathi deck
 
-A 16-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
+A 17-slide story deck for **Saathi**, a voice-first jobs concept for blue- and grey-collar job seekers in Bharat. It's an unofficial concept and isn't affiliated with Lokal.
 
 For the app itself, see [`APP_HANDOFF.md`](APP_HANDOFF.md).
 

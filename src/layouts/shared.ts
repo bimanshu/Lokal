@@ -20,6 +20,9 @@ export function maxStep(slide: Slide): number {
       return slide.lines.length + 1;
     case 'flow':
       return 1;
+    case 'userflow':
+      // step 0 is the whole flow, then one spotlight per new box
+      return slide.spotlights.length;
     case 'screens':
       return slide.highlight?.length ? 1 : 0;
     default:

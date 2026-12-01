@@ -154,6 +154,62 @@ export type FlowSlide = Base & {
   links: FlowLink[];
 };
 
+/** One box in the seeker's user flow. Where it sits is fixed by the layout; the words live here. */
+export type UserFlowNode = {
+  title: string;
+  sub?: string;
+  /** A small line above the title: the condition that leads here, e.g. "Under 18". */
+  kicker?: string;
+  /** A small black tag on the top edge, e.g. "New". */
+  tag?: string;
+  /** Which of the four "about you" questions this box covers, e.g. [1, 2]. */
+  progress?: [number, number];
+  /** Dashed outline: optional, or available from any screen. */
+  dashed?: boolean;
+  /** A small round face beside the title. */
+  avatar?: AssetPath;
+};
+
+export type UserFlowNodeId =
+  | 'welcome'
+  | 'guideOff'
+  | 'gender'
+  | 'pickGuide'
+  | 'nameAge'
+  | 'under18'
+  | 'workPlaces'
+  | 'shelf'
+  | 'card'
+  | 'end'
+  | 'signin'
+  | 'congrats'
+  | 'reach'
+  | 'proof';
+
+export type UserFlowSlide = Base & {
+  kind: 'userflow';
+  headline: string;
+  /** The three stops, left to right. */
+  stages: [string, string, string];
+  nodes: Record<UserFlowNodeId, UserFlowNode>;
+  /** The Haan on the arrow out of the job card. */
+  haan: Bilingual;
+  /** Words on the arrows. */
+  labels: {
+    seeJobs: string;
+    tapCard: string;
+    back: string;
+    nextCard: string;
+    firstHaan: string;
+    firstTime: string;
+    laterHaans: string;
+    changeLoop: string;
+    backToShelf: string;
+  };
+  /** Build steps 1 and 2: each spotlights one new box and shows its line by the headline. */
+  spotlights: [{ node: UserFlowNodeId; line: string }, { node: UserFlowNodeId; line: string }];
+};
+
 export type Screen = {
   file: AssetPath;
   caption: string;
@@ -213,6 +269,7 @@ export type Slide =
   | ApproachSlide
   | ClimaxSlide
   | FlowSlide
+  | UserFlowSlide
   | ScreensSlide
   | IterationsSlide
   | MetricsSlide
