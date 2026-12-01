@@ -96,7 +96,7 @@ const deck: Deck = {
         },
         {
           figure: '63%',
-          caption: 'of migrant workers found their job through friends or relatives',
+          caption: 'of interstate migrant workers in South India found work through friends or relatives',
           source: 'Source: South India Interstate Migration Survey, 2026',
         },
         {
@@ -107,7 +107,7 @@ const deck: Deck = {
       ],
       headline: "The phone is there. *The friend isn't.*",
       notes:
-        "The numbers behind the story.\n\nIndia has about 154 million blue- and grey-collar workers, against about 51 million white-collar and 190 million in agriculture. That's about 39% of the people working (Redseer estimate for Omidyar Network India, all-India, 2022). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives. About 8 in 10 rural households now have a smartphone (NSO, 2025).\n\nIf someone asks whether these are Tier 2/3 numbers: it's a national estimate. Most of these workers come from villages and small towns. That second part is from the PLFS rural data, not from Redseer.\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
+        "The numbers behind the story.\n\nIndia has about 154 million blue- and grey-collar workers, against about 51 million white-collar and 190 million in agriculture. That's about 39% of the people working (Redseer estimate for Omidyar Network India, all-India, 2022). 62.7% of 1,824 interstate migrant workers in South India found work through friends or relatives; another 21.5% went through middlemen. About 8 in 10 rural households now have a smartphone (NSO, 2025).\n\nIf someone asks about the 63%: it's people who moved from another state, mostly from the north and east, to work in Karnataka, Tamil Nadu or Kerala, surveyed in 2026. It isn't all workers. It's the person Saathi is for: someone working far from home, without a friend who knows the city.\n\nIf someone asks whether these are Tier 2/3 numbers: it's a national estimate. Most of these workers come from villages and small towns. That second part is from the PLFS rural data, not from Redseer.\n\nThis shows access, not adoption. Whether people will use it is what I still need to test.",
     },
 
     {

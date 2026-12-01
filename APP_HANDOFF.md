@@ -65,7 +65,7 @@ Each row says whether it was checked against the original source.
 | Claim | Source | Checked? |
 |---|---|---|
 | **39%** of India's workers do blue- or grey-collar work. That's about **154 million**, against about **51 million** white-collar and **190 million** in agriculture. | Redseer estimate from PLFS and CMIE data, for Omidyar Network India, "The Next Frontiers: Skilling & Employability for the Next Half Billion", 2022, Figure 1. | **Yes.** The labour force is about 443M: 154M + 51M + 190M + 48M temporarily unemployed. 154M of the 395M working is 39%. |
-| **63%** of migrant workers found their job through friends or relatives. | South India Interstate Migration Survey, 2026 (The Policy Edge): 62.7% of 1,824 interstate migrant workers. | From the brief; not re-checked. It's about migrant workers in South India. |
+| **63%** of interstate migrant workers in South India found work through friends or relatives. | South India Interstate Migration Survey, 2026 (IIMAD; The Policy Edge, Down To Earth): 62.7% of 1,824 interstate migrant workers in Karnataka, Tamil Nadu and Kerala. | **Yes** (1 Dec). Only interstate migrants working in those three states, not all workers; 21.5% went through middlemen. |
 | **8 in 10** rural households have a smartphone. | NSO telecom survey, 2025. | From the brief. |
 | **43.5%** of people aged 15+ can send or receive an email (36.9% in rural India). This backs "Literacy ≠ digital literacy". | NSS Report No. 593, CMS: Telecom 2025, Statement 11 and Fig. 9.1. | **Yes.** |
 | About **25%** of rural 14–18-year-olds can't read a Class 2 text fluently in their regional language. | ASER 2023, "Beyond Basics" (28 rural districts). | **Yes.** It was removed from the deck but is still valid. |
