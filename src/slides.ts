@@ -170,7 +170,7 @@ const deck: Deck = {
         ],
       },
       notes:
-        "Each 'to test' has a test I'd run in week one.\n\nLiteracy isn't digital literacy: plenty of people who can read still can't use an app. Only 43.5% of people aged 15 and above can send or receive an email (NSO telecom survey, 2025).\n\nAnd translating the app isn't enough on its own. A Hindi form is still a form. The test: show the same job as Hindi text and as a voice guide speaking it, and see which one people act on.",
+        "Each 'to test' has a test I'd run in week one.\n\nLiteracy isn't digital literacy. My mother reads Hindi perfectly well, but to use Google Pay, in Hindi, she still needed me to show her each step. Reading isn't the same as being comfortable with an app. (Tell this once. If it comes up again in Q&A, point back to it.)\n\nAnd translating the app isn't enough on its own. A Hindi form is still a form. The test: show the same job as Hindi text and as a voice guide speaking it, and see which one people act on.",
     },
 
     {
@@ -196,9 +196,9 @@ const deck: Deck = {
           text: "I want *a city job through someone I trust,* so I don't pay a middleman.",
         },
         {
-          who: 'Shop owner',
-          image: 'illustrations/owner.png',
-          text: "I want *people who've already said yes,* so I stop chasing no-shows.",
+          who: 'Ramesh',
+          image: 'illustrations/ramesh.png',
+          text: "I want to *hear about more jobs than my friends know,* so I'm not stuck with a few.",
         },
       ],
       notes: 'These are user stories, not real quotes.',
