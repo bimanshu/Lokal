@@ -119,7 +119,13 @@ const deck: Deck = {
         {
           name: 'Sunita',
           image: 'illustrations/sunita.png',
-          tags: ['Knows silai', 'Wants tailoring work near home', 'Has her own phone'],
+          tags: [
+            'Knows silai',
+            'Wants tailoring work near home',
+            'Has her own phone',
+            'Low digital literacy',
+            "Speaks and listens, but can't read or write any language",
+          ],
         },
         {
           name: 'Ramesh',
@@ -133,7 +139,7 @@ const deck: Deck = {
         },
       ],
       notes:
-        "These are proto-personas: built from one conversation, my own experience and research. I'm still testing them.\n\nSunita wants tailoring work close to home. Ramesh wants driver, helper or warehouse work: the blue- and grey-collar jobs from the numbers.",
+        "These are proto-personas: built from one conversation, my own experience and research. I'm still testing them.\n\nSunita wants tailoring work close to home. She has her own phone, but low digital literacy. She can speak and listen, but she can't read or write, in her own language or any other. So everything has to work by voice and pictures.\n\nRamesh wants driver, helper or warehouse work: the blue- and grey-collar jobs from the numbers.",
     },
 
     // ── Act 2: The problem I picked ────────────────────────────────────────
