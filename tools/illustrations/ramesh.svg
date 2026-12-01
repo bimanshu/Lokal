@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 835" width="584" height="835">
+  <!-- Ramesh, seeker persona. Same sticker style as gopal.png: 14px indigo outline, flat fills. -->
+  <g stroke="#1E1446" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- t-shirt -->
+    <path d="M34 845 L44 696 C50 632 98 592 160 576 L240 558 L344 558 L424 576 C486 592 534 632 540 696 L550 845 Z" fill="#14AAA2"/>
+    <!-- neck and collar -->
+    <path d="M250 470 L250 572 C272 598 312 598 334 572 L334 470 Z" fill="#A0623A"/>
+    <path d="M232 560 C256 610 328 610 352 560" fill="none" stroke-width="14"/>
+    <path d="M240 566 C262 600 322 600 344 566" fill="none" stroke="#0E8A84" stroke-width="7"/>
+    <!-- sleeve hems and bare arms -->
+    <path d="M44 694 C74 704 106 708 134 708 L128 845 L36 845 Z" fill="#A0623A"/>
+    <path d="M540 694 C510 704 478 708 450 708 L456 845 L548 845 Z" fill="#A0623A"/>
+    <!-- backpack straps -->
+    <path d="M146 582 C166 650 178 740 180 845 L232 845 C228 740 216 652 196 572 Z" fill="#F9B91B"/>
+    <path d="M388 572 C368 652 356 740 352 845 L404 845 C406 740 418 650 438 582 Z" fill="#F9B91B"/>
+    <rect x="176" y="700" width="58" height="36" rx="8" fill="#3A3169"/>
+    <!-- forearm and palm, behind the phone -->
+    <path d="M374 700 L446 700 C470 730 504 782 540 845 L468 845 C452 814 430 796 408 790 C388 785 375 770 374 752 Z" fill="#A0623A"/>
+    <!-- budget phone, screen towards us -->
+    <rect x="362" y="594" width="86" height="144" rx="16" fill="#3A3169"/>
+    <rect x="376" y="612" width="58" height="98" rx="6" fill="#BFE8E4" stroke-width="7"/>
+    <!-- fingertips over the right edge, thumb over the left -->
+    <rect x="428" y="652" width="36" height="26" rx="13" fill="#A0623A" stroke-width="10"/>
+    <rect x="428" y="680" width="36" height="26" rx="13" fill="#A0623A" stroke-width="10"/>
+    <rect x="428" y="708" width="34" height="26" rx="13" fill="#A0623A" stroke-width="10"/>
+    <rect x="352" y="668" width="30" height="70" rx="15" fill="#A0623A" stroke-width="10" transform="rotate(16 367 703)"/>
+  </g>
+  <!-- head, at the guides' scale -->
+  <g transform="translate(292 330) scale(1.1) translate(-292 -330)">
+    <g stroke="#1E1446" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M112 300 C102 150 188 36 292 36 C396 36 482 150 472 300 L462 336 L122 336 Z" fill="#3A3169"/>
+      <circle cx="114" cy="346" r="34" fill="#A0623A"/>
+      <circle cx="470" cy="346" r="34" fill="#A0623A"/>
+      <path d="M118 332 C104 336 104 358 116 362 M466 332 C480 336 480 358 468 362" fill="none" stroke-width="8"/>
+      <path d="M130 300 C130 182 202 140 292 140 C382 140 454 182 454 300 C454 424 380 502 292 502 C204 502 130 424 130 300 Z" fill="#A0623A"/>
+      <!-- short hair, fringe in a few soft locks -->
+      <path d="M120 304 C112 176 186 58 292 58 C398 58 472 176 464 304 C454 256 438 222 414 200 C392 216 362 222 334 208 C312 224 278 226 256 208 C230 224 198 224 178 206 C150 226 128 262 120 304 Z" fill="#3A3169"/>
+    </g>
+    <path d="M150 196 C166 148 200 110 244 90" fill="none" stroke="#6A69A0" stroke-width="11" stroke-linecap="round"/>
+    <path d="M330 84 C364 90 396 108 418 134" fill="none" stroke="#6A69A0" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="288" cy="70" r="8" fill="#F4ECE8"/>
+    <circle cx="308" cy="72" r="4.5" fill="#F4ECE8"/>
+    <g stroke="#1E1446" stroke-linecap="round" fill="none" stroke-width="13">
+      <path d="M172 252 C194 240 226 240 250 248"/>
+      <path d="M334 248 C358 240 390 240 412 252"/>
+    </g>
+    <g stroke="#1E1446" stroke-width="9">
+      <ellipse cx="212" cy="318" rx="33" ry="32" fill="#F4ECE8"/>
+      <ellipse cx="372" cy="318" rx="33" ry="32" fill="#F4ECE8"/>
+    </g>
+    <circle cx="213" cy="319" r="29" fill="#1E1446"/>
+    <circle cx="373" cy="319" r="29" fill="#1E1446"/>
+    <circle cx="223" cy="309" r="8" fill="#F4ECE8"/>
+    <circle cx="206" cy="328" r="4" fill="#F4ECE8"/>
+    <circle cx="383" cy="309" r="8" fill="#F4ECE8"/>
+    <circle cx="366" cy="328" r="4" fill="#F4ECE8"/>
+    <ellipse cx="292" cy="386" rx="14" ry="10" fill="#84492A"/>
+    <!-- open, eager smile -->
+    <path d="M250 428 C270 436 314 436 334 428 C330 474 254 474 250 428 Z" fill="#7E1F3E" stroke="#1E1446" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M262 436 C280 442 304 442 322 436 L318 448 C302 452 282 452 266 448 Z" fill="#F4ECE8"/>
+  </g>
+</svg>

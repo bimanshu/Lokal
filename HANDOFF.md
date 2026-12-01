@@ -126,6 +126,7 @@ Rounds of work so far (see `git log`):
      - **Slide 10 has no phone any more.** The conversation between Lakshmi and Sunita stands alone, centred, one bubble per step (9 steps; the last one was the job card). Print shows the whole transcript centred. The job card, mic, source line, the `job`/`micLabel`/`jobSource` fields and the `JobCard` type are gone; `Waveform.tsx` is now unused.
      - **Slide 3's 63% now says who it's about:** "of interstate migrant workers in South India found work through friends or relatives" (it said "of migrant workers"). The figure was checked against the survey's write-ups, and the note has the answer if someone asks about it.
      - **The user-flow note no longer mentions the recruiter app** or Lokal's 10 interview lineups per joining, since the recruiter side is out of the talk.
+     - **Sunita and Ramesh have illustrations** (slides 4 and 8). No art had been supplied, so at the owner's request Claude drew them in SVG, in the guides' sticker style and palette (14 px indigo outline, flat fills, the same eyes). Sunita: green cotton saree with a pink border, plait, arms at her sides. The brief said mustard, but her tile on slide 4 is the brand yellow and mustard vanished on it. Ramesh: deep-brown skin, short hair, teal t-shirt, backpack straps, a budget phone in his hand. The sources and a render script are in `tools/illustrations/`; the PNGs are 1168×1670 (2x). On slide 8 the 64 px avatars are cropped to head and shoulders, on the same colour as that person's slide 4 tile.
    - **Slide 10 has no illustration of Sunita any more,** at the owner's request: the conversation and the phone are centred as one group, and at the last step the phone moves to the exact centre as the job card. Print centres the transcript and the job card the same way. `sunita-with-phone.png` is no longer needed. The slide's voice is unchanged (no clips yet); the owner chose to leave it for now.
 
 ---
@@ -151,7 +152,7 @@ Rounds of work so far (see `git log`):
   - Mark it as a concept: "Unofficial concept · not affiliated with Lokal" appears on every slide.
   - Hindi in Devanagari with an English line under it.
   - Every number gets a source line.
-  - Placeholders, not fake art: never draw or generate the characters or app screens.
+  - Placeholders, not fake art: never draw or generate the characters or app screens. (One exception, at the owner's request on 1 Dec: Sunita and Ramesh, drawn in SVG.)
   - No browser text-to-speech.
   - Calm motion that respects reduced-motion settings.
   - The brief's "no gradients" rule now has one exception: Lokal's gradient key words (see section 6).
@@ -423,7 +424,8 @@ Don't edit its words: only the `*emphasis*` marks in `slides.ts` are ours. It ma
 
 Drop the files into `public/`. Anything missing shows a soft placeholder with its filename. Play buttons and voice clips hide or skip themselves if a file is missing.
 
-- **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita.png`, `ramesh.png`, `sunita-with-phone.png` (no longer used: slide 10 dropped it on 1 Dec), `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+- **`public/illustrations/`** (flat sticker-style PNGs with thick dark outlines): `sunita-with-phone.png` (no longer used: slide 10 dropped it on 1 Dec), `owner.png`, `barber.png`, `electrician.png`, `plumber.png`
+  - **Done:** `sunita.png` and `ramesh.png` (1 Dec, drawn by Claude from `tools/illustrations/*.svg`; replace them by dropping new PNGs with the same names).
   - **Done:** `lakshmi.png` and `gopal.png` (v16). They were cut from the owner's side-by-side namaste image: transparent background, edge pixels recoloured to the outline navy (#1F1446) so there's no white halo on coloured tiles, the enclosed white gaps (by Lakshmi's neck, the earrings) cleared, and the dark ground line under both figures cropped off so the busts sit flat on a tile or step. Each is 584×~834 px. To replace them, drop new PNGs with the same names; transparent busts cut flat at the bottom work best.
 - **`public/screens/`:** `s01.jpg`–`s10.jpg` (seeker, real screens from the built app since v18), `s11.png` and `s13.png` (employer; no longer needed, as the employer slide was removed on 1 Dec). Frames use a 9:19.5 aspect ratio with `object-fit: cover`.
 - **`public/audio/`** (made in ElevenLabs): `lakshmi-hello.mp3` and `gopal-hello.mp3` (slide 9), and `lakshmi-01.mp3`–`lakshmi-05.mp3` (slide 10)
@@ -592,7 +594,7 @@ You start with no context, so here is everything the deck stands on. Use it to m
 4. **Every number gets a source line:** 18 px, muted, bottom-left.
 5. **Hindi in Devanagari, with a small English line under it.** Set `lang="hi"` on Hindi text so conjuncts shape correctly.
 6. **Mark it as a concept.** The cover and footer say "Unofficial concept · not affiliated with Lokal". Don't use Lokal's logo.
-7. **Placeholders, not fake art.** Don't draw or generate the characters or app screens. Render a soft rounded placeholder showing the expected filename until the real file exists in `/public`.
+7. **Placeholders, not fake art.** Don't draw or generate the characters or app screens (the owner made one exception on 1 Dec: Sunita and Ramesh). Render a soft rounded placeholder showing the expected filename until the real file exists in `/public`.
 8. **Calm motion.** Fades and gentle rises of 200–400 ms, easing out. The only "big" motion is the climax slide. Respect `prefers-reduced-motion`.
 9. **Warm, not corporate.** No stock icons of briefcases, no gradients, no shadows heavier than a soft 8 px blur.
 

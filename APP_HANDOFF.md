@@ -433,7 +433,7 @@ These are the deck's Lokal-inspired tokens; the app should reuse them so the two
 - **Picture icons:** one for each skill and place choice (section 6), in the same flat, thick-outline style.
 - **Recorded guide lines:** every fixed line in section 8, in both voices.
 - **Sample job videos and photos:** 3–5 jobs for the prototype, labelled as sample data.
-- **Optional, from the deck's persona slides:** Sunita and Ramesh illustrations, which the deck still shows as placeholders.
+- **Optional, from the deck's persona slides:** Sunita and Ramesh illustrations. The deck has them since 1 Dec (`public/illustrations/`, sources in `tools/illustrations/`), if the app ever needs them.
 
 ---
 

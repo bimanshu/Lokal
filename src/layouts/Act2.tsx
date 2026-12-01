@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Asset } from '../components/Asset';
 import { Eyebrow, pad, rise } from '../components/Bits';
+import { TILE_COLOURS } from '../components/Brand';
 import { ArrowRight, Check, CityIcon, FriendIcon, ReadIcon, TrustIcon } from '../components/Icons';
 import { Rich } from '../components/Rich';
 import type { AssumptionsSlide, NeedsSlide, SolvingSlide } from '../types';
@@ -77,6 +78,8 @@ export function Assumptions({ slide }: LayoutProps<AssumptionsSlide>) {
 }
 
 export function Needs({ slide }: LayoutProps<NeedsSlide>) {
+  // Each person keeps the colour of their tile on the Who slide, in order of first appearance.
+  const people = [...new Set(slide.cards.map((c) => c.who))];
   return (
     <div className="needs">
       {slide.eyebrow && <Eyebrow>{slide.eyebrow}</Eyebrow>}
@@ -87,7 +90,14 @@ export function Needs({ slide }: LayoutProps<NeedsSlide>) {
         {slide.cards.map((c, i) => (
           <figure className="need rise" style={rise(2 + i)} key={c.text}>
             <figcaption className="need__who">
-              <Asset src={c.image} alt={c.who} shape="circle" className="need__avatar" />
+              <Asset
+                src={c.image}
+                alt={c.who}
+                shape="circle"
+                fit="cover"
+                className="need__avatar"
+                style={{ background: TILE_COLOURS[people.indexOf(c.who) % TILE_COLOURS.length] }}
+              />
               <span className="label">{c.who}</span>
             </figcaption>
             <blockquote className="need__text">

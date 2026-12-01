@@ -12,4 +12,5 @@ Scripts used to build and check iterations 08–11, the recordings and the deck.
 | `frame.cjs` | Screenshots of the app inside the desktop phone frame, at 1440×900 and 1280×700. |
 | `split.cjs` | Splits a recorded ElevenLabs batch into one MP3 per line without ffmpeg. It finds the pauses with Web Audio, matches lines to their expected length where pauses are ambiguous, and cuts at MP3 frame boundaries. It never overwrites a file. `node split.cjs` reports; `--write` writes. |
 | `mictest.cjs` | Drives the app with a fake speech recogniser: unmarked results, Latin spellings, blocked speech, a refused mic. |
+| `illustrations/render.cjs` | Renders `illustrations/sunita.svg` and `ramesh.svg` (Sunita and Ramesh, drawn on 1 Dec in the guides' style) to transparent 2x PNGs in `public/illustrations/`. Edit the SVG, then `node tools/illustrations/render.cjs`. |
 | `audiotrace.cjs` | Walks the whole flow and logs every recording each screen plays, and any that fail. `node audiotrace.cjs <url> [hi\|en]`. |

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 835" width="584" height="835">
+  <!-- Sunita, seeker persona. Same sticker style as lakshmi.png: 14px indigo outline, flat fills. -->
+  <g stroke="#1E1446" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- blouse -->
+    <path d="M34 845 L44 696 C50 632 98 592 160 576 L240 558 L344 558 L424 576 C486 592 534 632 540 696 L550 845 Z" fill="#E2336B"/>
+    <!-- neck -->
+    <path d="M250 470 L250 568 C272 594 312 594 334 568 L334 470 Z" fill="#DB9C70"/>
+    <!-- saree pallu over her left shoulder: green, pink border, marigold stripe -->
+    <path d="M110 845 L350 562 L424 576 C486 592 534 632 540 696 L550 845 Z" fill="#2FA05E"/>
+    <path d="M110 845 L350 562 L394 568 L160 845 Z" fill="#E2336B"/>
+    <path d="M136 845 L372 565" fill="none" stroke="#F9B91B" stroke-width="9"/>
+    <!-- arms relaxed at her sides -->
+    <path d="M44 692 C76 704 112 710 144 708 L138 845 L36 845 Z" fill="#DB9C70"/>
+    <path d="M540 692 C508 704 472 710 440 708 L446 845 L548 845 Z" fill="#DB9C70"/>
+    <!-- sleeve hems -->
+    <path d="M46 684 C80 696 118 702 152 700" fill="none" stroke="#F9B91B" stroke-width="12"/>
+    <path d="M538 684 C504 696 466 702 432 700" fill="none" stroke="#F9B91B" stroke-width="12"/>
+    <!-- plait, over her left shoulder -->
+    <g fill="#3A3169">
+      <ellipse cx="448" cy="474" rx="31" ry="27" transform="rotate(20 448 474)"/>
+      <ellipse cx="456" cy="518" rx="30" ry="26" transform="rotate(-18 456 518)"/>
+      <ellipse cx="460" cy="560" rx="29" ry="25" transform="rotate(20 460 560)"/>
+      <ellipse cx="464" cy="600" rx="27" ry="23" transform="rotate(-18 464 600)"/>
+    </g>
+    <rect x="446" y="620" width="38" height="20" rx="8" fill="#F9B91B"/>
+    <path d="M454 640 L448 672 M465 640 L465 676 M476 640 L482 672" fill="none" stroke-width="18"/>
+    <path d="M454 640 L448 672 M465 640 L465 676 M476 640 L482 672" fill="none" stroke="#E2336B" stroke-width="7"/>
+  </g>
+  <!-- head, at the guides' scale -->
+  <g transform="translate(292 330) scale(1.1) translate(-292 -330)">
+    <g stroke="#1E1446" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M104 330 C94 160 182 40 292 40 C402 40 490 160 480 330 C478 380 466 418 446 440 L138 440 C118 418 106 380 104 330 Z" fill="#3A3169"/>
+      <circle cx="114" cy="344" r="34" fill="#DB9C70"/>
+      <circle cx="470" cy="344" r="34" fill="#DB9C70"/>
+      <path d="M118 330 C104 334 104 356 116 360 M466 330 C480 334 480 356 468 360" fill="none" stroke-width="8"/>
+      <circle cx="110" cy="390" r="10" fill="#F9B91B" stroke-width="7"/>
+      <circle cx="474" cy="390" r="10" fill="#F9B91B" stroke-width="7"/>
+      <path d="M130 300 C130 182 202 140 292 140 C382 140 454 182 454 300 C454 424 380 502 292 502 C204 502 130 424 130 300 Z" fill="#DB9C70"/>
+      <path d="M120 332 C110 196 182 62 292 62 C402 62 474 196 464 332 C452 262 414 206 362 180 C330 166 306 162 292 150 C278 162 254 166 222 180 C170 206 132 262 120 332 Z" fill="#3A3169"/>
+      <path d="M292 72 L292 146" fill="none" stroke-width="7"/>
+    </g>
+    <path d="M152 212 C164 160 194 118 236 96" fill="none" stroke="#6A69A0" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="352" cy="58" r="8" fill="#F4ECE8"/>
+    <circle cx="372" cy="64" r="4.5" fill="#F4ECE8"/>
+    <g stroke="#1E1446" stroke-linecap="round" fill="none" stroke-width="11">
+      <path d="M174 252 C194 238 226 236 248 246"/>
+      <path d="M336 246 C358 236 390 238 410 252"/>
+    </g>
+    <g stroke="#1E1446" stroke-width="9">
+      <ellipse cx="212" cy="318" rx="33" ry="32" fill="#F4ECE8"/>
+      <ellipse cx="372" cy="318" rx="33" ry="32" fill="#F4ECE8"/>
+    </g>
+    <circle cx="212" cy="323" r="29" fill="#1E1446"/>
+    <circle cx="372" cy="323" r="29" fill="#1E1446"/>
+    <path d="M180 300 L164 290 M404 300 L420 290" fill="none" stroke="#1E1446" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="222" cy="314" r="8" fill="#F4ECE8"/>
+    <circle cx="204" cy="334" r="4" fill="#F4ECE8"/>
+    <circle cx="382" cy="314" r="8" fill="#F4ECE8"/>
+    <circle cx="364" cy="334" r="4" fill="#F4ECE8"/>
+    <circle cx="292" cy="226" r="9" fill="#D7264F"/>
+    <ellipse cx="292" cy="388" rx="13" ry="9" fill="#C27E55"/>
+    <circle cx="308" cy="384" r="5" fill="#F9B91B" stroke="#1E1446" stroke-width="3"/>
+    <ellipse cx="182" cy="408" rx="22" ry="11" fill="#E8866C"/>
+    <ellipse cx="402" cy="408" rx="22" ry="11" fill="#E8866C"/>
+    <path d="M264 434 C278 448 306 448 320 434" fill="none" stroke="#1E1446" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>
